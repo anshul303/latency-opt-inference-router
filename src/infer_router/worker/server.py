@@ -10,7 +10,7 @@ Responsibilities
      exact VRAM footprint) and per node (total/used VRAM).
 
 Run:
-  uv run infer-worker --node-id gpu-4070 --profile config/profiles/gpu-4070.json \
+  uv run infer-worker --node-id rtx4070 --profile config/profiles/rtx4070.json \
       --model qwen3-1.7b --model qwen3-vl-2b@2 --model qwen3-embedding-0.6b
   (name@N sets N batch slots for that model)
 """
@@ -52,6 +52,7 @@ class WorkerService(pb_grpc.WorkerServicer):
         self._proc_vram: dict[int, int] = {}
         self._placement_lock = asyncio.Lock()  # one load/unload at a time per machine
         self.loadable = self._loadable()
+        self.profile_name = ""  # set by serve() from --profile
 
     # ---------------------------------------------------------------- sizing
     def slots_for(self, name: str, requested: int = 0) -> tuple[int, int]:
@@ -94,6 +95,7 @@ class WorkerService(pb_grpc.WorkerServicer):
                 for name, r in sorted(self.runners.items())],
             timestamp_ms=int(time.time() * 1000),
             loadable=self.loadable,
+            profile=self.profile_name,
         )
 
     # ---------------------------------------------------------------- placement
@@ -177,8 +179,10 @@ class WorkerService(pb_grpc.WorkerServicer):
         ttft_ms = ttfa_ms = None
         tokens = 0
         try:
+            msgs = [{"role": m.role, "content": m.content} for m in request.messages] or None
             async for part in runner.generate(request.prompt, request.max_tokens or 256,
-                                              images=list(request.images), think=request.think):
+                                              images=list(request.images), think=request.think,
+                                              messages=msgs):
                 if "done" in part:
                     tokens = part["tokens"]
                     continue
@@ -256,6 +260,7 @@ async def serve(args: argparse.Namespace) -> None:
     probe = detect_probe()
     svc = WorkerService(args.node_id, runners, probe, profile, args.ctx_per_slot,
                         Path(args.llama_server), settings["sweet_spot"]["headroom_mib"])
+    svc.profile_name = Path(args.profile).stem if args.profile else ""
     try:
         # Start sequentially: loading two models at once fights over VRAM/disk.
         for r in runners.values():

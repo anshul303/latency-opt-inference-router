@@ -7,20 +7,30 @@ from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 DESCRIPTOR: _descriptor.FileDescriptor
 
 class GenerateRequest(_message.Message):
-    __slots__ = ("request_id", "model", "prompt", "max_tokens", "images", "think")
+    __slots__ = ("request_id", "model", "prompt", "max_tokens", "images", "think", "messages")
     REQUEST_ID_FIELD_NUMBER: _ClassVar[int]
     MODEL_FIELD_NUMBER: _ClassVar[int]
     PROMPT_FIELD_NUMBER: _ClassVar[int]
     MAX_TOKENS_FIELD_NUMBER: _ClassVar[int]
     IMAGES_FIELD_NUMBER: _ClassVar[int]
     THINK_FIELD_NUMBER: _ClassVar[int]
+    MESSAGES_FIELD_NUMBER: _ClassVar[int]
     request_id: str
     model: str
     prompt: str
     max_tokens: int
     images: _containers.RepeatedScalarFieldContainer[bytes]
     think: bool
-    def __init__(self, request_id: _Optional[str] = ..., model: _Optional[str] = ..., prompt: _Optional[str] = ..., max_tokens: _Optional[int] = ..., images: _Optional[_Iterable[bytes]] = ..., think: _Optional[bool] = ...) -> None: ...
+    messages: _containers.RepeatedCompositeFieldContainer[ChatMessage]
+    def __init__(self, request_id: _Optional[str] = ..., model: _Optional[str] = ..., prompt: _Optional[str] = ..., max_tokens: _Optional[int] = ..., images: _Optional[_Iterable[bytes]] = ..., think: _Optional[bool] = ..., messages: _Optional[_Iterable[_Union[ChatMessage, _Mapping]]] = ...) -> None: ...
+
+class ChatMessage(_message.Message):
+    __slots__ = ("role", "content")
+    ROLE_FIELD_NUMBER: _ClassVar[int]
+    CONTENT_FIELD_NUMBER: _ClassVar[int]
+    role: str
+    content: str
+    def __init__(self, role: _Optional[str] = ..., content: _Optional[str] = ...) -> None: ...
 
 class GenerateChunk(_message.Message):
     __slots__ = ("text", "reasoning", "done", "metrics")
@@ -123,7 +133,7 @@ class StatusRequest(_message.Message):
     def __init__(self, interval_ms: _Optional[int] = ...) -> None: ...
 
 class NodeStatus(_message.Message):
-    __slots__ = ("node_id", "accelerator", "vram_total_bytes", "vram_used_bytes", "models", "timestamp_ms", "loadable")
+    __slots__ = ("node_id", "accelerator", "vram_total_bytes", "vram_used_bytes", "models", "timestamp_ms", "loadable", "profile")
     NODE_ID_FIELD_NUMBER: _ClassVar[int]
     ACCELERATOR_FIELD_NUMBER: _ClassVar[int]
     VRAM_TOTAL_BYTES_FIELD_NUMBER: _ClassVar[int]
@@ -131,6 +141,7 @@ class NodeStatus(_message.Message):
     MODELS_FIELD_NUMBER: _ClassVar[int]
     TIMESTAMP_MS_FIELD_NUMBER: _ClassVar[int]
     LOADABLE_FIELD_NUMBER: _ClassVar[int]
+    PROFILE_FIELD_NUMBER: _ClassVar[int]
     node_id: str
     accelerator: str
     vram_total_bytes: int
@@ -138,7 +149,8 @@ class NodeStatus(_message.Message):
     models: _containers.RepeatedCompositeFieldContainer[ModelSlot]
     timestamp_ms: int
     loadable: _containers.RepeatedCompositeFieldContainer[LoadableModel]
-    def __init__(self, node_id: _Optional[str] = ..., accelerator: _Optional[str] = ..., vram_total_bytes: _Optional[int] = ..., vram_used_bytes: _Optional[int] = ..., models: _Optional[_Iterable[_Union[ModelSlot, _Mapping]]] = ..., timestamp_ms: _Optional[int] = ..., loadable: _Optional[_Iterable[_Union[LoadableModel, _Mapping]]] = ...) -> None: ...
+    profile: str
+    def __init__(self, node_id: _Optional[str] = ..., accelerator: _Optional[str] = ..., vram_total_bytes: _Optional[int] = ..., vram_used_bytes: _Optional[int] = ..., models: _Optional[_Iterable[_Union[ModelSlot, _Mapping]]] = ..., timestamp_ms: _Optional[int] = ..., loadable: _Optional[_Iterable[_Union[LoadableModel, _Mapping]]] = ..., profile: _Optional[str] = ...) -> None: ...
 
 class LoadRequest(_message.Message):
     __slots__ = ("model", "parallel")

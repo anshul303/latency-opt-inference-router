@@ -3,7 +3,7 @@
  "nodes": [
   {"name": "rtx4070", "ssh": null, "host": "127.0.0.1", "port": 50051,
    "dir": "~/Development/latency-opt-inference-router",
-   "profile": "config/profiles/gpu-4070.json", "models": ["qwen3-1.7b"]},
+   "profile": "config/profiles/rtx4070.json", "models": ["qwen3-1.7b"]},
   {"name": "m5", "ssh": "friend-mac", "host": "100.x.y.z", "port": 50051,
    "dir": "~/infer-router", "env": "~/infer-router/.env.sh", "keep_awake": true,
    "profile": "config/profiles/m5.json", "models": ["qwen3-1.7b"]},

@@ -119,7 +119,7 @@ def main() -> None:
     p.add_argument("--reps", type=int, default=2)
     p.add_argument("--phases", default="qwen3-1.7b:90,qwen3-vl-2b:90")
     p.add_argument("--workload", default="bench/workloads/mixed.jsonl")
-    p.add_argument("--profile", default="config/profiles/gpu-4070.json")
+    p.add_argument("--profile", default="config/profiles/rtx4070.json")
     # 512 ctx/slot: the starting layout must itself respect the controller's
     # VRAM headroom, or the controller can never restore it (first trial at
     # 1024 packed the GPU past the headroom; see results/placement/NOTES.md).

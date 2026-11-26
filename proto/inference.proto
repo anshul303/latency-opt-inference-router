@@ -16,6 +16,13 @@ message GenerateRequest {
   bool think = 6;             // "thinking-hybrid" models: reason before answering.
                               // Ignored by "thinking-always" models (they always do)
                               // and by models without thinking.
+  repeated ChatMessage messages = 7;  // multi-turn conversation; if set, `prompt` is
+                                      // ignored. Images attach to the last user turn.
+}
+
+message ChatMessage {
+  string role = 1;     // system | user | assistant
+  string content = 2;
 }
 
 // Streamed token-by-token. Streaming is what makes time-to-first-token
@@ -92,6 +99,7 @@ message NodeStatus {
   repeated ModelSlot models = 5;
   int64 timestamp_ms = 6;
   repeated LoadableModel loadable = 7;
+  string profile = 8;  // profile file the worker loaded (config/profiles/<profile>.json), "" if none
 }
 
 message LoadRequest {

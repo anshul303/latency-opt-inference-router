@@ -16,7 +16,7 @@ For every model:
      at B=8 the GPU does more total work, but each user's stream crawls.
   4. Merge into config/profiles/<node-id>.json, which the worker reads.
 
-  uv run python bench/profile_node.py --node-id gpu-4070 --models qwen3-1.7b gemma3-4b
+  uv run python bench/profile_node.py --node-id rtx4070 --models qwen3-1.7b gemma3-4b
 """
 
 from __future__ import annotations

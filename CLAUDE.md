@@ -22,7 +22,9 @@ src/infer_router/gen/        generated stubs; do not edit
 src/infer_router/worker/     server.py (gRPC + telemetry), llama_backend.py (llama-server per model),
                              gpu_probe.py (NVML / Apple unified memory / RAM)
 src/infer_router/router/     server.py (ListModels, Generate/Embed proxy + retry),
-                             policy.py (round_robin|least_loaded|smart), telemetry.py (WatchStatus streams)
+                             policy.py (round_robin|least_loaded|smart), telemetry.py (WatchStatus streams),
+                             placement.py (add/replace replicas), http_api.py (OpenAI-compatible /v1 +
+                             dashboard /api), dashboard/ (static page on omega-design-system tokens)
 bench/                       loadgen.py (closed/open loop), workload.py (seeded request mixes),
                              profile_node.py (batch-size sweet spots), compare_policies.py (M3),
                              thinking.py (TTFT vs TTFA, sampling)
@@ -39,10 +41,11 @@ uv sync                                   # deps (Python 3.12)
 uv run python scripts/fetch_models.py qwen3-1.7b qwen3-vl-2b qwen3-embedding-0.6b
 uv run pytest -q tests                    # policy + think-splitter unit tests (no GPU needed)
 
-uv run infer-worker --node-id gpu-4070 --profile config/profiles/gpu-4070.json \
+uv run infer-worker --node-id rtx4070 --profile config/profiles/rtx4070.json \
     --model qwen3-1.7b --model qwen3-vl-2b@1 --model qwen3-embedding-0.6b   # @N = batch slots
 uv run python scripts/smoke_tasks.py      # via router: ListModels + every capability + error paths
-uv run infer-router --policy smart --worker localhost:50051 --worker <tailscale-ip>:50051
+uv run infer-router --policy smart --worker localhost:50051 --worker <tailscale-ip>:50051 \
+    --http-port 8080                      # dashboard http://127.0.0.1:8080, OpenAI API /v1/*
 
 uv run python bench/profile_node.py --node-id <id> --models <names...>   # add --rescore to re-pick
 uv run python bench/loadgen.py --service router --target localhost:50050 --users 16 \
@@ -82,6 +85,10 @@ uv run python bench/compare_policies.py $(uv run python scripts/cluster.py worke
   llama.cpp and models inside `~/infer-router`; see its `.env.sh`). No sudo, no settings changes.
 
 ## Gotchas
+- The HTTP API (`--http-port`) can load/unload models and has no auth. It binds to 127.0.0.1
+  by default; only ever expose it on the Tailscale interface, never publicly.
+- Dashboard numbers come from the router's own request log (`RouterService.recent`), not from
+  the workers' estimates. On loopback they matched loadgen's client-side TTFT (p95 1280 ms both).
 - `pkill -f infer-worker` also matches the shell running it; use `pkill -f "[b]in/infer-worker"`.
 - Qwen3 is hybrid: `enable_thinking` follows the request's `think` flag (default off).
   llama.cpp splits reasoning into `reasoning_content` for most templates; for others (phi4-mini-

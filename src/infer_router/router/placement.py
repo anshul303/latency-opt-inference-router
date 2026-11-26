@@ -182,6 +182,10 @@ class PlacementController:
         self.events: list[dict] = []               # for the dashboard / experiments
         self.event_log = open(event_log, "a") if event_log else None
         self._task: asyncio.Task | None = None
+        # Off = observe only. The dashboard toggles this live; in-progress
+        # swaps finish either way (aborting half a swap would leave a node
+        # with neither model).
+        self.enabled = True
 
     def start(self) -> None:
         self._task = asyncio.create_task(self._loop())
@@ -205,7 +209,10 @@ class PlacementController:
     async def _loop(self) -> None:
         while True:
             try:
-                self.step(time.monotonic())
+                if self.enabled:
+                    self.step(time.monotonic())
+                else:
+                    self.pressured_since.clear()  # don't act on stale pressure when re-enabled
             except Exception:
                 log.exception("placement step failed")
             await asyncio.sleep(self.tick_s)

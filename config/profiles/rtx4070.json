@@ -167,7 +167,7 @@
    ]
   }
  },
- "node_id": "gpu-4070",
+ "node_id": "rtx4070",
  "accelerator": "NVIDIA GeForce RTX 4070 Laptop GPU",
  "vram_total_mib": 8188,
  "host": "rakshit",

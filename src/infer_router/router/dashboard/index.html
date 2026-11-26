@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference router</title>
+<!-- Omega tokens only (the design system's components/ folder isn't shipped). -->
+<link rel="stylesheet" href="/omega/tokens/fonts.css">
+<link rel="stylesheet" href="/omega/tokens/colors.css">
+<link rel="stylesheet" href="/omega/tokens/typography.css">
+<link rel="stylesheet" href="/omega/tokens/spacing.css">
+<link rel="stylesheet" href="/omega/tokens/radii.css">
+<link rel="stylesheet" href="/omega/tokens/elevation.css">
+<link rel="stylesheet" href="/omega/tokens/motion.css">
+<link rel="stylesheet" href="/omega/tokens/icons.css">
+<link rel="stylesheet" href="/omega/tokens/base.css">
+<link rel="stylesheet" href="/static/app.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<main class="page">
+  <header class="top">
+    <div>
+      <h1 class="om-title-large">Inference router</h1>
+      <p class="om-subhead muted" id="sub">Connecting…</p>
+    </div>
+    <div class="top-right">
+      <span class="badge neutral" id="policy">policy</span>
+      <label class="switch"><input type="checkbox" id="placement-toggle"><span>Dynamic placement</span></label>
+      <span class="badge" id="conn">offline</span>
+    </div>
+  </header>
+
+  <section class="board" aria-label="Traffic, last 60 seconds">
+    <div class="board-head">
+      <p class="on-board-2 om-subhead">Traffic · last 60 s, measured at the router</p>
+    </div>
+    <div class="stats">
+      <div><p class="stat-label">Requests/s</p><p class="stat om-num" id="s-rps">–</p></div>
+      <div><p class="stat-label">TTFT p50</p><p class="stat om-num" id="s-p50">–</p></div>
+      <div><p class="stat-label">TTFT p95</p><p class="stat om-num" id="s-p95">–</p></div>
+      <div><p class="stat-label">Routing p99</p><p class="stat om-num" id="s-route">–</p></div>
+      <div><p class="stat-label">Errors</p><p class="stat om-num" id="s-err">–</p></div>
+    </div>
+    <svg class="spark" id="spark" viewBox="0 0 600 64" preserveAspectRatio="none" aria-label="TTFT p95 per 10 seconds, last 5 minutes"></svg>
+    <p class="on-board-2 om-caption" id="spark-cap">TTFT p95, last 5 minutes</p>
+  </section>
+
+  <section>
+    <h2 class="om-headline sec">Machines</h2>
+    <div class="nodes" id="nodes"></div>
+  </section>
+
+  <section>
+    <h2 class="om-headline sec">Models <span class="muted om-subhead">· what clients can ask for (GET /v1/models)</span></h2>
+    <div class="card"><table id="models"></table></div>
+  </section>
+
+  <div class="two">
+    <section>
+      <h2 class="om-headline sec">Recent requests</h2>
+      <div class="card scroll"><table id="recent"></table></div>
+    </section>
+    <section>
+      <h2 class="om-headline sec">Placement events</h2>
+      <div class="card scroll"><ul class="events" id="events"></ul></div>
+    </section>
+  </div>
+
+  <section>
+    <h2 class="om-headline sec">Batch sweet spots</h2>
+    <div class="card">
+      <div class="row-form">
+        <label class="om-body-strong" for="frac">Each request keeps at least</label>
+        <input type="range" id="frac" min="0.3" max="1" step="0.05">
+        <span class="om-num om-body-strong" id="frac-v">–</span>
+        <span class="muted om-subhead">of its single-request speed</span>
+        <button class="btn" id="frac-save">Save threshold</button>
+      </div>
+      <p class="om-subhead muted">Re-sync re-applies the threshold to each machine's saved sweep (instant, no GPU work).
+        Apply restarts that model with the new slot count. Re-profile measures the machine again (minutes).</p>
+      <div id="profiles"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="om-headline sec">Placement settings</h2>
+    <div class="card">
+      <div class="grid-form" id="pl-form"></div>
+      <div class="row-form"><button class="btn" id="pl-save">Save placement settings</button>
+        <span class="muted om-subhead">Applies live.</span></div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

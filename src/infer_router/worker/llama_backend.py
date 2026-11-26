@@ -287,19 +287,25 @@ class LlamaRunner:
                 EWMA_ALPHA * tps + (1 - EWMA_ALPHA) * self.ewma_tps)
 
     async def generate(self, prompt: str, max_tokens: int, images: list[bytes] | None = None,
-                       think: bool = False) -> AsyncIterator[dict]:
-        """Yields {"text": s} / {"reasoning": s} chunks, then {"done": True, "tokens", "tps"}."""
-        content: str | list = prompt
+                       think: bool = False,
+                       messages: list[dict] | None = None) -> AsyncIterator[dict]:
+        """Yields {"text": s} / {"reasoning": s} chunks, then {"done": True, "tokens", "tps"}.
+
+        `messages` (role/content dicts) is a whole conversation; without it,
+        `prompt` is a single user turn. Images attach to the last user turn.
+        """
+        msgs = [dict(m) for m in messages] if messages else [{"role": "user", "content": prompt}]
         if images:
-            content = [{"type": "text", "text": prompt}] + [
+            last = max((i for i, m in enumerate(msgs) if m["role"] == "user"), default=None)
+            if last is None:
+                raise ValueError("images need a user message")
+            msgs[last]["content"] = [{"type": "text", "text": msgs[last]["content"]}] + [
                 {"type": "image_url",
                  "image_url": {"url": "data:image/png;base64," + base64.b64encode(b).decode()}}
                 for b in images]
-        body = {"messages": [{"role": "user", "content": content}],
-                "max_tokens": max_tokens, "stream": True}
-        # Model-card sampling. Thinking models are sensitive to this: with
-        # llama-server's generic defaults qwen3-1.7b re-checked the same sum
-        # until it hit the token limit (see results/thinking/).
+        body = {"messages": msgs, "max_tokens": max_tokens, "stream": True}
+        # Model-card sampling (vendor recommendation). We measured no clear effect
+        # on how often thinking models finish (results/thinking/NOTES.md).
         think = think and self.spec.thinking == "hybrid"
         body.update((think and self.spec.sampling_think) or self.spec.sampling)
         if self.spec.thinking == "hybrid":

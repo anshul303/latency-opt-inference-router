@@ -20,9 +20,21 @@ client ──gRPC (model=X)──▶ router ──policy: best replica of X─�
 | Client-selected models, ListModels, embeddings, thinking (TTFT vs TTFA) | done |
 | Backend switch Ollama → llama.cpp, batching sweet-spot profiler | done |
 | M3 policy comparison under identical workloads | done (single-GPU rehearsal) |
-| Placement controller (swap idle models for overloaded ones) | planned |
-| Dashboard | planned |
-| M4 real 4-machine run over Tailscale | planned |
+| Placement controller (swap idle models for overloaded ones) | done; mixed results (`results/placement/`) |
+| Dashboard + OpenAI-compatible HTTP API (`--http-port`) | done |
+| M4 real 4-machine run over Tailscale | in progress (first 2-node run aborted at 8/36) |
+
+## HTTP: dashboard and OpenAI-compatible API
+`uv run infer-router --worker ... --http-port 8080` serves, on 127.0.0.1 by default:
+- `/`: live dashboard (per-machine slots, queue, memory; traffic TTFT measured at the router;
+  load/unload; dynamic placement on/off and its settings; sweet-spot threshold with
+  re-sync / apply / re-profile).
+- `GET /v1/models`, `POST /v1/chat/completions` (stream or not, multi-turn, images as data
+  URLs, `"think": true`; reasoning arrives in `reasoning_content`), `POST /v1/embeddings`.
+  These go through the router's own gRPC service, so routing, retries and errors are identical.
+  Each response carries `x_metrics` (machine, queue wait, worker TTFT/TTFA, routing ms).
+
+The HTTP API can load and unload models and has no auth: keep it on loopback or Tailscale.
 
 ## Measured so far (RTX 4070 Laptop, single node)
 | What | Result | Source |

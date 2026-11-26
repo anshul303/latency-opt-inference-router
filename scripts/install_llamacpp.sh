@@ -24,11 +24,16 @@ esac
 if [ -x "$DEST/bin/llama-server" ]; then
   echo "already installed: $DEST/bin/llama-server"; exit 0
 fi
+# curl if present, else wget (a fresh Ubuntu may have only one of them)
+fetch() {
+  if command -v curl >/dev/null 2>&1; then curl -fL --progress-bar -o "$2" "$1"
+  else wget -q --show-progress -O "$2" "$1"; fi
+}
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$DEST/bin"
 for a in "${ASSETS[@]}"; do
   echo "downloading $a"
-  curl -fL --progress-bar -o "$TMP/$a" "$BASE/$a"
+  fetch "$BASE/$a" "$TMP/$a"
   mkdir -p "$TMP/x"; tar -xzf "$TMP/$a" -C "$TMP/x"
 done
 # Archives nest files in a top-level dir; flatten all binaries + shared libs into bin/.

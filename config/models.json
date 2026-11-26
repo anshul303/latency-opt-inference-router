@@ -1,9 +1,54 @@
 {
-  "_comment": "Model catalog: one name per model, pinned to an exact GGUF file. Workers reference these names. All quantized Q4_K_M (vision projector Q8_0) to match what Ollama used.",
-  "qwen3-1.7b": {"repo": "ggml-org/Qwen3-1.7B-GGUF", "file": "Qwen3-1.7B-Q4_K_M.gguf",
-                  "thinking": true},
-  "gemma3-4b":  {"repo": "ggml-org/gemma-3-4b-it-GGUF", "file": "gemma-3-4b-it-Q4_K_M.gguf"},
-  "qwen3-8b":   {"repo": "Qwen/Qwen3-8B-GGUF", "file": "Qwen3-8B-Q4_K_M.gguf", "thinking": true},
-  "qwen3-vl-2b": {"repo": "Qwen/Qwen3-VL-2B-Instruct-GGUF", "file": "Qwen3VL-2B-Instruct-Q4_K_M.gguf",
-                  "mmproj": "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf"}
+ "_comment": "Model catalog: one name per model, pinned to an exact GGUF file. Workers and clients use these names. kind: chat | embedding. thinking: hybrid (client toggles per request) | always (model always reasons first). Chat models Q4_K_M; small embedding models Q8_0.",
+ "qwen3-1.7b": {
+  "repo": "ggml-org/Qwen3-1.7B-GGUF",
+  "file": "Qwen3-1.7B-Q4_K_M.gguf",
+  "kind": "chat",
+  "thinking": "hybrid"
+ },
+ "gemma3-4b": {
+  "repo": "ggml-org/gemma-3-4b-it-GGUF",
+  "file": "gemma-3-4b-it-Q4_K_M.gguf",
+  "kind": "chat"
+ },
+ "qwen3-4b": {
+  "repo": "ggml-org/Qwen3-4B-GGUF",
+  "file": "Qwen3-4B-Q4_K_M.gguf",
+  "kind": "chat",
+  "thinking": "hybrid"
+ },
+ "qwen3-8b": {
+  "repo": "Qwen/Qwen3-8B-GGUF",
+  "file": "Qwen3-8B-Q4_K_M.gguf",
+  "kind": "chat",
+  "thinking": "hybrid"
+ },
+ "deepseek-r1-qwen-7b": {
+  "repo": "bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF",
+  "file": "DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf",
+  "kind": "chat",
+  "thinking": "always"
+ },
+ "phi4-mini-reasoning": {
+  "repo": "unsloth/Phi-4-mini-reasoning-GGUF",
+  "file": "Phi-4-mini-reasoning-Q4_K_M.gguf",
+  "kind": "chat",
+  "thinking": "always"
+ },
+ "qwen3-vl-2b": {
+  "repo": "Qwen/Qwen3-VL-2B-Instruct-GGUF",
+  "file": "Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "mmproj": "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf",
+  "kind": "chat"
+ },
+ "qwen3-embedding-0.6b": {
+  "repo": "Qwen/Qwen3-Embedding-0.6B-GGUF",
+  "file": "Qwen3-Embedding-0.6B-Q8_0.gguf",
+  "kind": "embedding"
+ },
+ "embeddinggemma-300m": {
+  "repo": "ggml-org/embeddinggemma-300M-GGUF",
+  "file": "embeddinggemma-300M-Q8_0.gguf",
+  "kind": "embedding"
+ }
 }

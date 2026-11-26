@@ -1,0 +1,400 @@
+{"id": "q0000", "class": "medium", "prompt": "Explain how gradient descent works.", "max_tokens": 160}
+{"id": "q0001", "class": "easy", "prompt": "What is 25 times 5?", "max_tokens": 48}
+{"id": "q0002", "class": "easy", "prompt": "What is the capital of Japan?", "max_tokens": 48}
+{"id": "q0003", "class": "easy", "prompt": "What is 76 times 3?", "max_tokens": 48}
+{"id": "q0004", "class": "easy", "prompt": "Is 479 a prime number?", "max_tokens": 48}
+{"id": "q0005", "class": "easy", "prompt": "Is 334 a prime number?", "max_tokens": 48}
+{"id": "q0006", "class": "medium", "prompt": "Explain how DNS resolution works.", "max_tokens": 160}
+{"id": "q0007", "class": "medium", "prompt": "Summarize why gradient descent matters to software engineers.", "max_tokens": 160}
+{"id": "q0008", "class": "easy", "prompt": "Convert 54 kilometres to miles.", "max_tokens": 48}
+{"id": "q0009", "class": "easy", "prompt": "What is the capital of Ghana?", "max_tokens": 48}
+{"id": "q0010", "class": "medium", "prompt": "Summarize why TCP congestion control matters to software engineers.", "max_tokens": 160}
+{"id": "q0011", "class": "medium", "prompt": "Explain how the attention mechanism works.", "max_tokens": 160}
+{"id": "q0012", "class": "easy", "prompt": "Convert 426 kilometres to miles.", "max_tokens": 48}
+{"id": "q0013", "class": "medium", "prompt": "Summarize why a CPU cache matters to software engineers.", "max_tokens": 160}
+{"id": "q0014", "class": "medium", "prompt": "Explain how virtual memory works.", "max_tokens": 160}
+{"id": "q0015", "class": "medium", "prompt": "Explain how virtual memory works.", "max_tokens": 160}
+{"id": "q0016", "class": "medium", "prompt": "Give me three tips for using gradient descent well.", "max_tokens": 160}
+{"id": "q0017", "class": "easy", "prompt": "Convert 85 kilometres to miles.", "max_tokens": 48}
+{"id": "q0018", "class": "easy", "prompt": "What is 97 times 11?", "max_tokens": 48}
+{"id": "q0019", "class": "medium", "prompt": "Explain how DNS resolution works.", "max_tokens": 160}
+{"id": "q0020", "class": "easy", "prompt": "What is 32 times 17?", "max_tokens": 48}
+{"id": "q0021", "class": "easy", "prompt": "Is 274 a prime number?", "max_tokens": 48}
+{"id": "q0022", "class": "medium", "prompt": "Explain how virtual memory works.", "max_tokens": 160}
+{"id": "q0023", "class": "medium", "prompt": "Summarize why the attention mechanism matters to software engineers.", "max_tokens": 160}
+{"id": "q0024", "class": "easy", "prompt": "What is 84 times 13?", "max_tokens": 48}
+{"id": "q0025", "class": "easy", "prompt": "Name the official language of Nepal.", "max_tokens": 48}
+{"id": "q0026", "class": "medium", "prompt": "Give me three tips for using public-key cryptography well.", "max_tokens": 160}
+{"id": "q0027", "class": "easy", "prompt": "What is 83 times 11?", "max_tokens": 48}
+{"id": "q0028", "class": "medium", "prompt": "Give me three tips for using the attention mechanism well.", "max_tokens": 160}
+{"id": "q0029", "class": "easy", "prompt": "What is 77 times 18?", "max_tokens": 48}
+{"id": "q0030", "class": "easy", "prompt": "What is the capital of Canada?", "max_tokens": 48}
+{"id": "q0031", "class": "easy", "prompt": "What is 99 times 16?", "max_tokens": 48}
+{"id": "q0032", "class": "easy", "prompt": "Name the official language of Nepal.", "max_tokens": 48}
+{"id": "q0033", "class": "easy", "prompt": "Name the official language of Vietnam.", "max_tokens": 48}
+{"id": "q0034", "class": "hard", "prompt": "Design a notification service. Compare two architectures, analyze the trade-offs, and implement the core component in Python.", "max_tokens": 320}
+{"id": "q0035", "class": "medium", "prompt": "Summarize why database indexing matters to software engineers.", "max_tokens": 160}
+{"id": "q0036", "class": "easy", "prompt": "Name the official language of India.", "max_tokens": 48}
+{"id": "q0037", "class": "easy", "prompt": "Convert 499 kilometres to miles.", "max_tokens": 48}
+{"id": "q0038", "class": "easy", "prompt": "What is 76 times 6?", "max_tokens": 48}
+{"id": "q0039", "class": "medium", "prompt": "Summarize why a CPU cache matters to software engineers.", "max_tokens": 160}
+{"id": "q0040", "class": "easy", "prompt": "What is 81 times 19?", "max_tokens": 48}
+{"id": "q0041", "class": "hard", "prompt": "Compare database indexing and RAID 5: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0042", "class": "easy", "prompt": "Convert 451 kilometres to miles.", "max_tokens": 48}
+{"id": "q0043", "class": "hard", "prompt": "Debug and optimize this approach: we store a job scheduler state in a single SQL table and it is slow at scale. Explain why step by step and propose an algorithm with its complexity.", "max_tokens": 320}
+{"id": "q0044", "class": "easy", "prompt": "Is 130 a prime number?", "max_tokens": 48}
+{"id": "q0045", "class": "easy", "prompt": "Name the official language of Kenya.", "max_tokens": 48}
+{"id": "q0046", "class": "hard", "prompt": "Compare public-key cryptography and public-key cryptography: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0047", "class": "medium", "prompt": "Describe the main idea behind gradient descent in a short paragraph.", "max_tokens": 160}
+{"id": "q0048", "class": "easy", "prompt": "Is 483 a prime number?", "max_tokens": 48}
+{"id": "q0049", "class": "hard", "prompt": "Compare a CPU cache and a load balancer: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0050", "class": "easy", "prompt": "Convert 226 kilometres to miles.", "max_tokens": 48}
+{"id": "q0051", "class": "medium", "prompt": "Give me three tips for using a B-tree well.", "max_tokens": 160}
+{"id": "q0052", "class": "easy", "prompt": "What is the capital of Poland?", "max_tokens": 48}
+{"id": "q0053", "class": "easy", "prompt": "Is 285 a prime number?", "max_tokens": 48}
+{"id": "q0054", "class": "easy", "prompt": "What is the capital of Kenya?", "max_tokens": 48}
+{"id": "q0055", "class": "medium", "prompt": "Explain how virtual memory works.", "max_tokens": 160}
+{"id": "q0056", "class": "easy", "prompt": "What is the capital of Poland?", "max_tokens": 48}
+{"id": "q0057", "class": "easy", "prompt": "What is 47 times 18?", "max_tokens": 48}
+{"id": "q0058", "class": "easy", "prompt": "What is 85 times 18?", "max_tokens": 48}
+{"id": "q0059", "class": "easy", "prompt": "Name the official language of Spain.", "max_tokens": 48}
+{"id": "q0060", "class": "easy", "prompt": "What is the capital of Spain?", "max_tokens": 48}
+{"id": "q0061", "class": "easy", "prompt": "Name the official language of Mexico.", "max_tokens": 48}
+{"id": "q0062", "class": "medium", "prompt": "Explain how a B-tree works.", "max_tokens": 160}
+{"id": "q0063", "class": "easy", "prompt": "Convert 411 kilometres to miles.", "max_tokens": 48}
+{"id": "q0064", "class": "medium", "prompt": "Describe the main idea behind a CPU cache in a short paragraph.", "max_tokens": 160}
+{"id": "q0065", "class": "easy", "prompt": "Name the official language of Norway.", "max_tokens": 48}
+{"id": "q0066", "class": "easy", "prompt": "Convert 238 kilometres to miles.", "max_tokens": 48}
+{"id": "q0067", "class": "easy", "prompt": "What is the capital of Mexico?", "max_tokens": 48}
+{"id": "q0068", "class": "medium", "prompt": "Explain how TCP congestion control works.", "max_tokens": 160}
+{"id": "q0069", "class": "medium", "prompt": "Explain how garbage collection works.", "max_tokens": 160}
+{"id": "q0070", "class": "hard", "prompt": "Design a chat service. Compare two architectures, analyze the trade-offs, and implement the core component in Python.", "max_tokens": 320}
+{"id": "q0071", "class": "easy", "prompt": "Name the official language of Peru.", "max_tokens": 48}
+{"id": "q0072", "class": "medium", "prompt": "Explain how DNS resolution works.", "max_tokens": 160}
+{"id": "q0073", "class": "easy", "prompt": "Name the official language of Vietnam.", "max_tokens": 48}
+{"id": "q0074", "class": "hard", "prompt": "Debug and optimize this approach: we store a key-value store state in a single SQL table and it is slow at scale. Explain why step by step and propose an algorithm with its complexity.", "max_tokens": 320}
+{"id": "q0075", "class": "easy", "prompt": "Is 727 a prime number?", "max_tokens": 48}
+{"id": "q0076", "class": "medium", "prompt": "Describe the main idea behind a CPU cache in a short paragraph.", "max_tokens": 160}
+{"id": "q0077", "class": "easy", "prompt": "What is the capital of Brazil?", "max_tokens": 48}
+{"id": "q0078", "class": "medium", "prompt": "Explain how TCP congestion control works.", "max_tokens": 160}
+{"id": "q0079", "class": "easy", "prompt": "Is 991 a prime number?", "max_tokens": 48}
+{"id": "q0080", "class": "medium", "prompt": "Describe the main idea behind TCP congestion control in a short paragraph.", "max_tokens": 160}
+{"id": "q0081", "class": "hard", "prompt": "Design a chat service. Compare two architectures, analyze the trade-offs, and implement the core component in Python.", "max_tokens": 320}
+{"id": "q0082", "class": "easy", "prompt": "What is the capital of Egypt?", "max_tokens": 48}
+{"id": "q0083", "class": "easy", "prompt": "Is 302 a prime number?", "max_tokens": 48}
+{"id": "q0084", "class": "easy", "prompt": "What is the capital of Kenya?", "max_tokens": 48}
+{"id": "q0085", "class": "easy", "prompt": "Is 628 a prime number?", "max_tokens": 48}
+{"id": "q0086", "class": "easy", "prompt": "Convert 106 kilometres to miles.", "max_tokens": 48}
+{"id": "q0087", "class": "medium", "prompt": "Summarize why virtual memory matters to software engineers.", "max_tokens": 160}
+{"id": "q0088", "class": "easy", "prompt": "What is 97 times 12?", "max_tokens": 48}
+{"id": "q0089", "class": "easy", "prompt": "What is the capital of Japan?", "max_tokens": 48}
+{"id": "q0090", "class": "easy", "prompt": "Is 152 a prime number?", "max_tokens": 48}
+{"id": "q0091", "class": "easy", "prompt": "What is 76 times 11?", "max_tokens": 48}
+{"id": "q0092", "class": "easy", "prompt": "Convert 453 kilometres to miles.", "max_tokens": 48}
+{"id": "q0093", "class": "easy", "prompt": "What is 59 times 12?", "max_tokens": 48}
+{"id": "q0094", "class": "easy", "prompt": "Is 770 a prime number?", "max_tokens": 48}
+{"id": "q0095", "class": "easy", "prompt": "Is 58 a prime number?", "max_tokens": 48}
+{"id": "q0096", "class": "medium", "prompt": "Summarize why a B-tree matters to software engineers.", "max_tokens": 160}
+{"id": "q0097", "class": "hard", "prompt": "Design a key-value store. Compare two architectures, analyze the trade-offs, and implement the core component in Python.", "max_tokens": 320}
+{"id": "q0098", "class": "easy", "prompt": "What is the capital of Norway?", "max_tokens": 48}
+{"id": "q0099", "class": "easy", "prompt": "Is 265 a prime number?", "max_tokens": 48}
+{"id": "q0100", "class": "medium", "prompt": "Describe the main idea behind gradient descent in a short paragraph.", "max_tokens": 160}
+{"id": "q0101", "class": "easy", "prompt": "Convert 465 kilometres to miles.", "max_tokens": 48}
+{"id": "q0102", "class": "hard", "prompt": "Design a rate limiter. Compare two architectures, analyze the trade-offs, and implement the core component in Python.", "max_tokens": 320}
+{"id": "q0103", "class": "medium", "prompt": "Summarize why TCP congestion control matters to software engineers.", "max_tokens": 160}
+{"id": "q0104", "class": "easy", "prompt": "What is 93 times 11?", "max_tokens": 48}
+{"id": "q0105", "class": "easy", "prompt": "Name the official language of Spain.", "max_tokens": 48}
+{"id": "q0106", "class": "easy", "prompt": "What is the capital of Kenya?", "max_tokens": 48}
+{"id": "q0107", "class": "hard", "prompt": "Compare public-key cryptography and TCP congestion control: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0108", "class": "medium", "prompt": "Describe the main idea behind a bloom filter in a short paragraph.", "max_tokens": 160}
+{"id": "q0109", "class": "easy", "prompt": "Convert 188 kilometres to miles.", "max_tokens": 48}
+{"id": "q0110", "class": "medium", "prompt": "Explain how HTTP/2 multiplexing works.", "max_tokens": 160}
+{"id": "q0111", "class": "easy", "prompt": "What is 97 times 6?", "max_tokens": 48}
+{"id": "q0112", "class": "easy", "prompt": "Is 955 a prime number?", "max_tokens": 48}
+{"id": "q0113", "class": "medium", "prompt": "Describe the main idea behind virtual memory in a short paragraph.", "max_tokens": 160}
+{"id": "q0114", "class": "medium", "prompt": "Describe the main idea behind a bloom filter in a short paragraph.", "max_tokens": 160}
+{"id": "q0115", "class": "easy", "prompt": "Convert 402 kilometres to miles.", "max_tokens": 48}
+{"id": "q0116", "class": "hard", "prompt": "Compare virtual memory and gradient descent: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0117", "class": "easy", "prompt": "What is the capital of Nepal?", "max_tokens": 48}
+{"id": "q0118", "class": "medium", "prompt": "Give me three tips for using virtual memory well.", "max_tokens": 160}
+{"id": "q0119", "class": "easy", "prompt": "Name the official language of Ghana.", "max_tokens": 48}
+{"id": "q0120", "class": "easy", "prompt": "What is 40 times 3?", "max_tokens": 48}
+{"id": "q0121", "class": "medium", "prompt": "Give me three tips for using database indexing well.", "max_tokens": 160}
+{"id": "q0122", "class": "easy", "prompt": "What is the capital of Vietnam?", "max_tokens": 48}
+{"id": "q0123", "class": "easy", "prompt": "Is 459 a prime number?", "max_tokens": 48}
+{"id": "q0124", "class": "medium", "prompt": "Summarize why a hash map matters to software engineers.", "max_tokens": 160}
+{"id": "q0125", "class": "easy", "prompt": "Convert 93 kilometres to miles.", "max_tokens": 48}
+{"id": "q0126", "class": "easy", "prompt": "Convert 21 kilometres to miles.", "max_tokens": 48}
+{"id": "q0127", "class": "easy", "prompt": "Name the official language of Ghana.", "max_tokens": 48}
+{"id": "q0128", "class": "medium", "prompt": "Summarize why a bloom filter matters to software engineers.", "max_tokens": 160}
+{"id": "q0129", "class": "medium", "prompt": "Explain how the attention mechanism works.", "max_tokens": 160}
+{"id": "q0130", "class": "medium", "prompt": "Describe the main idea behind gradient descent in a short paragraph.", "max_tokens": 160}
+{"id": "q0131", "class": "easy", "prompt": "Name the official language of Japan.", "max_tokens": 48}
+{"id": "q0132", "class": "easy", "prompt": "Is 753 a prime number?", "max_tokens": 48}
+{"id": "q0133", "class": "medium", "prompt": "Describe the main idea behind HTTP/2 multiplexing in a short paragraph.", "max_tokens": 160}
+{"id": "q0134", "class": "easy", "prompt": "Convert 321 kilometres to miles.", "max_tokens": 48}
+{"id": "q0135", "class": "easy", "prompt": "What is the capital of Chile?", "max_tokens": 48}
+{"id": "q0136", "class": "easy", "prompt": "Name the official language of Poland.", "max_tokens": 48}
+{"id": "q0137", "class": "easy", "prompt": "Convert 285 kilometres to miles.", "max_tokens": 48}
+{"id": "q0138", "class": "easy", "prompt": "Name the official language of Nepal.", "max_tokens": 48}
+{"id": "q0139", "class": "medium", "prompt": "Describe the main idea behind a load balancer in a short paragraph.", "max_tokens": 160}
+{"id": "q0140", "class": "easy", "prompt": "What is the capital of Chile?", "max_tokens": 48}
+{"id": "q0141", "class": "easy", "prompt": "Name the official language of Poland.", "max_tokens": 48}
+{"id": "q0142", "class": "easy", "prompt": "Name the official language of Peru.", "max_tokens": 48}
+{"id": "q0143", "class": "easy", "prompt": "What is 96 times 5?", "max_tokens": 48}
+{"id": "q0144", "class": "easy", "prompt": "Is 393 a prime number?", "max_tokens": 48}
+{"id": "q0145", "class": "easy", "prompt": "What is 98 times 12?", "max_tokens": 48}
+{"id": "q0146", "class": "easy", "prompt": "What is 30 times 3?", "max_tokens": 48}
+{"id": "q0147", "class": "easy", "prompt": "Name the official language of Kenya.", "max_tokens": 48}
+{"id": "q0148", "class": "easy", "prompt": "Is 249 a prime number?", "max_tokens": 48}
+{"id": "q0149", "class": "medium", "prompt": "Give me three tips for using RAID 5 well.", "max_tokens": 160}
+{"id": "q0150", "class": "easy", "prompt": "What is 95 times 3?", "max_tokens": 48}
+{"id": "q0151", "class": "medium", "prompt": "Explain how a bloom filter works.", "max_tokens": 160}
+{"id": "q0152", "class": "easy", "prompt": "Is 525 a prime number?", "max_tokens": 48}
+{"id": "q0153", "class": "easy", "prompt": "What is 27 times 17?", "max_tokens": 48}
+{"id": "q0154", "class": "easy", "prompt": "Name the official language of Poland.", "max_tokens": 48}
+{"id": "q0155", "class": "hard", "prompt": "Debug and optimize this approach: we store a leaderboard state in a single SQL table and it is slow at scale. Explain why step by step and propose an algorithm with its complexity.", "max_tokens": 320}
+{"id": "q0156", "class": "medium", "prompt": "Give me three tips for using consistent hashing well.", "max_tokens": 160}
+{"id": "q0157", "class": "medium", "prompt": "Give me three tips for using consistent hashing well.", "max_tokens": 160}
+{"id": "q0158", "class": "easy", "prompt": "What is 93 times 11?", "max_tokens": 48}
+{"id": "q0159", "class": "medium", "prompt": "Give me three tips for using virtual memory well.", "max_tokens": 160}
+{"id": "q0160", "class": "easy", "prompt": "What is the capital of Chile?", "max_tokens": 48}
+{"id": "q0161", "class": "easy", "prompt": "Convert 165 kilometres to miles.", "max_tokens": 48}
+{"id": "q0162", "class": "medium", "prompt": "Explain how public-key cryptography works.", "max_tokens": 160}
+{"id": "q0163", "class": "easy", "prompt": "Name the official language of Norway.", "max_tokens": 48}
+{"id": "q0164", "class": "medium", "prompt": "Explain how a bloom filter works.", "max_tokens": 160}
+{"id": "q0165", "class": "easy", "prompt": "Is 527 a prime number?", "max_tokens": 48}
+{"id": "q0166", "class": "easy", "prompt": "What is 65 times 15?", "max_tokens": 48}
+{"id": "q0167", "class": "hard", "prompt": "Compare a hash map and the attention mechanism: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0168", "class": "easy", "prompt": "Convert 154 kilometres to miles.", "max_tokens": 48}
+{"id": "q0169", "class": "medium", "prompt": "Give me three tips for using virtual memory well.", "max_tokens": 160}
+{"id": "q0170", "class": "easy", "prompt": "Convert 225 kilometres to miles.", "max_tokens": 48}
+{"id": "q0171", "class": "easy", "prompt": "Name the official language of Poland.", "max_tokens": 48}
+{"id": "q0172", "class": "medium", "prompt": "Give me three tips for using DNS resolution well.", "max_tokens": 160}
+{"id": "q0173", "class": "medium", "prompt": "Describe the main idea behind a hash map in a short paragraph.", "max_tokens": 160}
+{"id": "q0174", "class": "hard", "prompt": "Compare a hash map and garbage collection: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0175", "class": "medium", "prompt": "Describe the main idea behind consistent hashing in a short paragraph.", "max_tokens": 160}
+{"id": "q0176", "class": "easy", "prompt": "Convert 196 kilometres to miles.", "max_tokens": 48}
+{"id": "q0177", "class": "easy", "prompt": "Name the official language of Poland.", "max_tokens": 48}
+{"id": "q0178", "class": "easy", "prompt": "Name the official language of Vietnam.", "max_tokens": 48}
+{"id": "q0179", "class": "medium", "prompt": "Give me three tips for using gradient descent well.", "max_tokens": 160}
+{"id": "q0180", "class": "medium", "prompt": "Give me three tips for using a hash map well.", "max_tokens": 160}
+{"id": "q0181", "class": "medium", "prompt": "Explain how HTTP/2 multiplexing works.", "max_tokens": 160}
+{"id": "q0182", "class": "easy", "prompt": "What is the capital of Brazil?", "max_tokens": 48}
+{"id": "q0183", "class": "medium", "prompt": "Describe the main idea behind a CPU cache in a short paragraph.", "max_tokens": 160}
+{"id": "q0184", "class": "medium", "prompt": "Describe the main idea behind virtual memory in a short paragraph.", "max_tokens": 160}
+{"id": "q0185", "class": "easy", "prompt": "What is the capital of Peru?", "max_tokens": 48}
+{"id": "q0186", "class": "easy", "prompt": "Convert 394 kilometres to miles.", "max_tokens": 48}
+{"id": "q0187", "class": "easy", "prompt": "Is 671 a prime number?", "max_tokens": 48}
+{"id": "q0188", "class": "hard", "prompt": "Compare a B-tree and DNS resolution: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0189", "class": "hard", "prompt": "Design a leaderboard. Compare two architectures, analyze the trade-offs, and implement the core component in Python.", "max_tokens": 320}
+{"id": "q0190", "class": "easy", "prompt": "Convert 296 kilometres to miles.", "max_tokens": 48}
+{"id": "q0191", "class": "medium", "prompt": "Give me three tips for using the attention mechanism well.", "max_tokens": 160}
+{"id": "q0192", "class": "hard", "prompt": "Design a rate limiter. Compare two architectures, analyze the trade-offs, and implement the core component in Python.", "max_tokens": 320}
+{"id": "q0193", "class": "easy", "prompt": "What is 25 times 12?", "max_tokens": 48}
+{"id": "q0194", "class": "medium", "prompt": "Explain how TCP congestion control works.", "max_tokens": 160}
+{"id": "q0195", "class": "easy", "prompt": "Name the official language of Ghana.", "max_tokens": 48}
+{"id": "q0196", "class": "easy", "prompt": "Convert 8 kilometres to miles.", "max_tokens": 48}
+{"id": "q0197", "class": "medium", "prompt": "Give me three tips for using a B-tree well.", "max_tokens": 160}
+{"id": "q0198", "class": "easy", "prompt": "Convert 327 kilometres to miles.", "max_tokens": 48}
+{"id": "q0199", "class": "medium", "prompt": "Give me three tips for using public-key cryptography well.", "max_tokens": 160}
+{"id": "q0200", "class": "easy", "prompt": "Is 716 a prime number?", "max_tokens": 48}
+{"id": "q0201", "class": "easy", "prompt": "Is 843 a prime number?", "max_tokens": 48}
+{"id": "q0202", "class": "easy", "prompt": "Name the official language of Vietnam.", "max_tokens": 48}
+{"id": "q0203", "class": "easy", "prompt": "What is 23 times 11?", "max_tokens": 48}
+{"id": "q0204", "class": "medium", "prompt": "Describe the main idea behind consistent hashing in a short paragraph.", "max_tokens": 160}
+{"id": "q0205", "class": "easy", "prompt": "Name the official language of Poland.", "max_tokens": 48}
+{"id": "q0206", "class": "easy", "prompt": "Convert 95 kilometres to miles.", "max_tokens": 48}
+{"id": "q0207", "class": "easy", "prompt": "Convert 410 kilometres to miles.", "max_tokens": 48}
+{"id": "q0208", "class": "easy", "prompt": "Convert 452 kilometres to miles.", "max_tokens": 48}
+{"id": "q0209", "class": "easy", "prompt": "Convert 286 kilometres to miles.", "max_tokens": 48}
+{"id": "q0210", "class": "easy", "prompt": "What is 22 times 10?", "max_tokens": 48}
+{"id": "q0211", "class": "medium", "prompt": "Give me three tips for using virtual memory well.", "max_tokens": 160}
+{"id": "q0212", "class": "medium", "prompt": "Give me three tips for using consistent hashing well.", "max_tokens": 160}
+{"id": "q0213", "class": "medium", "prompt": "Explain how a load balancer works.", "max_tokens": 160}
+{"id": "q0214", "class": "easy", "prompt": "What is 51 times 14?", "max_tokens": 48}
+{"id": "q0215", "class": "easy", "prompt": "Is 402 a prime number?", "max_tokens": 48}
+{"id": "q0216", "class": "easy", "prompt": "Is 388 a prime number?", "max_tokens": 48}
+{"id": "q0217", "class": "easy", "prompt": "Name the official language of Vietnam.", "max_tokens": 48}
+{"id": "q0218", "class": "easy", "prompt": "What is 27 times 9?", "max_tokens": 48}
+{"id": "q0219", "class": "easy", "prompt": "Is 830 a prime number?", "max_tokens": 48}
+{"id": "q0220", "class": "medium", "prompt": "Describe the main idea behind a CPU cache in a short paragraph.", "max_tokens": 160}
+{"id": "q0221", "class": "medium", "prompt": "Summarize why a load balancer matters to software engineers.", "max_tokens": 160}
+{"id": "q0222", "class": "hard", "prompt": "Design a key-value store. Compare two architectures, analyze the trade-offs, and implement the core component in Python.", "max_tokens": 320}
+{"id": "q0223", "class": "easy", "prompt": "What is 50 times 3?", "max_tokens": 48}
+{"id": "q0224", "class": "medium", "prompt": "Describe the main idea behind gradient descent in a short paragraph.", "max_tokens": 160}
+{"id": "q0225", "class": "easy", "prompt": "What is the capital of Chile?", "max_tokens": 48}
+{"id": "q0226", "class": "medium", "prompt": "Describe the main idea behind RAID 5 in a short paragraph.", "max_tokens": 160}
+{"id": "q0227", "class": "easy", "prompt": "What is the capital of Chile?", "max_tokens": 48}
+{"id": "q0228", "class": "easy", "prompt": "Name the official language of Poland.", "max_tokens": 48}
+{"id": "q0229", "class": "easy", "prompt": "What is the capital of Vietnam?", "max_tokens": 48}
+{"id": "q0230", "class": "hard", "prompt": "Debug and optimize this approach: we store a rate limiter state in a single SQL table and it is slow at scale. Explain why step by step and propose an algorithm with its complexity.", "max_tokens": 320}
+{"id": "q0231", "class": "medium", "prompt": "Give me three tips for using RAID 5 well.", "max_tokens": 160}
+{"id": "q0232", "class": "easy", "prompt": "What is the capital of Norway?", "max_tokens": 48}
+{"id": "q0233", "class": "easy", "prompt": "Is 361 a prime number?", "max_tokens": 48}
+{"id": "q0234", "class": "easy", "prompt": "What is 27 times 16?", "max_tokens": 48}
+{"id": "q0235", "class": "medium", "prompt": "Describe the main idea behind the attention mechanism in a short paragraph.", "max_tokens": 160}
+{"id": "q0236", "class": "easy", "prompt": "Name the official language of Chile.", "max_tokens": 48}
+{"id": "q0237", "class": "medium", "prompt": "Give me three tips for using a load balancer well.", "max_tokens": 160}
+{"id": "q0238", "class": "easy", "prompt": "What is the capital of Canada?", "max_tokens": 48}
+{"id": "q0239", "class": "hard", "prompt": "Design a notification service. Compare two architectures, analyze the trade-offs, and implement the core component in Python.", "max_tokens": 320}
+{"id": "q0240", "class": "easy", "prompt": "What is the capital of India?", "max_tokens": 48}
+{"id": "q0241", "class": "easy", "prompt": "Is 126 a prime number?", "max_tokens": 48}
+{"id": "q0242", "class": "easy", "prompt": "Name the official language of Mexico.", "max_tokens": 48}
+{"id": "q0243", "class": "medium", "prompt": "Give me three tips for using a load balancer well.", "max_tokens": 160}
+{"id": "q0244", "class": "easy", "prompt": "Convert 363 kilometres to miles.", "max_tokens": 48}
+{"id": "q0245", "class": "easy", "prompt": "Name the official language of Kenya.", "max_tokens": 48}
+{"id": "q0246", "class": "medium", "prompt": "Summarize why a CPU cache matters to software engineers.", "max_tokens": 160}
+{"id": "q0247", "class": "easy", "prompt": "Is 280 a prime number?", "max_tokens": 48}
+{"id": "q0248", "class": "medium", "prompt": "Summarize why public-key cryptography matters to software engineers.", "max_tokens": 160}
+{"id": "q0249", "class": "easy", "prompt": "What is 51 times 12?", "max_tokens": 48}
+{"id": "q0250", "class": "easy", "prompt": "Name the official language of Chile.", "max_tokens": 48}
+{"id": "q0251", "class": "medium", "prompt": "Summarize why RAID 5 matters to software engineers.", "max_tokens": 160}
+{"id": "q0252", "class": "easy", "prompt": "Is 90 a prime number?", "max_tokens": 48}
+{"id": "q0253", "class": "medium", "prompt": "Summarize why gradient descent matters to software engineers.", "max_tokens": 160}
+{"id": "q0254", "class": "easy", "prompt": "What is 98 times 3?", "max_tokens": 48}
+{"id": "q0255", "class": "hard", "prompt": "Compare gradient descent and TCP congestion control: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0256", "class": "medium", "prompt": "Describe the main idea behind RAID 5 in a short paragraph.", "max_tokens": 160}
+{"id": "q0257", "class": "easy", "prompt": "Name the official language of Vietnam.", "max_tokens": 48}
+{"id": "q0258", "class": "easy", "prompt": "Is 496 a prime number?", "max_tokens": 48}
+{"id": "q0259", "class": "medium", "prompt": "Give me three tips for using garbage collection well.", "max_tokens": 160}
+{"id": "q0260", "class": "easy", "prompt": "Name the official language of Poland.", "max_tokens": 48}
+{"id": "q0261", "class": "easy", "prompt": "What is the capital of India?", "max_tokens": 48}
+{"id": "q0262", "class": "easy", "prompt": "Name the official language of Chile.", "max_tokens": 48}
+{"id": "q0263", "class": "medium", "prompt": "Give me three tips for using TCP congestion control well.", "max_tokens": 160}
+{"id": "q0264", "class": "easy", "prompt": "Convert 131 kilometres to miles.", "max_tokens": 48}
+{"id": "q0265", "class": "easy", "prompt": "Name the official language of Japan.", "max_tokens": 48}
+{"id": "q0266", "class": "medium", "prompt": "Give me three tips for using a bloom filter well.", "max_tokens": 160}
+{"id": "q0267", "class": "easy", "prompt": "Is 420 a prime number?", "max_tokens": 48}
+{"id": "q0268", "class": "medium", "prompt": "Give me three tips for using consistent hashing well.", "max_tokens": 160}
+{"id": "q0269", "class": "medium", "prompt": "Describe the main idea behind gradient descent in a short paragraph.", "max_tokens": 160}
+{"id": "q0270", "class": "easy", "prompt": "Convert 226 kilometres to miles.", "max_tokens": 48}
+{"id": "q0271", "class": "medium", "prompt": "Give me three tips for using a B-tree well.", "max_tokens": 160}
+{"id": "q0272", "class": "easy", "prompt": "Is 868 a prime number?", "max_tokens": 48}
+{"id": "q0273", "class": "easy", "prompt": "What is 51 times 3?", "max_tokens": 48}
+{"id": "q0274", "class": "easy", "prompt": "What is the capital of Egypt?", "max_tokens": 48}
+{"id": "q0275", "class": "hard", "prompt": "Design a web crawler. Compare two architectures, analyze the trade-offs, and implement the core component in Python.", "max_tokens": 320}
+{"id": "q0276", "class": "hard", "prompt": "Compare public-key cryptography and RAID 5: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0277", "class": "hard", "prompt": "Debug and optimize this approach: we store an LRU cache state in a single SQL table and it is slow at scale. Explain why step by step and propose an algorithm with its complexity.", "max_tokens": 320}
+{"id": "q0278", "class": "medium", "prompt": "Give me three tips for using RAID 5 well.", "max_tokens": 160}
+{"id": "q0279", "class": "hard", "prompt": "Design a web crawler. Compare two architectures, analyze the trade-offs, and implement the core component in Python.", "max_tokens": 320}
+{"id": "q0280", "class": "easy", "prompt": "Name the official language of Peru.", "max_tokens": 48}
+{"id": "q0281", "class": "hard", "prompt": "Compare public-key cryptography and garbage collection: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0282", "class": "easy", "prompt": "Name the official language of Poland.", "max_tokens": 48}
+{"id": "q0283", "class": "hard", "prompt": "Compare gradient descent and a hash map: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0284", "class": "easy", "prompt": "Convert 430 kilometres to miles.", "max_tokens": 48}
+{"id": "q0285", "class": "easy", "prompt": "Name the official language of Norway.", "max_tokens": 48}
+{"id": "q0286", "class": "easy", "prompt": "Name the official language of Ghana.", "max_tokens": 48}
+{"id": "q0287", "class": "easy", "prompt": "Is 436 a prime number?", "max_tokens": 48}
+{"id": "q0288", "class": "easy", "prompt": "Convert 447 kilometres to miles.", "max_tokens": 48}
+{"id": "q0289", "class": "easy", "prompt": "What is 85 times 15?", "max_tokens": 48}
+{"id": "q0290", "class": "easy", "prompt": "Name the official language of Brazil.", "max_tokens": 48}
+{"id": "q0291", "class": "easy", "prompt": "Name the official language of Nepal.", "max_tokens": 48}
+{"id": "q0292", "class": "easy", "prompt": "What is 75 times 4?", "max_tokens": 48}
+{"id": "q0293", "class": "easy", "prompt": "Is 389 a prime number?", "max_tokens": 48}
+{"id": "q0294", "class": "medium", "prompt": "Give me three tips for using a B-tree well.", "max_tokens": 160}
+{"id": "q0295", "class": "easy", "prompt": "Name the official language of Japan.", "max_tokens": 48}
+{"id": "q0296", "class": "medium", "prompt": "Give me three tips for using public-key cryptography well.", "max_tokens": 160}
+{"id": "q0297", "class": "easy", "prompt": "Convert 175 kilometres to miles.", "max_tokens": 48}
+{"id": "q0298", "class": "medium", "prompt": "Give me three tips for using garbage collection well.", "max_tokens": 160}
+{"id": "q0299", "class": "medium", "prompt": "Give me three tips for using database indexing well.", "max_tokens": 160}
+{"id": "q0300", "class": "medium", "prompt": "Give me three tips for using TCP congestion control well.", "max_tokens": 160}
+{"id": "q0301", "class": "medium", "prompt": "Describe the main idea behind a load balancer in a short paragraph.", "max_tokens": 160}
+{"id": "q0302", "class": "hard", "prompt": "Compare garbage collection and a bloom filter: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0303", "class": "hard", "prompt": "Compare a B-tree and consistent hashing: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0304", "class": "easy", "prompt": "Convert 464 kilometres to miles.", "max_tokens": 48}
+{"id": "q0305", "class": "easy", "prompt": "Convert 409 kilometres to miles.", "max_tokens": 48}
+{"id": "q0306", "class": "easy", "prompt": "Convert 193 kilometres to miles.", "max_tokens": 48}
+{"id": "q0307", "class": "easy", "prompt": "What is 79 times 16?", "max_tokens": 48}
+{"id": "q0308", "class": "easy", "prompt": "What is 33 times 8?", "max_tokens": 48}
+{"id": "q0309", "class": "easy", "prompt": "Name the official language of Egypt.", "max_tokens": 48}
+{"id": "q0310", "class": "easy", "prompt": "Is 196 a prime number?", "max_tokens": 48}
+{"id": "q0311", "class": "easy", "prompt": "Convert 237 kilometres to miles.", "max_tokens": 48}
+{"id": "q0312", "class": "easy", "prompt": "What is the capital of Mexico?", "max_tokens": 48}
+{"id": "q0313", "class": "hard", "prompt": "Compare DNS resolution and garbage collection: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0314", "class": "easy", "prompt": "Convert 302 kilometres to miles.", "max_tokens": 48}
+{"id": "q0315", "class": "easy", "prompt": "Name the official language of Vietnam.", "max_tokens": 48}
+{"id": "q0316", "class": "easy", "prompt": "Convert 103 kilometres to miles.", "max_tokens": 48}
+{"id": "q0317", "class": "hard", "prompt": "Debug and optimize this approach: we store a rate limiter state in a single SQL table and it is slow at scale. Explain why step by step and propose an algorithm with its complexity.", "max_tokens": 320}
+{"id": "q0318", "class": "easy", "prompt": "Is 417 a prime number?", "max_tokens": 48}
+{"id": "q0319", "class": "easy", "prompt": "Convert 13 kilometres to miles.", "max_tokens": 48}
+{"id": "q0320", "class": "hard", "prompt": "Compare the attention mechanism and gradient descent: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0321", "class": "easy", "prompt": "What is the capital of Turkey?", "max_tokens": 48}
+{"id": "q0322", "class": "medium", "prompt": "Summarize why virtual memory matters to software engineers.", "max_tokens": 160}
+{"id": "q0323", "class": "medium", "prompt": "Summarize why virtual memory matters to software engineers.", "max_tokens": 160}
+{"id": "q0324", "class": "medium", "prompt": "Summarize why public-key cryptography matters to software engineers.", "max_tokens": 160}
+{"id": "q0325", "class": "medium", "prompt": "Explain how a load balancer works.", "max_tokens": 160}
+{"id": "q0326", "class": "medium", "prompt": "Explain how HTTP/2 multiplexing works.", "max_tokens": 160}
+{"id": "q0327", "class": "medium", "prompt": "Explain how a load balancer works.", "max_tokens": 160}
+{"id": "q0328", "class": "easy", "prompt": "Name the official language of India.", "max_tokens": 48}
+{"id": "q0329", "class": "easy", "prompt": "Is 947 a prime number?", "max_tokens": 48}
+{"id": "q0330", "class": "hard", "prompt": "Compare gradient descent and DNS resolution: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0331", "class": "easy", "prompt": "Name the official language of Chile.", "max_tokens": 48}
+{"id": "q0332", "class": "medium", "prompt": "Summarize why a B-tree matters to software engineers.", "max_tokens": 160}
+{"id": "q0333", "class": "easy", "prompt": "What is the capital of Norway?", "max_tokens": 48}
+{"id": "q0334", "class": "medium", "prompt": "Describe the main idea behind the attention mechanism in a short paragraph.", "max_tokens": 160}
+{"id": "q0335", "class": "hard", "prompt": "Compare HTTP/2 multiplexing and garbage collection: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0336", "class": "medium", "prompt": "Explain how gradient descent works.", "max_tokens": 160}
+{"id": "q0337", "class": "easy", "prompt": "Name the official language of Ghana.", "max_tokens": 48}
+{"id": "q0338", "class": "medium", "prompt": "Summarize why the attention mechanism matters to software engineers.", "max_tokens": 160}
+{"id": "q0339", "class": "medium", "prompt": "Summarize why a B-tree matters to software engineers.", "max_tokens": 160}
+{"id": "q0340", "class": "medium", "prompt": "Give me three tips for using a hash map well.", "max_tokens": 160}
+{"id": "q0341", "class": "medium", "prompt": "Summarize why virtual memory matters to software engineers.", "max_tokens": 160}
+{"id": "q0342", "class": "medium", "prompt": "Give me three tips for using a load balancer well.", "max_tokens": 160}
+{"id": "q0343", "class": "medium", "prompt": "Explain how public-key cryptography works.", "max_tokens": 160}
+{"id": "q0344", "class": "easy", "prompt": "What is the capital of Chile?", "max_tokens": 48}
+{"id": "q0345", "class": "hard", "prompt": "Design a rate limiter. Compare two architectures, analyze the trade-offs, and implement the core component in Python.", "max_tokens": 320}
+{"id": "q0346", "class": "easy", "prompt": "Is 188 a prime number?", "max_tokens": 48}
+{"id": "q0347", "class": "easy", "prompt": "Convert 345 kilometres to miles.", "max_tokens": 48}
+{"id": "q0348", "class": "hard", "prompt": "Compare a bloom filter and public-key cryptography: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0349", "class": "medium", "prompt": "Explain how RAID 5 works.", "max_tokens": 160}
+{"id": "q0350", "class": "medium", "prompt": "Summarize why TCP congestion control matters to software engineers.", "max_tokens": 160}
+{"id": "q0351", "class": "medium", "prompt": "Describe the main idea behind consistent hashing in a short paragraph.", "max_tokens": 160}
+{"id": "q0352", "class": "easy", "prompt": "What is 58 times 6?", "max_tokens": 48}
+{"id": "q0353", "class": "hard", "prompt": "Debug and optimize this approach: we store an LRU cache state in a single SQL table and it is slow at scale. Explain why step by step and propose an algorithm with its complexity.", "max_tokens": 320}
+{"id": "q0354", "class": "hard", "prompt": "Compare HTTP/2 multiplexing and TCP congestion control: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0355", "class": "easy", "prompt": "What is 27 times 17?", "max_tokens": 48}
+{"id": "q0356", "class": "easy", "prompt": "What is 94 times 3?", "max_tokens": 48}
+{"id": "q0357", "class": "easy", "prompt": "Convert 126 kilometres to miles.", "max_tokens": 48}
+{"id": "q0358", "class": "hard", "prompt": "Compare a CPU cache and garbage collection: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0359", "class": "medium", "prompt": "Describe the main idea behind a CPU cache in a short paragraph.", "max_tokens": 160}
+{"id": "q0360", "class": "medium", "prompt": "Describe the main idea behind database indexing in a short paragraph.", "max_tokens": 160}
+{"id": "q0361", "class": "medium", "prompt": "Explain how gradient descent works.", "max_tokens": 160}
+{"id": "q0362", "class": "medium", "prompt": "Describe the main idea behind public-key cryptography in a short paragraph.", "max_tokens": 160}
+{"id": "q0363", "class": "easy", "prompt": "What is 26 times 3?", "max_tokens": 48}
+{"id": "q0364", "class": "easy", "prompt": "Convert 406 kilometres to miles.", "max_tokens": 48}
+{"id": "q0365", "class": "medium", "prompt": "Summarize why a hash map matters to software engineers.", "max_tokens": 160}
+{"id": "q0366", "class": "easy", "prompt": "What is the capital of Norway?", "max_tokens": 48}
+{"id": "q0367", "class": "medium", "prompt": "Explain how garbage collection works.", "max_tokens": 160}
+{"id": "q0368", "class": "easy", "prompt": "Convert 264 kilometres to miles.", "max_tokens": 48}
+{"id": "q0369", "class": "easy", "prompt": "Name the official language of Egypt.", "max_tokens": 48}
+{"id": "q0370", "class": "hard", "prompt": "Design a file sync tool. Compare two architectures, analyze the trade-offs, and implement the core component in Python.", "max_tokens": 320}
+{"id": "q0371", "class": "medium", "prompt": "Summarize why consistent hashing matters to software engineers.", "max_tokens": 160}
+{"id": "q0372", "class": "medium", "prompt": "Explain how TCP congestion control works.", "max_tokens": 160}
+{"id": "q0373", "class": "hard", "prompt": "Debug and optimize this approach: we store a ride-matching service state in a single SQL table and it is slow at scale. Explain why step by step and propose an algorithm with its complexity.", "max_tokens": 320}
+{"id": "q0374", "class": "medium", "prompt": "Give me three tips for using consistent hashing well.", "max_tokens": 160}
+{"id": "q0375", "class": "easy", "prompt": "What is the capital of Poland?", "max_tokens": 48}
+{"id": "q0376", "class": "medium", "prompt": "Explain how public-key cryptography works.", "max_tokens": 160}
+{"id": "q0377", "class": "easy", "prompt": "Is 611 a prime number?", "max_tokens": 48}
+{"id": "q0378", "class": "medium", "prompt": "Give me three tips for using a load balancer well.", "max_tokens": 160}
+{"id": "q0379", "class": "easy", "prompt": "Is 490 a prime number?", "max_tokens": 48}
+{"id": "q0380", "class": "easy", "prompt": "What is the capital of Peru?", "max_tokens": 48}
+{"id": "q0381", "class": "easy", "prompt": "What is 64 times 13?", "max_tokens": 48}
+{"id": "q0382", "class": "medium", "prompt": "Give me three tips for using a bloom filter well.", "max_tokens": 160}
+{"id": "q0383", "class": "medium", "prompt": "Summarize why a bloom filter matters to software engineers.", "max_tokens": 160}
+{"id": "q0384", "class": "easy", "prompt": "Convert 193 kilometres to miles.", "max_tokens": 48}
+{"id": "q0385", "class": "hard", "prompt": "Compare RAID 5 and garbage collection: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0386", "class": "easy", "prompt": "What is the capital of Kenya?", "max_tokens": 48}
+{"id": "q0387", "class": "easy", "prompt": "Convert 417 kilometres to miles.", "max_tokens": 48}
+{"id": "q0388", "class": "easy", "prompt": "What is the capital of Poland?", "max_tokens": 48}
+{"id": "q0389", "class": "medium", "prompt": "Give me three tips for using HTTP/2 multiplexing well.", "max_tokens": 160}
+{"id": "q0390", "class": "medium", "prompt": "Give me three tips for using TCP congestion control well.", "max_tokens": 160}
+{"id": "q0391", "class": "hard", "prompt": "Compare a load balancer and HTTP/2 multiplexing: derive when each is preferable and analyze their complexity.", "max_tokens": 320}
+{"id": "q0392", "class": "easy", "prompt": "Is 267 a prime number?", "max_tokens": 48}
+{"id": "q0393", "class": "easy", "prompt": "Name the official language of Egypt.", "max_tokens": 48}
+{"id": "q0394", "class": "medium", "prompt": "Summarize why HTTP/2 multiplexing matters to software engineers.", "max_tokens": 160}
+{"id": "q0395", "class": "easy", "prompt": "Convert 295 kilometres to miles.", "max_tokens": 48}
+{"id": "q0396", "class": "easy", "prompt": "Name the official language of Japan.", "max_tokens": 48}
+{"id": "q0397", "class": "medium", "prompt": "Summarize why a hash map matters to software engineers.", "max_tokens": 160}
+{"id": "q0398", "class": "easy", "prompt": "Convert 473 kilometres to miles.", "max_tokens": 48}
+{"id": "q0399", "class": "easy", "prompt": "What is the capital of India?", "max_tokens": 48}

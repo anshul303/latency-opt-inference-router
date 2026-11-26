@@ -1,0 +1,180 @@
+{
+ "models": {
+  "qwen3-1.7b": {
+   "parallel": 2,
+   "ctx_per_slot": 4096,
+   "base_mib": 1260,
+   "kv_per_slot_mib": 448,
+   "footprint_mib": 2156,
+   "rule": "max aggregate tok/s s.t. per-request >= 70% of B=1, fits VRAM minus 512 MiB",
+   "sweep": [
+    {
+     "B": 1,
+     "per_req_tps": 143.1,
+     "aggregate_tps": 141.5,
+     "ttft_p50_ms": 17.7,
+     "ttft_max_ms": 17.8,
+     "e2e_p50_ms": 896.5,
+     "footprint_mib": 1708,
+     "per_req_frac": 1.0,
+     "rejected": []
+    },
+    {
+     "B": 2,
+     "per_req_tps": 133.9,
+     "aggregate_tps": 261.1,
+     "ttft_p50_ms": 31.5,
+     "ttft_max_ms": 39.1,
+     "e2e_p50_ms": 987.7,
+     "footprint_mib": 2156,
+     "per_req_frac": 0.936,
+     "rejected": []
+    },
+    {
+     "B": 4,
+     "per_req_tps": 100.0,
+     "aggregate_tps": 385.2,
+     "ttft_p50_ms": 60.1,
+     "ttft_max_ms": 61.8,
+     "e2e_p50_ms": 1326.4,
+     "footprint_mib": 3052,
+     "per_req_frac": 0.699,
+     "rejected": [
+      "per-request speed 69.9% < 70%"
+     ]
+    },
+    {
+     "B": 8,
+     "per_req_tps": 79.0,
+     "aggregate_tps": 597.2,
+     "ttft_p50_ms": 104.1,
+     "ttft_max_ms": 120.9,
+     "e2e_p50_ms": 1715.4,
+     "footprint_mib": 4844,
+     "per_req_frac": 0.552,
+     "rejected": [
+      "per-request speed 55.2% < 70%"
+     ]
+    }
+   ]
+  },
+  "gemma3-4b": {
+   "parallel": 4,
+   "ctx_per_slot": 4096,
+   "base_mib": 2604,
+   "kv_per_slot_mib": 256,
+   "footprint_mib": 3628,
+   "rule": "max aggregate tok/s s.t. per-request >= 70% of B=1, fits VRAM minus 512 MiB",
+   "sweep": [
+    {
+     "B": 1,
+     "per_req_tps": 67.3,
+     "aggregate_tps": 66.3,
+     "ttft_p50_ms": 43.2,
+     "ttft_max_ms": 43.6,
+     "e2e_p50_ms": 1990.4,
+     "footprint_mib": 2860,
+     "per_req_frac": 1.0,
+     "rejected": []
+    },
+    {
+     "B": 2,
+     "per_req_tps": 64.2,
+     "aggregate_tps": 125.5,
+     "ttft_p50_ms": 66.2,
+     "ttft_max_ms": 68.6,
+     "e2e_p50_ms": 2047.6,
+     "footprint_mib": 3116,
+     "per_req_frac": 0.954,
+     "rejected": []
+    },
+    {
+     "B": 4,
+     "per_req_tps": 54.5,
+     "aggregate_tps": 209.1,
+     "ttft_p50_ms": 109.7,
+     "ttft_max_ms": 136.4,
+     "e2e_p50_ms": 2478.1,
+     "footprint_mib": 3628,
+     "per_req_frac": 0.81,
+     "rejected": []
+    },
+    {
+     "B": 8,
+     "per_req_tps": 45.2,
+     "aggregate_tps": 342.3,
+     "ttft_p50_ms": 174.4,
+     "ttft_max_ms": 198.4,
+     "e2e_p50_ms": 2955.1,
+     "footprint_mib": 4652,
+     "per_req_frac": 0.672,
+     "rejected": [
+      "per-request speed 67.2% < 70%"
+     ]
+    }
+   ]
+  },
+  "qwen3-vl-2b": {
+   "parallel": 4,
+   "ctx_per_slot": 4096,
+   "base_mib": 2042,
+   "kv_per_slot_mib": 448,
+   "footprint_mib": 3834,
+   "rule": "max aggregate tok/s s.t. per-request >= 70% of B=1, fits VRAM minus 512 MiB",
+   "sweep": [
+    {
+     "B": 1,
+     "per_req_tps": 152.5,
+     "aggregate_tps": 150.5,
+     "ttft_p50_ms": 17.6,
+     "ttft_max_ms": 17.8,
+     "e2e_p50_ms": 845.8,
+     "footprint_mib": 2490,
+     "per_req_frac": 1.0,
+     "rejected": []
+    },
+    {
+     "B": 2,
+     "per_req_tps": 138.9,
+     "aggregate_tps": 271.7,
+     "ttft_p50_ms": 24.8,
+     "ttft_max_ms": 32.3,
+     "e2e_p50_ms": 938.2,
+     "footprint_mib": 2938,
+     "per_req_frac": 0.911,
+     "rejected": []
+    },
+    {
+     "B": 4,
+     "per_req_tps": 110.8,
+     "aggregate_tps": 425.1,
+     "ttft_p50_ms": 57.0,
+     "ttft_max_ms": 57.9,
+     "e2e_p50_ms": 1194.8,
+     "footprint_mib": 3834,
+     "per_req_frac": 0.727,
+     "rejected": []
+    },
+    {
+     "B": 8,
+     "per_req_tps": 87.2,
+     "aggregate_tps": 660.0,
+     "ttft_p50_ms": 86.3,
+     "ttft_max_ms": 107.3,
+     "e2e_p50_ms": 1564.2,
+     "footprint_mib": 5626,
+     "per_req_frac": 0.572,
+     "rejected": [
+      "per-request speed 57.2% < 70%"
+     ]
+    }
+   ]
+  }
+ },
+ "node_id": "gpu-4070",
+ "accelerator": "NVIDIA GeForce RTX 4070 Laptop GPU",
+ "vram_total_mib": 8188,
+ "host": "rakshit",
+ "profiled_at": "2026-11-26 19:06",
+ "rescored_at": "2026-11-26 19:12"
+}

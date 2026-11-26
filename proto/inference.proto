@@ -1,0 +1,100 @@
+syntax = "proto3";
+
+package inference.v1;
+
+// Model size classes. The router maps a prompt to a tier; each worker
+// advertises which tiers (models) it can serve.
+enum Tier {
+  TIER_UNSPECIFIED = 0;  // let the router decide
+  TIER_SMALL = 1;
+  TIER_MEDIUM = 2;
+  TIER_LARGE = 3;
+}
+
+// What kind of work a request is. Task is a HARD constraint (an OCR request
+// can only go to a vision model); tier is a soft choice within chat.
+enum Task {
+  TASK_UNSPECIFIED = 0;  // treated as CHAT
+  TASK_CHAT = 1;
+  TASK_VISION = 2;       // image understanding / OCR; needs images
+}
+
+// One model a worker can serve, keyed by (task, tier), with its own live load.
+// With llama.cpp each model is a separate server with its own batch slots,
+// so load must be tracked per model, not per node.
+message ModelSlot {
+  Task task = 1;
+  Tier tier = 2;  // TIER_UNSPECIFIED for non-chat tasks
+  string model = 3;
+  int32 parallel = 4;         // batch slots (continuous batching width)
+  int32 active = 5;           // requests currently in the batch
+  int32 queued = 6;           // waiting for a slot
+  double tokens_per_sec = 7;  // EWMA per-request decode speed
+  string state = 8;           // loading | ready | draining | stopped
+  uint64 vram_bytes = 9;      // measured footprint (NVML per-process), 0 if unknown
+}
+
+message GenerateRequest {
+  string request_id = 1;
+  string prompt = 2;
+  int32 max_tokens = 3;
+  // Client -> router: optional override. Router -> worker: always set.
+  Tier tier = 4;
+  Task task = 5;
+  repeated bytes images = 6;  // raw image bytes (PNG/JPEG) for TASK_VISION
+}
+
+// Streamed back token-by-token. Streaming is what makes time-to-first-token
+// (TTFT) measurable at all: with a unary RPC you only see total latency.
+message GenerateChunk {
+  string text = 1;
+  bool done = 2;
+  // Only populated on the final chunk (done = true).
+  RequestMetrics metrics = 3;
+}
+
+message RequestMetrics {
+  string node_id = 1;
+  string model = 2;
+  Tier tier = 3;
+  double queue_wait_ms = 4;   // time waiting for a worker slot
+  double worker_ttft_ms = 5;  // worker-side: arrival -> first token
+  double worker_total_ms = 6; // worker-side: arrival -> last token
+  int32 output_tokens = 7;
+  double routing_ms = 8;      // router-side decision time (set by router)
+  Task task = 9;
+}
+
+message StatusRequest {
+  // For WatchStatus: how often the worker pushes a snapshot.
+  int32 interval_ms = 1;
+}
+
+// A worker's live health/load snapshot. The router keeps the latest one per
+// node in memory so the routing decision never does network I/O.
+message NodeStatus {
+  string node_id = 1;
+  string accelerator = 2;          // e.g. "NVIDIA GeForce RTX 4070 Laptop GPU"
+  uint64 vram_total_bytes = 3;
+  uint64 vram_used_bytes = 4;
+  int32 active_requests = 5;       // currently generating
+  int32 queued_requests = 6;       // waiting for a slot
+  int32 max_concurrency = 7;
+  repeated ModelSlot models = 8;   // (task, tier) -> model this node serves
+  repeated string models_loaded = 9; // models currently resident in VRAM (warm)
+  double ewma_tokens_per_sec = 10; // smoothed decode throughput
+  int64 timestamp_ms = 11;
+}
+
+// Runs on every machine in front of the local Ollama.
+service Worker {
+  rpc Generate(GenerateRequest) returns (stream GenerateChunk);
+  rpc GetStatus(StatusRequest) returns (NodeStatus);
+  // Server-streaming telemetry: worker pushes snapshots every interval_ms.
+  rpc WatchStatus(StatusRequest) returns (stream NodeStatus);
+}
+
+// The single entry point clients talk to.
+service Router {
+  rpc Generate(GenerateRequest) returns (stream GenerateChunk);
+}

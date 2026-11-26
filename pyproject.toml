@@ -1,0 +1,31 @@
+[project]
+name = "infer-router"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "anshul303", email = "anshul.bharr@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "grpcio>=1.85.4",
+    "httpx>=0.28.1",
+    "nvidia-ml-py>=13.615.71 ; sys_platform != 'darwin'",
+    "protobuf>=7.36.2",
+    "psutil>=7.2.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.14,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "grpcio-tools>=1.85.4",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
+
+[project.scripts]
+infer-worker = "infer_router.worker.server:main"
+infer-router = "infer_router.router.server:main"

@@ -109,6 +109,7 @@ class HttpApi:
         r.add_post("/api/profiles/{name}/reprofile", self.reprofile)
         r.add_get("/api/jobs/{id}", self.job)
         r.add_get("/", lambda _: web.FileResponse(STATIC / "index.html"))
+        r.add_get("/chat", lambda _: web.FileResponse(STATIC / "chat.html"))
         r.add_static("/static/", STATIC)
         r.add_static("/omega/", ROOT / "omega-design-system")
         return app

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat · inference router</title>
+<link rel="stylesheet" href="/omega/tokens/fonts.css">
+<link rel="stylesheet" href="/omega/tokens/colors.css">
+<link rel="stylesheet" href="/omega/tokens/typography.css">
+<link rel="stylesheet" href="/omega/tokens/spacing.css">
+<link rel="stylesheet" href="/omega/tokens/radii.css">
+<link rel="stylesheet" href="/omega/tokens/elevation.css">
+<link rel="stylesheet" href="/omega/tokens/motion.css">
+<link rel="stylesheet" href="/omega/tokens/icons.css">
+<link rel="stylesheet" href="/omega/tokens/base.css">
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/chat.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div class="chat-page">
+  <header class="chat-top">
+    <div class="chat-title">
+      <a class="nav" href="/" title="Dashboard"><i class="om-icon om-icon-chevron-left"></i></a>
+      <h1 class="om-title-medium">Chat</h1>
+    </div>
+    <div class="chat-controls">
+      <select id="model" aria-label="Model"></select>
+      <label class="switch" id="think-wrap" hidden><input type="checkbox" id="think"><span>Think</span></label>
+      <label class="om-caption muted">Max tokens <input type="number" id="max" value="1024" min="1" max="32768"></label>
+      <button class="btn quiet" id="new">New chat</button>
+    </div>
+  </header>
+  <details class="sys"><summary class="om-subhead muted">System prompt</summary>
+    <textarea id="system" rows="2" placeholder="Optional instructions for the model"></textarea></details>
+
+  <main class="thread" id="thread">
+    <p class="empty muted om-subhead" id="empty">Pick a model and say something. Each reply shows which machine
+      answered and how long it waited.</p>
+  </main>
+
+  <form class="composer" id="composer">
+    <div class="attach" id="attachments"></div>
+    <div class="composer-row">
+      <label class="icon-btn" id="img-btn" title="Attach image (vision models)" hidden>
+        <i class="om-icon om-icon-image"></i><input type="file" id="img" accept="image/*" multiple hidden></label>
+      <textarea id="input" rows="1" placeholder="Message" autofocus></textarea>
+      <button class="icon-btn send" id="send" type="submit" title="Send"><i class="om-icon om-icon-arrow-up"></i></button>
+    </div>
+  </form>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/static/chat.js"></script>
+</body>
+</html>

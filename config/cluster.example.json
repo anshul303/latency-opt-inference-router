@@ -1,0 +1,14 @@
+{
+ "_comment": "Copy to config/cluster.json (gitignored: it holds hostnames). One entry per machine. ssh: null = this machine. host: the address the worker binds to and the router dials (use the Tailscale IP; the worker has no auth). env: a file sourced before running (PATH for uv, model/llama.cpp locations). keep_awake: wrap the worker in caffeinate -i on macOS so the laptop doesn't idle-sleep mid-run (only while the worker runs; no settings change).",
+ "nodes": [
+  {"name": "rtx4070", "ssh": null, "host": "127.0.0.1", "port": 50051,
+   "dir": "~/Development/latency-opt-inference-router",
+   "profile": "config/profiles/gpu-4070.json", "models": ["qwen3-1.7b"]},
+  {"name": "m5", "ssh": "friend-mac", "host": "100.x.y.z", "port": 50051,
+   "dir": "~/infer-router", "env": "~/infer-router/.env.sh", "keep_awake": true,
+   "profile": "config/profiles/m5.json", "models": ["qwen3-1.7b"]},
+  {"name": "rtx4060", "ssh": "user@friend-linux", "host": "100.x.y.w", "port": 50051,
+   "dir": "~/infer-router", "env": "~/.local/bin/env",
+   "profile": null, "models": ["qwen3-1.7b"]}
+ ]
+}

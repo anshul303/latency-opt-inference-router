@@ -49,6 +49,12 @@ uv run python bench/loadgen.py --service router --target localhost:50050 --users
     --model qwen3-1.7b --workload bench/workloads/mixed.jsonl   # or --model-map easy=...,hard=...
                                           # --think (hybrid models), --embed N (embedding models)
 ./scripts/local_cluster.sh [stop]         # 2 unequal workers on one GPU (rehearsal only)
+
+# real cluster (machines in config/cluster.json, gitignored; see cluster.example.json)
+uv run python scripts/cluster.py status | sync | up | down [node...]
+uv run python scripts/cluster.py profile <node> <models...>   # profile remotely, copy back
+uv run python bench/compare_policies.py $(uv run python scripts/cluster.py workers) \
+    --model qwen3-1.7b --tag <tag>        # resumable: re-run the same command after an interruption
 ```
 
 ## Key design decisions (and why)
@@ -72,6 +78,8 @@ uv run python bench/loadgen.py --service router --target localhost:50050 --users
 - No model is ever silently substituted: unknown model -> NOT_FOUND, no ready replica ->
   UNAVAILABLE, wrong kind/capability -> INVALID_ARGUMENT.
 - Local multi-worker runs share one GPU. They are rehearsals, not cluster results.
+- Friends' machines: touch nothing outside the node's `dir` (the Mac keeps uv, Python, cache,
+  llama.cpp and models inside `~/infer-router`; see its `.env.sh`). No sudo, no settings changes.
 
 ## Gotchas
 - `pkill -f infer-worker` also matches the shell running it; use `pkill -f "[b]in/infer-worker"`.

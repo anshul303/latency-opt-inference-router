@@ -4,3 +4,5 @@ __pycache__/
 results/raw/
 .pytest_cache/
 heartbeat.txt
+config/cluster.json
+worker.log

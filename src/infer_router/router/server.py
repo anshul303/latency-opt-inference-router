@@ -37,12 +37,16 @@ import grpc
 from infer_router.gen import inference_pb2 as pb
 from infer_router.gen import inference_pb2_grpc as pb_grpc
 from infer_router.router.placement import Config as PlacementConfig, PlacementController
-from infer_router.router.policy import POLICIES, NodeView, Policy, candidates
+from infer_router.router.policy import POLICIES, NodeView, Policy, Req, candidates
+from infer_router.router.prefix import CHARS_PER_TOKEN, PrefixIndex, block_hashes, serialize
 from infer_router.router.telemetry import NodeState, NodeTracker
 
 log = logging.getLogger("router")
 
 RETRYABLE = {grpc.StatusCode.UNAVAILABLE, grpc.StatusCode.NOT_FOUND}
+# What we believe a replica's prompt cache holds, as a multiple of its KV pool
+# (pool + llama.cpp's host-RAM cache). A guess; predicted-vs-actual is logged.
+CACHE_CAPACITY_X_POOL = 2
 
 
 def approx_tokens(texts) -> int:
@@ -57,6 +61,8 @@ class RouterService(pb_grpc.RouterServicer):
         # Every finished request, measured at the router (what a client sees,
         # minus the client's own network hop). Feeds the dashboard's traffic view.
         self.recent: deque[dict] = deque(maxlen=20_000)
+        self.prefixes = PrefixIndex()
+        self._epoch: dict[tuple[str, str], float] = {}   # (node, model) -> when it became ready
 
     def _record(self, kind: str, model: str, t_arrival: float, node: NodeState | None,
                 ok: bool, ttft_ms: float | None = None, routing_ms: float = 0.0,
@@ -96,18 +102,46 @@ class RouterService(pb_grpc.RouterServicer):
             for k, v in sorted(self.model_index().items())])
 
     # ----------------------------------------------------------------- decision
-    def decide(self, model: str, work_tokens: int, exclude: set[str]):
+    def decide(self, model: str, req: Req | int, exclude: set[str],
+               hashes: list[bytes] | None = None):
         """Pure in-memory decision -> (node or None, slot or None)."""
+        req = req if isinstance(req, Req) else Req(work_tokens=req)
         healthy = [n for n in self.tracker.healthy() if n.addr not in exclude]
         views = [NodeView(n.addr, n.status, n.inflight) for n in healthy]
-        cands = candidates(views, model)
+        cands = candidates(views, model, self._filter_need(req))
         if not cands:
             return None, None
-        view, slot = self.policy.choose(cands, work_tokens)
+        if hashes:
+            for v, slot in cands:
+                self._check_epoch(v.key, slot)
+                req.cached[v.key] = self.prefixes.expected_cached_tokens(v.key, model, hashes)
+        view, slot = self.policy.choose(cands, req)
         return self.tracker.nodes[view.key], slot
 
-    async def _no_replica(self, model: str, kind: str, context, t_arrival: float) -> None:
+    @staticmethod
+    def _filter_need(req: Req) -> int:
+        """Context needed, for filtering replicas by their per-request limit.
+        Our token count is a chars/4 guess, so be lenient (x0.75): the worker
+        counts exactly and rejects what truly doesn't fit."""
+        return int(req.prompt_tokens * 0.75) + req.work_tokens
+
+    def _check_epoch(self, key: str, slot) -> None:
+        """A replica that was reloaded has an empty cache: forget what we knew."""
+        ready_at = time.time() - slot.age_s
+        prev = self._epoch.get((key, slot.model))
+        if prev is not None and abs(ready_at - prev) > 5:
+            self.prefixes.forget(key, slot.model)
+        self._epoch[(key, slot.model)] = ready_at
+
+    async def _no_replica(self, model: str, kind: str, context, t_arrival: float,
+                          need: int = 0) -> None:
         info = self.model_index().get(model)
+        views = [NodeView(n.addr, n.status, n.inflight) for n in self.tracker.healthy()]
+        if info and need and info["replicas"] and not candidates(views, model, need):
+            self._record(kind, model, t_arrival, None, False, error="INVALID_ARGUMENT")
+            await context.abort(grpc.StatusCode.INVALID_ARGUMENT,
+                                f"request needs ~{need} tokens of context; no replica of "
+                                f"{model!r} allows that much")
         self._record(kind, model, t_arrival, None, False,
                      error="NOT_FOUND" if info is None else "UNAVAILABLE")
         if info is None:
@@ -141,13 +175,25 @@ class RouterService(pb_grpc.RouterServicer):
                                 f"{request.model!r} has no vision capability")
 
         exclude: set[str] = set()
+        t_hash = time.perf_counter()
+        text = serialize(request.prompt, request.messages, request.images)
+        hashes = block_hashes(text)
+        hash_ms = (time.perf_counter() - t_hash) * 1000
         for attempt in range(2):
             t0 = time.perf_counter()
-            node, slot = self.decide(request.model, request.max_tokens or 256, exclude)
-            routing_ms = (time.perf_counter() - t0) * 1000
+            req = Req(work_tokens=request.max_tokens or 256,
+                      prompt_tokens=int(len(text) / CHARS_PER_TOKEN))
+            node, slot = self.decide(request.model, req, exclude, hashes)
+            routing_ms = (time.perf_counter() - t0) * 1000 + hash_ms   # hashing is part of it
             if node is None:
-                await self._no_replica(request.model, "chat", context, t_arrival)
+                await self._no_replica(request.model, "chat", context, t_arrival,
+                                       self._filter_need(req))
             self._log(request.request_id, node, request.model, routing_ms)
+            predicted = req.cached.get(node.addr, 0)
+            # The replica will hold this prefix after prefill (whether or not it succeeds
+            # in full, the shared part is there).
+            self.prefixes.record(node.addr, request.model, hashes,
+                                 CACHE_CAPACITY_X_POOL * (slot.ctx_pool or 32768))
 
             node.inflight[request.model] = node.inflight.get(request.model, 0) + 1
             sent_any = False
@@ -159,7 +205,8 @@ class RouterService(pb_grpc.RouterServicer):
                     if chunk.done:
                         chunk.metrics.routing_ms = routing_ms
                         self._record("chat", request.model, t_arrival, node, True, ttft_ms,
-                                     routing_ms, chunk.metrics, retried=attempt > 0)
+                                     routing_ms, chunk.metrics, retried=attempt > 0,
+                                     predicted_cached=predicted)
                     sent_any = True
                     yield chunk
                 return

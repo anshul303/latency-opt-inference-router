@@ -1,0 +1,200 @@
+{"id": "dq000", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 64}
+{"id": "dq001", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "Explain one rule described above, with a short example.", "max_tokens": 128}
+{"id": "dq002", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "Explain one rule described above, with a short example.", "max_tokens": 128}
+{"id": "dq003", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "What is the main topic of the text above?", "max_tokens": 128}
+{"id": "dq004", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Summarize the text above in two sentences.", "max_tokens": 256}
+{"id": "dq005", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "What is the main topic of the text above?", "max_tokens": 128}
+{"id": "dq006", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "Summarize the text above in two sentences.", "max_tokens": 64}
+{"id": "dq007", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 256}
+{"id": "dq008", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "What is the main topic of the text above?", "max_tokens": 256}
+{"id": "dq009", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 64}
+{"id": "dq010", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "Summarize the text above in two sentences.", "max_tokens": 256}
+{"id": "dq011", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 128}
+{"id": "dq012", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 128}
+{"id": "dq013", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "Quote the first sentence of the text above.", "max_tokens": 64}
+{"id": "dq014", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Summarize the text above in two sentences.", "max_tokens": 128}
+{"id": "dq015", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 64}
+{"id": "dq016", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "List three functions, methods or keywords mentioned above.", "max_tokens": 128}
+{"id": "dq017", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 64}
+{"id": "dq018", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "Summarize the text above in two sentences.", "max_tokens": 64}
+{"id": "dq019", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "What is the main topic of the text above?", "max_tokens": 256}
+{"id": "dq020", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 64}
+{"id": "dq021", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "Explain one rule described above, with a short example.", "max_tokens": 64}
+{"id": "dq022", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 256}
+{"id": "dq023", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "Explain one rule described above, with a short example.", "max_tokens": 256}
+{"id": "dq024", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 128}
+{"id": "dq025", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 128}
+{"id": "dq026", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 128}
+{"id": "dq027", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "Summarize the text above in two sentences.", "max_tokens": 256}
+{"id": "dq028", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "List three functions, methods or keywords mentioned above.", "max_tokens": 64}
+{"id": "dq029", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Explain one rule described above, with a short example.", "max_tokens": 128}
+{"id": "dq030", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "List three functions, methods or keywords mentioned above.", "max_tokens": 64}
+{"id": "dq031", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Explain one rule described above, with a short example.", "max_tokens": 64}
+{"id": "dq032", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "List three functions, methods or keywords mentioned above.", "max_tokens": 64}
+{"id": "dq033", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Summarize the text above in two sentences.", "max_tokens": 128}
+{"id": "dq034", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 256}
+{"id": "dq035", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 128}
+{"id": "dq036", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "Summarize the text above in two sentences.", "max_tokens": 64}
+{"id": "dq037", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 256}
+{"id": "dq038", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 256}
+{"id": "dq039", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 64}
+{"id": "dq040", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "Explain one rule described above, with a short example.", "max_tokens": 128}
+{"id": "dq041", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Explain one rule described above, with a short example.", "max_tokens": 128}
+{"id": "dq042", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "List three functions, methods or keywords mentioned above.", "max_tokens": 256}
+{"id": "dq043", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "Explain one rule described above, with a short example.", "max_tokens": 256}
+{"id": "dq044", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "What is the main topic of the text above?", "max_tokens": 128}
+{"id": "dq045", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "What is the main topic of the text above?", "max_tokens": 64}
+{"id": "dq046", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Summarize the text above in two sentences.", "max_tokens": 64}
+{"id": "dq047", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 256}
+{"id": "dq048", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 128}
+{"id": "dq049", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "List three functions, methods or keywords mentioned above.", "max_tokens": 128}
+{"id": "dq050", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 256}
+{"id": "dq051", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 128}
+{"id": "dq052", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 128}
+{"id": "dq053", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "List three functions, methods or keywords mentioned above.", "max_tokens": 256}
+{"id": "dq054", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "Summarize the text above in two sentences.", "max_tokens": 128}
+{"id": "dq055", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Quote the first sentence of the text above.", "max_tokens": 256}
+{"id": "dq056", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 64}
+{"id": "dq057", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "List three functions, methods or keywords mentioned above.", "max_tokens": 64}
+{"id": "dq058", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Summarize the text above in two sentences.", "max_tokens": 256}
+{"id": "dq059", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 256}
+{"id": "dq060", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "Summarize the text above in two sentences.", "max_tokens": 64}
+{"id": "dq061", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 256}
+{"id": "dq062", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 128}
+{"id": "dq063", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "What is the main topic of the text above?", "max_tokens": 256}
+{"id": "dq064", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 256}
+{"id": "dq065", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 64}
+{"id": "dq066", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 128}
+{"id": "dq067", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 128}
+{"id": "dq068", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "Quote the first sentence of the text above.", "max_tokens": 256}
+{"id": "dq069", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "List three functions, methods or keywords mentioned above.", "max_tokens": 64}
+{"id": "dq070", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Quote the first sentence of the text above.", "max_tokens": 128}
+{"id": "dq071", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 128}
+{"id": "dq072", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 256}
+{"id": "dq073", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Summarize the text above in two sentences.", "max_tokens": 128}
+{"id": "dq074", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "List three functions, methods or keywords mentioned above.", "max_tokens": 128}
+{"id": "dq075", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 128}
+{"id": "dq076", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "List three functions, methods or keywords mentioned above.", "max_tokens": 128}
+{"id": "dq077", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "Summarize the text above in two sentences.", "max_tokens": 256}
+{"id": "dq078", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 128}
+{"id": "dq079", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Summarize the text above in two sentences.", "max_tokens": 64}
+{"id": "dq080", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Quote the first sentence of the text above.", "max_tokens": 256}
+{"id": "dq081", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 256}
+{"id": "dq082", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 64}
+{"id": "dq083", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Explain one rule described above, with a short example.", "max_tokens": 128}
+{"id": "dq084", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "What is the main topic of the text above?", "max_tokens": 128}
+{"id": "dq085", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 256}
+{"id": "dq086", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 64}
+{"id": "dq087", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "Summarize the text above in two sentences.", "max_tokens": 256}
+{"id": "dq088", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Explain one rule described above, with a short example.", "max_tokens": 256}
+{"id": "dq089", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "What is the main topic of the text above?", "max_tokens": 128}
+{"id": "dq090", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "Summarize the text above in two sentences.", "max_tokens": 256}
+{"id": "dq091", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 64}
+{"id": "dq092", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Explain one rule described above, with a short example.", "max_tokens": 64}
+{"id": "dq093", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 64}
+{"id": "dq094", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "What is the main topic of the text above?", "max_tokens": 128}
+{"id": "dq095", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 256}
+{"id": "dq096", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 128}
+{"id": "dq097", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 128}
+{"id": "dq098", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "Explain one rule described above, with a short example.", "max_tokens": 128}
+{"id": "dq099", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "What is the main topic of the text above?", "max_tokens": 128}
+{"id": "dq100", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Explain one rule described above, with a short example.", "max_tokens": 256}
+{"id": "dq101", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "What is the main topic of the text above?", "max_tokens": 64}
+{"id": "dq102", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 128}
+{"id": "dq103", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "Quote the first sentence of the text above.", "max_tokens": 256}
+{"id": "dq104", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 64}
+{"id": "dq105", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 256}
+{"id": "dq106", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 256}
+{"id": "dq107", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 64}
+{"id": "dq108", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 256}
+{"id": "dq109", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 128}
+{"id": "dq110", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Quote the first sentence of the text above.", "max_tokens": 256}
+{"id": "dq111", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 128}
+{"id": "dq112", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "Quote the first sentence of the text above.", "max_tokens": 64}
+{"id": "dq113", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "Explain one rule described above, with a short example.", "max_tokens": 256}
+{"id": "dq114", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 64}
+{"id": "dq115", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 64}
+{"id": "dq116", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Quote the first sentence of the text above.", "max_tokens": 256}
+{"id": "dq117", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 256}
+{"id": "dq118", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 128}
+{"id": "dq119", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "What is the main topic of the text above?", "max_tokens": 128}
+{"id": "dq120", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "Summarize the text above in two sentences.", "max_tokens": 64}
+{"id": "dq121", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Quote the first sentence of the text above.", "max_tokens": 64}
+{"id": "dq122", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 64}
+{"id": "dq123", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 64}
+{"id": "dq124", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "What is the main topic of the text above?", "max_tokens": 128}
+{"id": "dq125", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "What is the main topic of the text above?", "max_tokens": 64}
+{"id": "dq126", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 128}
+{"id": "dq127", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Quote the first sentence of the text above.", "max_tokens": 256}
+{"id": "dq128", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 256}
+{"id": "dq129", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "List three functions, methods or keywords mentioned above.", "max_tokens": 128}
+{"id": "dq130", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 128}
+{"id": "dq131", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 256}
+{"id": "dq132", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Summarize the text above in two sentences.", "max_tokens": 256}
+{"id": "dq133", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "List three functions, methods or keywords mentioned above.", "max_tokens": 64}
+{"id": "dq134", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 64}
+{"id": "dq135", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "List three functions, methods or keywords mentioned above.", "max_tokens": 128}
+{"id": "dq136", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "List three functions, methods or keywords mentioned above.", "max_tokens": 256}
+{"id": "dq137", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "List three functions, methods or keywords mentioned above.", "max_tokens": 128}
+{"id": "dq138", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "What is the main topic of the text above?", "max_tokens": 256}
+{"id": "dq139", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 64}
+{"id": "dq140", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Summarize the text above in two sentences.", "max_tokens": 128}
+{"id": "dq141", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Summarize the text above in two sentences.", "max_tokens": 128}
+{"id": "dq142", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Quote the first sentence of the text above.", "max_tokens": 128}
+{"id": "dq143", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 64}
+{"id": "dq144", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "Explain one rule described above, with a short example.", "max_tokens": 256}
+{"id": "dq145", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 256}
+{"id": "dq146", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "What is the main topic of the text above?", "max_tokens": 64}
+{"id": "dq147", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "What is the main topic of the text above?", "max_tokens": 64}
+{"id": "dq148", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 256}
+{"id": "dq149", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Explain one rule described above, with a short example.", "max_tokens": 128}
+{"id": "dq150", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "What is the main topic of the text above?", "max_tokens": 64}
+{"id": "dq151", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 256}
+{"id": "dq152", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 128}
+{"id": "dq153", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 256}
+{"id": "dq154", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Summarize the text above in two sentences.", "max_tokens": 128}
+{"id": "dq155", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 256}
+{"id": "dq156", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "What is the main topic of the text above?", "max_tokens": 64}
+{"id": "dq157", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 128}
+{"id": "dq158", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 256}
+{"id": "dq159", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 256}
+{"id": "dq160", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 128}
+{"id": "dq161", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 64}
+{"id": "dq162", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 128}
+{"id": "dq163", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "List three functions, methods or keywords mentioned above.", "max_tokens": 64}
+{"id": "dq164", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 256}
+{"id": "dq165", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Quote the first sentence of the text above.", "max_tokens": 256}
+{"id": "dq166", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 256}
+{"id": "dq167", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 64}
+{"id": "dq168", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 128}
+{"id": "dq169", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Summarize the text above in two sentences.", "max_tokens": 256}
+{"id": "dq170", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Summarize the text above in two sentences.", "max_tokens": 256}
+{"id": "dq171", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 128}
+{"id": "dq172", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Explain one rule described above, with a short example.", "max_tokens": 256}
+{"id": "dq173", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Quote the first sentence of the text above.", "max_tokens": 64}
+{"id": "dq174", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Explain one rule described above, with a short example.", "max_tokens": 256}
+{"id": "dq175", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 256}
+{"id": "dq176", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "What is the main topic of the text above?", "max_tokens": 256}
+{"id": "dq177", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "List three functions, methods or keywords mentioned above.", "max_tokens": 256}
+{"id": "dq178", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Summarize the text above in two sentences.", "max_tokens": 128}
+{"id": "dq179", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 64}
+{"id": "dq180", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Quote the first sentence of the text above.", "max_tokens": 256}
+{"id": "dq181", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "What is the main topic of the text above?", "max_tokens": 64}
+{"id": "dq182", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 128}
+{"id": "dq183", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 64}
+{"id": "dq184", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Explain one rule described above, with a short example.", "max_tokens": 64}
+{"id": "dq185", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "Quote the first sentence of the text above.", "max_tokens": 256}
+{"id": "dq186", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 64}
+{"id": "dq187", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 128}
+{"id": "dq188", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 256}
+{"id": "dq189", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Quote the first sentence of the text above.", "max_tokens": 64}
+{"id": "dq190", "class": "medium", "doc": [15224, 52904], "doc_id": 0, "prompt": "Write one quiz question about the text above, with its answer.", "max_tokens": 64}
+{"id": "dq191", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "What is the main topic of the text above?", "max_tokens": 64}
+{"id": "dq192", "class": "long", "doc": [67053, 117585], "doc_id": 4, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 256}
+{"id": "dq193", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Quote the first sentence of the text above.", "max_tokens": 64}
+{"id": "dq194", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 64}
+{"id": "dq195", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 256}
+{"id": "dq196", "class": "long", "doc": [204044, 268044], "doc_id": 1, "prompt": "List three functions, methods or keywords mentioned above.", "max_tokens": 128}
+{"id": "dq197", "class": "long", "doc": [326244, 390244], "doc_id": 5, "prompt": "Quote the first sentence of the text above.", "max_tokens": 256}
+{"id": "dq198", "class": "long", "doc": [380362, 444362], "doc_id": 3, "prompt": "What would a beginner most likely misunderstand in the text above?", "max_tokens": 256}
+{"id": "dq199", "class": "medium", "doc": [212167, 229355], "doc_id": 2, "prompt": "Which Python versions or changes are mentioned above, if any?", "max_tokens": 256}

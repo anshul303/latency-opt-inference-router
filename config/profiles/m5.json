@@ -1,0 +1,63 @@
+{
+ "models": {
+  "qwen3-1.7b": {
+   "ctx_per_slot": 4096,
+   "base_mib": 1342,
+   "kv_per_slot_mib": 472,
+   "sweep": [
+    {
+     "B": 1,
+     "per_req_tps": 98.5,
+     "aggregate_tps": 96.8,
+     "ttft_p50_ms": 27.3,
+     "ttft_max_ms": 47.1,
+     "e2e_p50_ms": 1323.1,
+     "footprint_mib": 1814,
+     "per_req_frac": 1.0,
+     "rejected": []
+    },
+    {
+     "B": 2,
+     "per_req_tps": 78.7,
+     "aggregate_tps": 153.0,
+     "ttft_p50_ms": 59.7,
+     "ttft_max_ms": 70.0,
+     "e2e_p50_ms": 1641.5,
+     "footprint_mib": 2286,
+     "per_req_frac": 0.799,
+     "rejected": []
+    },
+    {
+     "B": 4,
+     "per_req_tps": 66.9,
+     "aggregate_tps": 256.7,
+     "ttft_p50_ms": 89.3,
+     "ttft_max_ms": 107.9,
+     "e2e_p50_ms": 1981.3,
+     "footprint_mib": 3230,
+     "per_req_frac": 0.679,
+     "rejected": []
+    },
+    {
+     "B": 8,
+     "per_req_tps": 63.0,
+     "aggregate_tps": 475.8,
+     "ttft_p50_ms": 120.7,
+     "ttft_max_ms": 170.7,
+     "e2e_p50_ms": 2128.3,
+     "footprint_mib": 5118,
+     "per_req_frac": 0.64,
+     "rejected": []
+    }
+   ],
+   "parallel": 8,
+   "footprint_mib": 5118,
+   "rule": "max aggregate tok/s s.t. per-request >= 60% of B=1, fits VRAM minus 512 MiB"
+  }
+ },
+ "node_id": "m5",
+ "accelerator": "Apple Silicon unified memory (70% of RAM)",
+ "vram_total_mib": 11469,
+ "host": "Anshuls-MacBook-Air.local",
+ "profiled_at": "2026-11-26 22:31"
+}

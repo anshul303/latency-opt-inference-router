@@ -43,6 +43,9 @@ message RequestMetrics {
   double worker_total_ms = 6;  // arrival -> done
   int32 output_tokens = 7;     // all generated tokens, reasoning included
   double routing_ms = 8;       // router decision time (set by the router)
+  int32 prompt_tokens = 9;     // prompt length, chat template included
+  int32 cached_tokens = 10;    // of those, reused from the prompt cache (not recomputed)
+  double prefill_ms = 11;      // time spent computing the non-cached prompt tokens
 }
 
 message EmbedRequest {
@@ -74,6 +77,14 @@ message ModelSlot {
   double idle_s = 10;               // seconds with no active/queued request (0 = busy now)
   double age_s = 11;                // seconds since it became ready
   double load_ms = 12;              // how long it took to load (start -> ready)
+  // Context: one KV pool shared by all slots of this model (llama.cpp --kv-unified).
+  int32 ctx_pool = 13;              // tokens in the pool
+  int32 ctx_reserved = 14;          // reserved by admitted requests (prompt + max_tokens)
+  int32 max_request_ctx = 15;       // largest prompt + max_tokens one request may use
+  // Prompt cache, cumulative since load: hit rate = cached / prompt.
+  int64 prompt_tokens_total = 16;
+  int64 cached_tokens_total = 17;
+  double prefill_tps = 18;          // EWMA of prompt tokens computed per second (cache misses only)
 }
 
 // A model this worker COULD load (GGUF present on disk), with the memory it

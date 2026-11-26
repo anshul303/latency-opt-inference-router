@@ -69,7 +69,7 @@ async def _one(r: LlamaRunner, prompt: str, budget: int, think: bool) -> dict:
 
 
 async def main_async(a) -> dict:
-    spec = ModelSpec.from_catalog(a.model, a.parallel, a.budget + 256)
+    spec = ModelSpec.from_catalog(a.model, a.parallel, (a.budget + 256) * a.parallel)
     card = (dict(spec.sampling), dict(spec.sampling_think))
     r = LlamaRunner(spec)
     await r.start()

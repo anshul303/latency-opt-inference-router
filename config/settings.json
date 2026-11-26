@@ -13,5 +13,12 @@
     "headroom_mib": 512,
     "default_load_ms": 5000,
     "work_tokens": 160
+  },
+  "context": {
+    "_comment": "Chat models share one KV pool of pool_tokens per model (llama.cpp --kv-unified); a single request may use up to min(pool, model's native context). cache_ram_mib is per llama-server process (host RAM for evicted prompt prefixes); keep it small on unified-memory Macs. Embedding inputs run in one non-causal micro-batch sized to embed_ctx_per_slot: qwen3-embedding-0.6b took 3092 MiB at 8192 vs 1892 MiB at 4096 (knowledge.md).",
+    "pool_tokens": 32768,
+    "kv_type": "q8_0",
+    "cache_ram_mib": 2048,
+    "embed_ctx_per_slot": 4096
   }
 }

@@ -8,6 +8,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
   ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const ms = (v) => v == null ? "–" : v >= 1000 ? (v / 1000).toFixed(2) + " s" : v.toFixed(v < 10 ? 2 : 0) + " ms";
 const gib = (b) => (b / 2 ** 30).toFixed(1);
+const kt = (n) => n >= 100000 ? (n / 1000).toFixed(0) + "k" : n >= 10000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : n >= 1000 ? (n / 1000).toFixed(1) + "k" : String(n ?? 0);
 const ago = (t) => { const s = Math.max(0, Date.now() / 1000 - t); return s < 60 ? `${s.toFixed(0)} s ago` : `${(s / 60).toFixed(0)} min ago`; };
 
 let state = null;
@@ -56,6 +57,7 @@ function render(s) {
   renderModels(s.models);
   renderRecent(s.recent);
   renderEvents(s.placement);
+  syncLoadModels(s.models);
 }
 
 function renderSpark(series) {
@@ -101,6 +103,11 @@ function renderNodes(nodes) {
         <div class="slotrow"><span class="om-body-strong">${esc(m.model)}</span>
           <span class="badge ${STATE_BADGE[m.state] || ""}">${esc(m.state)}</span></div>
         <div class="slots" title="${m.active} active of ${m.parallel} slots, ${m.queued} queued">${slots}</div>
+        ${m.kind === "chat" && m.ctx_pool ? `<div class="kv" title="KV pool: tokens reserved by running requests (prompt + max_tokens)">
+          <div class="meter ${m.ctx_reserved / m.ctx_pool > 0.9 ? "hot" : ""}"><i style="width:${(100 * m.ctx_reserved / m.ctx_pool).toFixed(1)}%"></i></div>
+          <span class="om-caption muted om-num">${kt(m.ctx_reserved)} / ${kt(m.ctx_pool)} ctx</span></div>
+        <p class="om-caption muted om-num">cache hit ${m.prompt_tokens_total ? (100 * m.cached_tokens_total / m.prompt_tokens_total).toFixed(0) + "%" : "–"}
+          of ${kt(m.prompt_tokens_total)} prompt tokens · prefill ${m.prefill_tps ? kt(m.prefill_tps) + " tok/s" : "–"} · max ${kt(m.max_request_ctx)}/request</p>` : ""}
         <div class="slotrow"><span class="om-caption muted om-num">${m.active}/${m.parallel} busy · ${m.queued} queued ·
           ${m.tps} tok/s · ${gib(m.mem)} GiB · idle ${m.idle_s}s</span>
           <button class="btn danger" data-act="unload" data-node="${esc(n.addr)}" data-model="${esc(m.model)}"
@@ -309,6 +316,84 @@ $("profiles").addEventListener("click", async (e) => {
   finally { b.disabled = false; }
 });
 
+// ------------------------------------------------------------------ load simulation
+let ltJob = null;
+
+function syncLoadModels(models) {
+  const sel = $("lt-model");
+  if (document.activeElement === sel) return;
+  const prev = sel.value, ids = models.filter((m) => m.replicas).map((m) => m.id);
+  if (sel.dataset.ids !== ids.join()) {
+    sel.innerHTML = models.filter((m) => m.replicas).map((m) =>
+      `<option value="${esc(m.id)}">${esc(m.id)} (${esc(m.kind)})</option>`).join("");
+    sel.dataset.ids = ids.join();
+    if (ids.includes(prev)) sel.value = prev;
+  }
+  const m = models.find((x) => x.id === sel.value);
+  $("lt-think-wrap").hidden = !(m && m.caps.includes("thinking-hybrid"));
+}
+
+function syncMode() {
+  const open = $("lt-mode").value === "open";
+  document.querySelectorAll(".lt-open").forEach((e) => (e.hidden = !open));
+  document.querySelectorAll(".lt-closed").forEach((e) => (e.hidden = open));
+}
+
+function renderJob(j) {
+  const running = j && j.status === "running";
+  $("lt-start").textContent = running ? "Stop" : "Start";
+  $("lt-start").className = running ? "btn danger" : "btn";
+  if (!j) return;
+  const p = j.params || {};
+  const what = `${p.model} · ${p.mode === "open" ? `${p.rate} req/s for ${p.duration}s` : `${p.users} users, ${p.requests} requests`} · ${p.workload}${p.think ? " · think" : ""}`;
+  $("lt-status").textContent = running ? `Running: ${what} (${Math.round(Date.now() / 1000 - j.started)} s)`
+    : `${j.status[0].toUpperCase() + j.status.slice(1)}: ${what}`;
+  const s = j.summary;
+  $("lt-result").innerHTML = s ? `<div class="lt-sum">${[
+      ["Requests", s.requests], ["Errors", s.errors], ["Req/s", s.throughput_rps],
+      ["TTFT p50", ms(s.ttft_p50)], ["TTFT p95", ms(s.ttft_p95)], ["TTFT p99", ms(s.ttft_p99)],
+      ["Output tok/s", s.output_tok_per_s], ["Queue p95", ms(s.queue_wait_p95)],
+      ["Routing p99", ms(s.routing_ms_p99)]].filter(([, v]) => v != null && v !== "–")
+      .map(([k, v]) => `<div><p>${k}</p><p>${esc(v)}</p></div>`).join("")}</div>
+      <p class="om-caption muted">Raw: ${esc(j.out || "")} · by machine: ${esc(JSON.stringify(s.by_node || {}))}</p>`
+    : j.status === "failed" ? `<pre class="log">${esc(j.log.slice(-2000))}</pre>` : "";
+}
+
+async function pollJob() {
+  if (!ltJob) return;
+  ltJob = await api("GET", `/api/jobs/${ltJob.id}`);
+  renderJob(ltJob);
+  if (ltJob.status === "running") setTimeout(pollJob, 1000);
+}
+
+$("lt-mode").addEventListener("change", syncMode);
+$("lt-model").addEventListener("change", () => state && syncLoadModels(state.models));
+$("lt-start").addEventListener("click", async () => {
+  try {
+    if (ltJob && ltJob.status === "running") {
+      await api("DELETE", `/api/jobs/${ltJob.id}`);
+      return;
+    }
+    const body = {model: $("lt-model").value, mode: $("lt-mode").value,
+      users: +$("lt-users").value, requests: +$("lt-requests").value,
+      rate: +$("lt-rate").value, duration: +$("lt-duration").value,
+      workload: $("lt-workload").value, think: $("lt-think").checked && !$("lt-think-wrap").hidden};
+    ltJob = await api("POST", "/api/loadtest", body);
+    renderJob(ltJob);
+    pollJob();
+  } catch (err) { toast(err.message, true); }
+});
+
+async function loadLoadtest() {
+  const info = await api("GET", "/api/loadtest");
+  $("lt-workload").innerHTML = info.workloads.map((w) => `<option>${esc(w)}</option>`).join("");
+  ltJob = info.running || info.history[0] || null;
+  renderJob(ltJob);
+  if (ltJob?.status === "running") pollJob();
+}
+
+syncMode();
+loadLoadtest().catch((e) => toast(e.message, true));
 connect();
 loadSettings().catch((e) => toast(e.message, true));
 loadProfiles().catch((e) => toast(e.message, true));

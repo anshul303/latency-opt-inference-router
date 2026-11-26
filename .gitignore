@@ -6,3 +6,4 @@ results/raw/
 heartbeat.txt
 config/cluster.json
 worker.log
+results/adhoc/

@@ -24,7 +24,7 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n infer_router/gen/inference.proto\x12\x0cinference.v1\"\xa4\x01\n\x0fGenerateRequest\x12\x12\n\nrequest_id\x18\x01 \x01(\t\x12\r\n\x05model\x18\x02 \x01(\t\x12\x0e\n\x06prompt\x18\x03 \x01(\t\x12\x12\n\nmax_tokens\x18\x04 \x01(\x05\x12\x0e\n\x06images\x18\x05 \x03(\x0c\x12\r\n\x05think\x18\x06 \x01(\x08\x12+\n\x08messages\x18\x07 \x03(\x0b\x32\x19.inference.v1.ChatMessage\",\n\x0b\x43hatMessage\x12\x0c\n\x04role\x18\x01 \x01(\t\x12\x0f\n\x07\x63ontent\x18\x02 \x01(\t\"m\n\rGenerateChunk\x12\x0c\n\x04text\x18\x01 \x01(\t\x12\x11\n\treasoning\x18\x02 \x01(\t\x12\x0c\n\x04\x64one\x18\x03 \x01(\x08\x12-\n\x07metrics\x18\x04 \x01(\x0b\x32\x1c.inference.v1.RequestMetrics\"\xbb\x01\n\x0eRequestMetrics\x12\x0f\n\x07node_id\x18\x01 \x01(\t\x12\r\n\x05model\x18\x02 \x01(\t\x12\x15\n\rqueue_wait_ms\x18\x03 \x01(\x01\x12\x16\n\x0eworker_ttft_ms\x18\x04 \x01(\x01\x12\x16\n\x0eworker_ttfa_ms\x18\x05 \x01(\x01\x12\x17\n\x0fworker_total_ms\x18\x06 \x01(\x01\x12\x15\n\routput_tokens\x18\x07 \x01(\x05\x12\x12\n\nrouting_ms\x18\x08 \x01(\x01\"A\n\x0c\x45mbedRequest\x12\x12\n\nrequest_id\x18\x01 \x01(\t\x12\r\n\x05model\x18\x02 \x01(\t\x12\x0e\n\x06inputs\x18\x03 \x03(\t\"\x1b\n\tEmbedding\x12\x0e\n\x06values\x18\x01 \x03(\x02\"k\n\rEmbedResponse\x12+\n\nembeddings\x18\x01 \x03(\x0b\x32\x17.inference.v1.Embedding\x12-\n\x07metrics\x18\x02 \x01(\x0b\x32\x1c.inference.v1.RequestMetrics\"\xdb\x01\n\tModelSlot\x12\r\n\x05model\x18\x01 \x01(\t\x12\x0c\n\x04kind\x18\x02 \x01(\t\x12\x14\n\x0c\x63\x61pabilities\x18\x03 \x03(\t\x12\x10\n\x08parallel\x18\x04 \x01(\x05\x12\x0e\n\x06\x61\x63tive\x18\x05 \x01(\x05\x12\x0e\n\x06queued\x18\x06 \x01(\x05\x12\x16\n\x0etokens_per_sec\x18\x07 \x01(\x01\x12\r\n\x05state\x18\x08 \x01(\t\x12\x12\n\nvram_bytes\x18\t \x01(\x04\x12\x0e\n\x06idle_s\x18\n \x01(\x01\x12\r\n\x05\x61ge_s\x18\x0b \x01(\x01\x12\x0f\n\x07load_ms\x18\x0c \x01(\x01\"C\n\rLoadableModel\x12\r\n\x05model\x18\x01 \x01(\t\x12\x11\n\test_bytes\x18\x02 \x01(\x04\x12\x10\n\x08parallel\x18\x03 \x01(\x05\"$\n\rStatusRequest\x12\x13\n\x0binterval_ms\x18\x01 \x01(\x05\"\xe4\x01\n\nNodeStatus\x12\x0f\n\x07node_id\x18\x01 \x01(\t\x12\x13\n\x0b\x61\x63\x63\x65lerator\x18\x02 \x01(\t\x12\x18\n\x10vram_total_bytes\x18\x03 \x01(\x04\x12\x17\n\x0fvram_used_bytes\x18\x04 \x01(\x04\x12\'\n\x06models\x18\x05 \x03(\x0b\x32\x17.inference.v1.ModelSlot\x12\x14\n\x0ctimestamp_ms\x18\x06 \x01(\x03\x12-\n\x08loadable\x18\x07 \x03(\x0b\x32\x1b.inference.v1.LoadableModel\x12\x0f\n\x07profile\x18\x08 \x01(\t\".\n\x0bLoadRequest\x12\r\n\x05model\x18\x01 \x01(\t\x12\x10\n\x08parallel\x18\x02 \x01(\x05\"\x1e\n\rUnloadRequest\x12\r\n\x05model\x18\x01 \x01(\t\".\n\x0cLoadResponse\x12\r\n\x05model\x18\x01 \x01(\t\x12\x0f\n\x07took_ms\x18\x02 \x01(\x01\"\x13\n\x11ListModelsRequest\"\x91\x01\n\tModelInfo\x12\n\n\x02id\x18\x01 \x01(\t\x12\x0c\n\x04kind\x18\x02 \x01(\t\x12\x14\n\x0c\x63\x61pabilities\x18\x03 \x03(\t\x12\x10\n\x08replicas\x18\x04 \x01(\x05\x12\r\n\x05nodes\x18\x05 \x03(\t\x12\x13\n\x0btotal_slots\x18\x06 \x01(\x05\x12\x0e\n\x06\x61\x63tive\x18\x07 \x01(\x05\x12\x0e\n\x06queued\x18\x08 \x01(\x05\"4\n\tModelList\x12\'\n\x06models\x18\x01 \x03(\x0b\x32\x17.inference.v1.ModelInfo2\xac\x03\n\x06Worker\x12H\n\x08Generate\x12\x1d.inference.v1.GenerateRequest\x1a\x1b.inference.v1.GenerateChunk0\x01\x12@\n\x05\x45mbed\x12\x1a.inference.v1.EmbedRequest\x1a\x1b.inference.v1.EmbedResponse\x12\x42\n\tGetStatus\x12\x1b.inference.v1.StatusRequest\x1a\x18.inference.v1.NodeStatus\x12\x46\n\x0bWatchStatus\x12\x1b.inference.v1.StatusRequest\x1a\x18.inference.v1.NodeStatus0\x01\x12\x42\n\tLoadModel\x12\x19.inference.v1.LoadRequest\x1a\x1a.inference.v1.LoadResponse\x12\x46\n\x0bUnloadModel\x12\x1b.inference.v1.UnloadRequest\x1a\x1a.inference.v1.LoadResponse2\xdc\x01\n\x06Router\x12\x46\n\nListModels\x12\x1f.inference.v1.ListModelsRequest\x1a\x17.inference.v1.ModelList\x12H\n\x08Generate\x12\x1d.inference.v1.GenerateRequest\x1a\x1b.inference.v1.GenerateChunk0\x01\x12@\n\x05\x45mbed\x12\x1a.inference.v1.EmbedRequest\x1a\x1b.inference.v1.EmbedResponseb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n infer_router/gen/inference.proto\x12\x0cinference.v1\"\xa4\x01\n\x0fGenerateRequest\x12\x12\n\nrequest_id\x18\x01 \x01(\t\x12\r\n\x05model\x18\x02 \x01(\t\x12\x0e\n\x06prompt\x18\x03 \x01(\t\x12\x12\n\nmax_tokens\x18\x04 \x01(\x05\x12\x0e\n\x06images\x18\x05 \x03(\x0c\x12\r\n\x05think\x18\x06 \x01(\x08\x12+\n\x08messages\x18\x07 \x03(\x0b\x32\x19.inference.v1.ChatMessage\",\n\x0b\x43hatMessage\x12\x0c\n\x04role\x18\x01 \x01(\t\x12\x0f\n\x07\x63ontent\x18\x02 \x01(\t\"m\n\rGenerateChunk\x12\x0c\n\x04text\x18\x01 \x01(\t\x12\x11\n\treasoning\x18\x02 \x01(\t\x12\x0c\n\x04\x64one\x18\x03 \x01(\x08\x12-\n\x07metrics\x18\x04 \x01(\x0b\x32\x1c.inference.v1.RequestMetrics\"\xfd\x01\n\x0eRequestMetrics\x12\x0f\n\x07node_id\x18\x01 \x01(\t\x12\r\n\x05model\x18\x02 \x01(\t\x12\x15\n\rqueue_wait_ms\x18\x03 \x01(\x01\x12\x16\n\x0eworker_ttft_ms\x18\x04 \x01(\x01\x12\x16\n\x0eworker_ttfa_ms\x18\x05 \x01(\x01\x12\x17\n\x0fworker_total_ms\x18\x06 \x01(\x01\x12\x15\n\routput_tokens\x18\x07 \x01(\x05\x12\x12\n\nrouting_ms\x18\x08 \x01(\x01\x12\x15\n\rprompt_tokens\x18\t \x01(\x05\x12\x15\n\rcached_tokens\x18\n \x01(\x05\x12\x12\n\nprefill_ms\x18\x0b \x01(\x01\"A\n\x0c\x45mbedRequest\x12\x12\n\nrequest_id\x18\x01 \x01(\t\x12\r\n\x05model\x18\x02 \x01(\t\x12\x0e\n\x06inputs\x18\x03 \x03(\t\"\x1b\n\tEmbedding\x12\x0e\n\x06values\x18\x01 \x03(\x02\"k\n\rEmbedResponse\x12+\n\nembeddings\x18\x01 \x03(\x0b\x32\x17.inference.v1.Embedding\x12-\n\x07metrics\x18\x02 \x01(\x0b\x32\x1c.inference.v1.RequestMetrics\"\xeb\x02\n\tModelSlot\x12\r\n\x05model\x18\x01 \x01(\t\x12\x0c\n\x04kind\x18\x02 \x01(\t\x12\x14\n\x0c\x63\x61pabilities\x18\x03 \x03(\t\x12\x10\n\x08parallel\x18\x04 \x01(\x05\x12\x0e\n\x06\x61\x63tive\x18\x05 \x01(\x05\x12\x0e\n\x06queued\x18\x06 \x01(\x05\x12\x16\n\x0etokens_per_sec\x18\x07 \x01(\x01\x12\r\n\x05state\x18\x08 \x01(\t\x12\x12\n\nvram_bytes\x18\t \x01(\x04\x12\x0e\n\x06idle_s\x18\n \x01(\x01\x12\r\n\x05\x61ge_s\x18\x0b \x01(\x01\x12\x0f\n\x07load_ms\x18\x0c \x01(\x01\x12\x10\n\x08\x63tx_pool\x18\r \x01(\x05\x12\x14\n\x0c\x63tx_reserved\x18\x0e \x01(\x05\x12\x17\n\x0fmax_request_ctx\x18\x0f \x01(\x05\x12\x1b\n\x13prompt_tokens_total\x18\x10 \x01(\x03\x12\x1b\n\x13\x63\x61\x63hed_tokens_total\x18\x11 \x01(\x03\x12\x13\n\x0bprefill_tps\x18\x12 \x01(\x01\"C\n\rLoadableModel\x12\r\n\x05model\x18\x01 \x01(\t\x12\x11\n\test_bytes\x18\x02 \x01(\x04\x12\x10\n\x08parallel\x18\x03 \x01(\x05\"$\n\rStatusRequest\x12\x13\n\x0binterval_ms\x18\x01 \x01(\x05\"\xe4\x01\n\nNodeStatus\x12\x0f\n\x07node_id\x18\x01 \x01(\t\x12\x13\n\x0b\x61\x63\x63\x65lerator\x18\x02 \x01(\t\x12\x18\n\x10vram_total_bytes\x18\x03 \x01(\x04\x12\x17\n\x0fvram_used_bytes\x18\x04 \x01(\x04\x12\'\n\x06models\x18\x05 \x03(\x0b\x32\x17.inference.v1.ModelSlot\x12\x14\n\x0ctimestamp_ms\x18\x06 \x01(\x03\x12-\n\x08loadable\x18\x07 \x03(\x0b\x32\x1b.inference.v1.LoadableModel\x12\x0f\n\x07profile\x18\x08 \x01(\t\".\n\x0bLoadRequest\x12\r\n\x05model\x18\x01 \x01(\t\x12\x10\n\x08parallel\x18\x02 \x01(\x05\"\x1e\n\rUnloadRequest\x12\r\n\x05model\x18\x01 \x01(\t\".\n\x0cLoadResponse\x12\r\n\x05model\x18\x01 \x01(\t\x12\x0f\n\x07took_ms\x18\x02 \x01(\x01\"\x13\n\x11ListModelsRequest\"\x91\x01\n\tModelInfo\x12\n\n\x02id\x18\x01 \x01(\t\x12\x0c\n\x04kind\x18\x02 \x01(\t\x12\x14\n\x0c\x63\x61pabilities\x18\x03 \x03(\t\x12\x10\n\x08replicas\x18\x04 \x01(\x05\x12\r\n\x05nodes\x18\x05 \x03(\t\x12\x13\n\x0btotal_slots\x18\x06 \x01(\x05\x12\x0e\n\x06\x61\x63tive\x18\x07 \x01(\x05\x12\x0e\n\x06queued\x18\x08 \x01(\x05\"4\n\tModelList\x12\'\n\x06models\x18\x01 \x03(\x0b\x32\x17.inference.v1.ModelInfo2\xac\x03\n\x06Worker\x12H\n\x08Generate\x12\x1d.inference.v1.GenerateRequest\x1a\x1b.inference.v1.GenerateChunk0\x01\x12@\n\x05\x45mbed\x12\x1a.inference.v1.EmbedRequest\x1a\x1b.inference.v1.EmbedResponse\x12\x42\n\tGetStatus\x12\x1b.inference.v1.StatusRequest\x1a\x18.inference.v1.NodeStatus\x12\x46\n\x0bWatchStatus\x12\x1b.inference.v1.StatusRequest\x1a\x18.inference.v1.NodeStatus0\x01\x12\x42\n\tLoadModel\x12\x19.inference.v1.LoadRequest\x1a\x1a.inference.v1.LoadResponse\x12\x46\n\x0bUnloadModel\x12\x1b.inference.v1.UnloadRequest\x1a\x1a.inference.v1.LoadResponse2\xdc\x01\n\x06Router\x12\x46\n\nListModels\x12\x1f.inference.v1.ListModelsRequest\x1a\x17.inference.v1.ModelList\x12H\n\x08Generate\x12\x1d.inference.v1.GenerateRequest\x1a\x1b.inference.v1.GenerateChunk0\x01\x12@\n\x05\x45mbed\x12\x1a.inference.v1.EmbedRequest\x1a\x1b.inference.v1.EmbedResponseb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -38,35 +38,35 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_GENERATECHUNK']._serialized_start=263
   _globals['_GENERATECHUNK']._serialized_end=372
   _globals['_REQUESTMETRICS']._serialized_start=375
-  _globals['_REQUESTMETRICS']._serialized_end=562
-  _globals['_EMBEDREQUEST']._serialized_start=564
-  _globals['_EMBEDREQUEST']._serialized_end=629
-  _globals['_EMBEDDING']._serialized_start=631
-  _globals['_EMBEDDING']._serialized_end=658
-  _globals['_EMBEDRESPONSE']._serialized_start=660
-  _globals['_EMBEDRESPONSE']._serialized_end=767
-  _globals['_MODELSLOT']._serialized_start=770
-  _globals['_MODELSLOT']._serialized_end=989
-  _globals['_LOADABLEMODEL']._serialized_start=991
-  _globals['_LOADABLEMODEL']._serialized_end=1058
-  _globals['_STATUSREQUEST']._serialized_start=1060
-  _globals['_STATUSREQUEST']._serialized_end=1096
-  _globals['_NODESTATUS']._serialized_start=1099
-  _globals['_NODESTATUS']._serialized_end=1327
-  _globals['_LOADREQUEST']._serialized_start=1329
-  _globals['_LOADREQUEST']._serialized_end=1375
-  _globals['_UNLOADREQUEST']._serialized_start=1377
-  _globals['_UNLOADREQUEST']._serialized_end=1407
-  _globals['_LOADRESPONSE']._serialized_start=1409
-  _globals['_LOADRESPONSE']._serialized_end=1455
-  _globals['_LISTMODELSREQUEST']._serialized_start=1457
-  _globals['_LISTMODELSREQUEST']._serialized_end=1476
-  _globals['_MODELINFO']._serialized_start=1479
-  _globals['_MODELINFO']._serialized_end=1624
-  _globals['_MODELLIST']._serialized_start=1626
-  _globals['_MODELLIST']._serialized_end=1678
-  _globals['_WORKER']._serialized_start=1681
-  _globals['_WORKER']._serialized_end=2109
-  _globals['_ROUTER']._serialized_start=2112
-  _globals['_ROUTER']._serialized_end=2332
+  _globals['_REQUESTMETRICS']._serialized_end=628
+  _globals['_EMBEDREQUEST']._serialized_start=630
+  _globals['_EMBEDREQUEST']._serialized_end=695
+  _globals['_EMBEDDING']._serialized_start=697
+  _globals['_EMBEDDING']._serialized_end=724
+  _globals['_EMBEDRESPONSE']._serialized_start=726
+  _globals['_EMBEDRESPONSE']._serialized_end=833
+  _globals['_MODELSLOT']._serialized_start=836
+  _globals['_MODELSLOT']._serialized_end=1199
+  _globals['_LOADABLEMODEL']._serialized_start=1201
+  _globals['_LOADABLEMODEL']._serialized_end=1268
+  _globals['_STATUSREQUEST']._serialized_start=1270
+  _globals['_STATUSREQUEST']._serialized_end=1306
+  _globals['_NODESTATUS']._serialized_start=1309
+  _globals['_NODESTATUS']._serialized_end=1537
+  _globals['_LOADREQUEST']._serialized_start=1539
+  _globals['_LOADREQUEST']._serialized_end=1585
+  _globals['_UNLOADREQUEST']._serialized_start=1587
+  _globals['_UNLOADREQUEST']._serialized_end=1617
+  _globals['_LOADRESPONSE']._serialized_start=1619
+  _globals['_LOADRESPONSE']._serialized_end=1665
+  _globals['_LISTMODELSREQUEST']._serialized_start=1667
+  _globals['_LISTMODELSREQUEST']._serialized_end=1686
+  _globals['_MODELINFO']._serialized_start=1689
+  _globals['_MODELINFO']._serialized_end=1834
+  _globals['_MODELLIST']._serialized_start=1836
+  _globals['_MODELLIST']._serialized_end=1888
+  _globals['_WORKER']._serialized_start=1891
+  _globals['_WORKER']._serialized_end=2319
+  _globals['_ROUTER']._serialized_start=2322
+  _globals['_ROUTER']._serialized_end=2542
 # @@protoc_insertion_point(module_scope)

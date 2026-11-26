@@ -45,7 +45,7 @@ class GenerateChunk(_message.Message):
     def __init__(self, text: _Optional[str] = ..., reasoning: _Optional[str] = ..., done: _Optional[bool] = ..., metrics: _Optional[_Union[RequestMetrics, _Mapping]] = ...) -> None: ...
 
 class RequestMetrics(_message.Message):
-    __slots__ = ("node_id", "model", "queue_wait_ms", "worker_ttft_ms", "worker_ttfa_ms", "worker_total_ms", "output_tokens", "routing_ms")
+    __slots__ = ("node_id", "model", "queue_wait_ms", "worker_ttft_ms", "worker_ttfa_ms", "worker_total_ms", "output_tokens", "routing_ms", "prompt_tokens", "cached_tokens", "prefill_ms")
     NODE_ID_FIELD_NUMBER: _ClassVar[int]
     MODEL_FIELD_NUMBER: _ClassVar[int]
     QUEUE_WAIT_MS_FIELD_NUMBER: _ClassVar[int]
@@ -54,6 +54,9 @@ class RequestMetrics(_message.Message):
     WORKER_TOTAL_MS_FIELD_NUMBER: _ClassVar[int]
     OUTPUT_TOKENS_FIELD_NUMBER: _ClassVar[int]
     ROUTING_MS_FIELD_NUMBER: _ClassVar[int]
+    PROMPT_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    CACHED_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    PREFILL_MS_FIELD_NUMBER: _ClassVar[int]
     node_id: str
     model: str
     queue_wait_ms: float
@@ -62,7 +65,10 @@ class RequestMetrics(_message.Message):
     worker_total_ms: float
     output_tokens: int
     routing_ms: float
-    def __init__(self, node_id: _Optional[str] = ..., model: _Optional[str] = ..., queue_wait_ms: _Optional[float] = ..., worker_ttft_ms: _Optional[float] = ..., worker_ttfa_ms: _Optional[float] = ..., worker_total_ms: _Optional[float] = ..., output_tokens: _Optional[int] = ..., routing_ms: _Optional[float] = ...) -> None: ...
+    prompt_tokens: int
+    cached_tokens: int
+    prefill_ms: float
+    def __init__(self, node_id: _Optional[str] = ..., model: _Optional[str] = ..., queue_wait_ms: _Optional[float] = ..., worker_ttft_ms: _Optional[float] = ..., worker_ttfa_ms: _Optional[float] = ..., worker_total_ms: _Optional[float] = ..., output_tokens: _Optional[int] = ..., routing_ms: _Optional[float] = ..., prompt_tokens: _Optional[int] = ..., cached_tokens: _Optional[int] = ..., prefill_ms: _Optional[float] = ...) -> None: ...
 
 class EmbedRequest(_message.Message):
     __slots__ = ("request_id", "model", "inputs")
@@ -89,7 +95,7 @@ class EmbedResponse(_message.Message):
     def __init__(self, embeddings: _Optional[_Iterable[_Union[Embedding, _Mapping]]] = ..., metrics: _Optional[_Union[RequestMetrics, _Mapping]] = ...) -> None: ...
 
 class ModelSlot(_message.Message):
-    __slots__ = ("model", "kind", "capabilities", "parallel", "active", "queued", "tokens_per_sec", "state", "vram_bytes", "idle_s", "age_s", "load_ms")
+    __slots__ = ("model", "kind", "capabilities", "parallel", "active", "queued", "tokens_per_sec", "state", "vram_bytes", "idle_s", "age_s", "load_ms", "ctx_pool", "ctx_reserved", "max_request_ctx", "prompt_tokens_total", "cached_tokens_total", "prefill_tps")
     MODEL_FIELD_NUMBER: _ClassVar[int]
     KIND_FIELD_NUMBER: _ClassVar[int]
     CAPABILITIES_FIELD_NUMBER: _ClassVar[int]
@@ -102,6 +108,12 @@ class ModelSlot(_message.Message):
     IDLE_S_FIELD_NUMBER: _ClassVar[int]
     AGE_S_FIELD_NUMBER: _ClassVar[int]
     LOAD_MS_FIELD_NUMBER: _ClassVar[int]
+    CTX_POOL_FIELD_NUMBER: _ClassVar[int]
+    CTX_RESERVED_FIELD_NUMBER: _ClassVar[int]
+    MAX_REQUEST_CTX_FIELD_NUMBER: _ClassVar[int]
+    PROMPT_TOKENS_TOTAL_FIELD_NUMBER: _ClassVar[int]
+    CACHED_TOKENS_TOTAL_FIELD_NUMBER: _ClassVar[int]
+    PREFILL_TPS_FIELD_NUMBER: _ClassVar[int]
     model: str
     kind: str
     capabilities: _containers.RepeatedScalarFieldContainer[str]
@@ -114,7 +126,13 @@ class ModelSlot(_message.Message):
     idle_s: float
     age_s: float
     load_ms: float
-    def __init__(self, model: _Optional[str] = ..., kind: _Optional[str] = ..., capabilities: _Optional[_Iterable[str]] = ..., parallel: _Optional[int] = ..., active: _Optional[int] = ..., queued: _Optional[int] = ..., tokens_per_sec: _Optional[float] = ..., state: _Optional[str] = ..., vram_bytes: _Optional[int] = ..., idle_s: _Optional[float] = ..., age_s: _Optional[float] = ..., load_ms: _Optional[float] = ...) -> None: ...
+    ctx_pool: int
+    ctx_reserved: int
+    max_request_ctx: int
+    prompt_tokens_total: int
+    cached_tokens_total: int
+    prefill_tps: float
+    def __init__(self, model: _Optional[str] = ..., kind: _Optional[str] = ..., capabilities: _Optional[_Iterable[str]] = ..., parallel: _Optional[int] = ..., active: _Optional[int] = ..., queued: _Optional[int] = ..., tokens_per_sec: _Optional[float] = ..., state: _Optional[str] = ..., vram_bytes: _Optional[int] = ..., idle_s: _Optional[float] = ..., age_s: _Optional[float] = ..., load_ms: _Optional[float] = ..., ctx_pool: _Optional[int] = ..., ctx_reserved: _Optional[int] = ..., max_request_ctx: _Optional[int] = ..., prompt_tokens_total: _Optional[int] = ..., cached_tokens_total: _Optional[int] = ..., prefill_tps: _Optional[float] = ...) -> None: ...
 
 class LoadableModel(_message.Message):
     __slots__ = ("model", "est_bytes", "parallel")

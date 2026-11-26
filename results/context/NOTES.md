@@ -48,3 +48,17 @@ A after eviction from slots        prompt_n=    4 cache_n=17351 hit=100% prefill
 Implication for routing: a follow-up sent to the machine holding the conversation's
 prefix is roughly 8x faster here than a cold one. Cache affinity is a routing
 decision; hit rate is measurable per request from `cache_n` / `prompt_n`.
+
+## 3. Token admission in the worker (after the fix)
+`bench/probes/admission.py http://127.0.0.1:8080 4 3600` through router + worker,
+qwen3-1.7b, 4 slots, one 32k q8_0 pool. Each prompt is ~20.8k tokens, so only one
+fits at a time. Raw: `admission_4x.jsonl`.
+```
+i=3 queue     9.7 ms  TTFT  3611 ms  prefill 3582 ms
+i=2 queue  4232.0 ms  TTFT  8161 ms  prefill 3566 ms
+i=1 queue  8629.7 ms  TTFT 12682 ms  prefill 3657 ms
+i=0 queue 13265.1 ms  TTFT 17494 ms  prefill 3838 ms
+```
+No failures (vs all four failing in §1); requests are admitted FIFO as KV frees up.
+Prefill ran at ~5.7k tok/s for a cold 20.8k prompt on the 4070. A 60.9k-token request is rejected up
+front: 400 "prompt (60902 tokens) + max_tokens (64) exceeds 'qwen3-1.7b''s limit of 32768".

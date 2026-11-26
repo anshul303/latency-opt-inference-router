@@ -67,7 +67,9 @@ class RouterService(pb_grpc.RouterServicer):
             "ttft_ms": ttft_ms, "total_ms": (time.perf_counter() - t_arrival) * 1000,
             "routing_ms": routing_ms, "queue_ms": m.queue_wait_ms if m else None,
             "ttfa_ms": m.worker_ttfa_ms if m else None,
-            "tokens": m.output_tokens if m else None, "error": error, **extra})
+            "tokens": m.output_tokens if m else None,
+            "prompt_tokens": m.prompt_tokens if m else None,
+            "cached_tokens": m.cached_tokens if m else None, "error": error, **extra})
 
     # ------------------------------------------------------------------ catalog
     def model_index(self) -> dict[str, dict]:

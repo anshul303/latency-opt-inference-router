@@ -91,6 +91,8 @@ class HttpApi:
         self.channel = grpc.aio.insecure_channel(f"127.0.0.1:{grpc_port}")
         self.router = pb_grpc.RouterStub(self.channel)
         self.jobs: dict[str, dict] = {}
+        self.procs: dict[str, asyncio.subprocess.Process] = {}
+        self.grpc_port = grpc_port
 
     def app(self) -> web.Application:
         app = web.Application(client_max_size=32 * 2**20)  # images in chat requests
@@ -108,6 +110,9 @@ class HttpApi:
         r.add_post("/api/profiles/{name}/rescore", self.rescore)
         r.add_post("/api/profiles/{name}/reprofile", self.reprofile)
         r.add_get("/api/jobs/{id}", self.job)
+        r.add_delete("/api/jobs/{id}", self.stop_job)
+        r.add_get("/api/loadtest", self.loadtest_info)
+        r.add_post("/api/loadtest", self.loadtest)
         r.add_get("/", lambda _: web.FileResponse(STATIC / "index.html"))
         r.add_get("/chat", lambda _: web.FileResponse(STATIC / "chat.html"))
         r.add_static("/static/", STATIC)
@@ -248,7 +253,12 @@ class HttpApi:
                             "router_inflight": n.inflight.get(m.model, 0),
                             "tps": round(m.tokens_per_sec, 1), "state": m.state,
                             "mem": m.vram_bytes, "idle_s": round(m.idle_s, 1),
-                            "age_s": round(m.age_s), "load_ms": round(m.load_ms)}
+                            "age_s": round(m.age_s), "load_ms": round(m.load_ms),
+                            "ctx_pool": m.ctx_pool, "ctx_reserved": m.ctx_reserved,
+                            "max_request_ctx": m.max_request_ctx,
+                            "prompt_tokens_total": m.prompt_tokens_total,
+                            "cached_tokens_total": m.cached_tokens_total,
+                            "prefill_tps": round(m.prefill_tps)}
                            for m in st.models] if st else [],
                 "loadable": [{"model": l.model, "est_bytes": l.est_bytes, "parallel": l.parallel}
                              for l in st.loadable] if st else [],
@@ -416,19 +426,82 @@ class HttpApi:
         if not models:
             return err(400, "models required")
         cmd = [sys.executable, str(ROOT / "scripts/cluster.py"), "profile", name, *models]
+        return web.json_response(await self._start_job("reprofile", cmd))
+
+    async def _start_job(self, kind: str, cmd: list[str], **extra) -> dict:
         jid = uuid.uuid4().hex[:8]
-        job = {"id": jid, "cmd": cmd, "status": "running", "log": "", "started": time.time()}
+        job = {"id": jid, "kind": kind, "cmd": cmd, "status": "running", "log": "",
+               "started": time.time(), **extra}
         self.jobs[jid] = job
+        p = await asyncio.create_subprocess_exec(*cmd, cwd=ROOT, stdout=asyncio.subprocess.PIPE,
+                                                 stderr=asyncio.subprocess.STDOUT)
+        self.procs[jid] = p
 
         async def run():
-            p = await asyncio.create_subprocess_exec(*cmd, cwd=ROOT, stdout=asyncio.subprocess.PIPE,
-                                                     stderr=asyncio.subprocess.STDOUT)
             async for line in p.stdout:
-                job["log"] += line.decode(errors="replace")
-            job["status"] = "done" if await p.wait() == 0 else "failed"
+                job["log"] = (job["log"] + line.decode(errors="replace"))[-20000:]
+            rc = await p.wait()
+            job["status"] = "stopped" if job.get("stop") else "done" if rc == 0 else "failed"
+            job["ended"] = time.time()
+            self.procs.pop(jid, None)
+            if kind == "loadtest" and rc == 0:  # loadgen's last line is its JSON summary
+                try:
+                    job["summary"] = json.loads(job["log"].strip().splitlines()[-1])
+                except (ValueError, IndexError):
+                    pass
 
         asyncio.create_task(run())
-        return web.json_response(job)
+        return job
+
+    async def stop_job(self, request):
+        jid = request.match_info["id"]
+        p = self.procs.get(jid)
+        if p is None:
+            return err(404, "no running job with that id")
+        self.jobs[jid]["stop"] = True
+        p.terminate()
+        return web.json_response({"id": jid, "status": "stopping"})
+
+    async def loadtest_info(self, request):
+        running = [j for j in self.jobs.values() if j["kind"] == "loadtest" and j["status"] == "running"]
+        return web.json_response({
+            "workloads": sorted(p.name for p in (ROOT / "bench/workloads").glob("*.jsonl")),
+            "running": running[0] if running else None,
+            "history": sorted((j for j in self.jobs.values() if j["kind"] == "loadtest"),
+                              key=lambda j: -j["started"])[:10]})
+
+    async def loadtest(self, request):
+        """Real traffic through the router with bench/loadgen.py (the same tool
+        the reported benchmarks use), so the dashboard shows real behaviour.
+        One at a time; raw output kept in results/adhoc/ (not reported results)."""
+        if any(j["kind"] == "loadtest" and j["status"] == "running" for j in self.jobs.values()):
+            return err(409, "a load test is already running")
+        b = await request.json()
+        model = b.get("model")
+        if model not in self.svc.model_index():
+            return err(400, "pick a model that is running")
+        workload = ROOT / "bench/workloads" / Path(b.get("workload", "mixed.jsonl")).name
+        if not workload.exists():
+            return err(400, "unknown workload")
+        out = ROOT / "results/adhoc" / f"{time.strftime('%Y%m%d-%H%M%S')}-{model}.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        cmd = [sys.executable, str(ROOT / "bench/loadgen.py"), "--service", "router",
+               "--target", f"127.0.0.1:{self.grpc_port}", "--model", model,
+               "--workload", str(workload), "--seed", str(int(b.get("seed", 0))), "--out", str(out)]
+        kind = self.svc.model_index()[model]["kind"]
+        if kind == "embedding":
+            cmd += ["--embed", str(max(1, int(b.get("batch", 8))))]
+        if b.get("mode") == "open":
+            cmd += ["--mode", "open", "--rate", str(float(b.get("rate", 2))),
+                    "--duration", str(float(b.get("duration", 30)))]
+        else:
+            cmd += ["--mode", "closed", "--users", str(int(b.get("users", 8))),
+                    "--requests", str(int(b.get("requests", 80)))]
+        if b.get("think"):
+            cmd.append("--think")
+        if b.get("max_tokens"):
+            cmd += ["--max-tokens", str(int(b["max_tokens"]))]
+        return web.json_response(await self._start_job("loadtest", cmd, params=b, out=str(out)))
 
     async def job(self, request):
         j = self.jobs.get(request.match_info["id"])
@@ -440,7 +513,9 @@ def _metrics(m) -> dict:
         return {}
     return {"node": m.node_id, "queue_wait_ms": round(m.queue_wait_ms, 1),
             "worker_ttft_ms": round(m.worker_ttft_ms, 1), "worker_ttfa_ms": round(m.worker_ttfa_ms, 1),
-            "routing_ms": round(m.routing_ms, 3), "output_tokens": m.output_tokens}
+            "routing_ms": round(m.routing_ms, 3), "output_tokens": m.output_tokens,
+            "prompt_tokens": m.prompt_tokens, "cached_tokens": m.cached_tokens,
+            "prefill_ms": round(m.prefill_ms, 1)}
 
 
 def _count(rows: list[dict], key: str) -> dict:

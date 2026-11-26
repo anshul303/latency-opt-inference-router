@@ -17,6 +17,10 @@ surprises you. Wrong entries get corrected, not deleted silently.
 - **`--cache-ram N` keeps evicted prompt states in host RAM**: restore took 1.2 s vs
   3.9 s recompute. It failed once and then succeeded on retry. ~1.06 GB per 17k-token
   state at q8_0 KV.
+- **Embedding context is expensive**: inputs run in one non-causal micro-batch (`--ubatch-size`
+  = per-slot ctx), so the compute buffer grows with it. qwen3-embedding-0.6b (2 slots): ~1.3 GiB at 2048, 1892 MiB at 4096,
+  3092 MiB at 8192. Chat pools are cheap by comparison: qwen3-1.7b with a 32k q8_0 pool = 3292 MiB
+  (the estimate from the f16 profile rescaled to q8_0 said ~3250).
 - KV cost for qwen3-1.7b: ~112 KiB/token at f16 (448 MiB per 4k), about half at q8_0.
   A quantized V cache needs flash attention (`-fa on`).
 - `--reasoning-format deepseek` puts thinking into `reasoning_content` for most templates;

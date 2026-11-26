@@ -1,0 +1,4 @@
+{"i": 0, "wall_s": 19.77, "queue_ms": 13265.1, "ttft_ms": 17493.9, "prompt_tokens": 20818, "cached": 0, "prefill_ms": 3838.4}
+{"i": 1, "wall_s": 13.28, "queue_ms": 8629.7, "ttft_ms": 12682.1, "prompt_tokens": 20819, "cached": 0, "prefill_ms": 3657.3}
+{"i": 2, "wall_s": 8.64, "queue_ms": 4232.0, "ttft_ms": 8161.4, "prompt_tokens": 20822, "cached": 0, "prefill_ms": 3565.6}
+{"i": 3, "wall_s": 4.24, "queue_ms": 9.7, "ttft_ms": 3611.0, "prompt_tokens": 20822, "cached": 0, "prefill_ms": 3581.8}

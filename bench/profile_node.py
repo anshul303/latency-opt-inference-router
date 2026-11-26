@@ -51,7 +51,9 @@ async def one(r: LlamaRunner, prompt: str, n: int) -> dict:
 
 
 async def footprint(name: str, parallel: int, ctx: int, probe) -> int:
-    r = LlamaRunner(ModelSpec.from_catalog(name, parallel, ctx))
+    # pool = ctx x slots, f16 KV: the per-slot cost stays comparable with
+    # older profiles (estimate_mib rescales it for q8_0 pools).
+    r = LlamaRunner(ModelSpec.from_catalog(name, parallel, ctx * parallel))
     await r.start()
     await asyncio.sleep(0.5)
     vram = probe.process_vram([r.pid]).get(r.pid, 0)
@@ -61,7 +63,7 @@ async def footprint(name: str, parallel: int, ctx: int, probe) -> int:
 
 async def sweep(name: str, a, probe) -> dict:
     bmax = max(a.batch)
-    r = LlamaRunner(ModelSpec.from_catalog(name, bmax, a.ctx_per_slot))
+    r = LlamaRunner(ModelSpec.from_catalog(name, bmax, a.ctx_per_slot * bmax))
     await r.start()
     rows = []
     try:
@@ -93,7 +95,7 @@ async def sweep(name: str, a, probe) -> dict:
     base = vram_1 - kv_per_slot
 
     total = probe.sample([]).total_bytes
-    return pick({"ctx_per_slot": a.ctx_per_slot, "base_mib": round(base / 2**20),
+    return pick({"ctx_per_slot": a.ctx_per_slot, "kv_type": "f16", "base_mib": round(base / 2**20),
                  "kv_per_slot_mib": round(kv_per_slot / 2**20), "sweep": rows},
                 a, total / 2**20)
 

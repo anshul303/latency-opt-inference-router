@@ -53,6 +53,28 @@
   </section>
 
   <section>
+    <h2 class="om-headline sec">Simulate load <span class="muted om-subhead">· real requests through the router (bench/loadgen.py)</span></h2>
+    <div class="card">
+      <div class="row-form" id="lt-form">
+        <select id="lt-model" aria-label="Model"></select>
+        <select id="lt-mode" aria-label="Mode">
+          <option value="closed">Closed loop: N users, each waits for its answer</option>
+          <option value="open">Open loop: requests arrive at a fixed rate</option>
+        </select>
+        <label class="om-caption muted lt-closed">Users <input type="number" id="lt-users" value="8" min="1" max="256"></label>
+        <label class="om-caption muted lt-closed">Requests <input type="number" id="lt-requests" value="80" min="1" max="10000"></label>
+        <label class="om-caption muted lt-open" hidden>Req/s <input type="number" id="lt-rate" value="2" min="0.1" step="0.1"></label>
+        <label class="om-caption muted lt-open" hidden>Seconds <input type="number" id="lt-duration" value="60" min="1"></label>
+        <select id="lt-workload" aria-label="Workload"></select>
+        <label class="switch" id="lt-think-wrap" hidden><input type="checkbox" id="lt-think"><span>Think</span></label>
+        <button class="btn" id="lt-start">Start</button>
+      </div>
+      <p class="om-subhead muted" id="lt-status">Idle. Watch the traffic board and machine cards while it runs.</p>
+      <div id="lt-result"></div>
+    </div>
+  </section>
+
+  <section>
     <h2 class="om-headline sec">Models <span class="muted om-subhead">· what clients can ask for (GET /v1/models)</span></h2>
     <div class="card"><table id="models"></table></div>
   </section>

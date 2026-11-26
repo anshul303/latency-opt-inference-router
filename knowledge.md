@@ -36,6 +36,14 @@ surprises you. Wrong entries get corrected, not deleted silently.
   (-11) in about 1 of 8 loads. `setpriv --pdeathsig TERM --` fixed it (40/40). (commit 787b48e)
 - Ollama silently offloaded to CPU / evicted: TTFT went 150 ms -> 9.4 s. Hence llama.cpp.
 
+- **A busy slot can hold cells nobody reserved.** A slot that takes a new task keeps its previous
+  prompt (or a RAM-cache state it restored) until its own prefill starts, and prefills are batched
+  in slot-id order, so a long prefill on slot 0 can delay that for seconds. Token admission then
+  undercounts and the pool overflows (all requests in the batch fail). Fixed by allowing one
+  request in prefill at a time. Idle slots are fine: they're saved and cleared when a task starts.
+  (`results/context/NOTES.md` §4, `bench/probes/stale_slot.py`; reading the llama.cpp source beat
+  guessing: my first probe didn't reproduce because it put the long prompt on the higher slot.)
+
 - When a task awaiting a future is cancelled, asyncio cancels that future too. A FIFO
   admission queue must therefore drop done futures at its head *before* checking fit,
   or a cancelled big request blocks the queue (caught by tests/test_admission.py).

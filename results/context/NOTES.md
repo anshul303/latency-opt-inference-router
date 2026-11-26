@@ -62,3 +62,30 @@ i=0 queue 13265.1 ms  TTFT 17494 ms  prefill 3838 ms
 No failures (vs all four failing in §1); requests are admitted FIFO as KV frees up.
 Prefill ran at ~5.7k tok/s for a cold 20.8k prompt on the 4070. A 60.9k-token request is rejected up
 front: 400 "prompt (60902 tokens) + max_tokens (64) exceeds 'qwen3-1.7b''s limit of 32768".
+
+## 4. Token admission was not enough: leftover cells in a slot that took a new task
+The first sessions comparison (`results/m3/local-sessions-affinity`, 16 users, two
+workers with 24k pools) still hit 500 "Context size has been exceeded" in 5 of 12
+runs at 16 users (1–3 failed requests per run, 9 in total; a failed turn also ends its
+session, hence 260–266 requests instead of 269), although admission kept prompt + max_tokens of live requests
+within the pool. In every case the slots held more than the pool at failure, e.g.
+1233 + 2935 + 6240 + 14322 = 24,730 > 24,576 tokens, with one slot still holding its
+*previous* request's 6240 tokens and no prompt progress for its new one.
+(Filtered server logs: `stale_slot_logs/`.)
+
+Why, from the llama.cpp b12774 source (`tools/server/server-context.cpp`):
+- idle slots are saved to the RAM cache and cleared when a new task starts
+  (`cache_idle_slots`, on by default), but only *idle* ones;
+- a slot that has taken a task keeps its old cells, or a state restored from the RAM
+  cache, until its own prompt processing begins and trims it to the shared prefix;
+- pending prompts are batched in slot-id order, and a full batch skips the remaining
+  slots, so a long prefill on slot 0 postpones slot 3's trimming for seconds.
+
+Reproduction (`bench/probes/stale_slot.py`, 2 slots, 8k pool, slots pinned): A (5k
+tokens) finishes on slot 1; then B (400 tokens) on slot 1 and C (6k) on slot 0. Live
+need 6.4k < 8k, yet both fail with 500. Same with the long prompt on slot 1: both
+succeed. Without A: both succeed.
+
+Fix: the worker lets one request at a time be in prompt processing per model
+(released at its first token), so a new prompt is always first in the next batch.
+Measured effect: see `results/m3/local-sessions-affinity-prefill1`.

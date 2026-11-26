@@ -237,6 +237,20 @@ class LlamaRunner:
         # every request in the batch (results/context/NOTES.md), so we queue
         # instead. FIFO, so one big request can't be starved by small ones.
         self.reserved = 0                 # tokens reserved by admitted requests
+        # One request in prompt processing at a time. Token admission alone is
+        # not enough: a slot that takes a new task keeps its previous cells (or
+        # a state restored from the RAM cache) until its own prompt processing
+        # starts, and llama-server batches pending prompts in slot-id order, so
+        # a long prefill on a lower slot can postpone that for seconds. Those
+        # leftover cells aren't in anyone's reservation, and the pool overflows,
+        # failing every request in the batch (bench/probes/stale_slot.py
+        # reproduces it; results/context/NOTES.md §4). With one pending prompt,
+        # it is always first in the next batch, where llama-server trims the
+        # slot down to the shared prefix before decoding anything.
+        # llama-server mostly prefills one slot at a time anyway (the batch
+        # fills up in slot order), so this mainly changes the order: FIFO
+        # instead of lowest slot id first.
+        self._prefill = asyncio.Lock()    # asyncio.Lock wakes waiters FIFO
         self.n_ctx_train = 0              # model's native context (read at start)
         self._waiters: deque[tuple[int, asyncio.Future]] = deque()
         # Prompt cache stats (cumulative) and prefill speed for routing.
@@ -395,31 +409,40 @@ class LlamaRunner:
         split = ThinkSplitter() if (think or self.spec.thinking == "always") else None
 
         tokens, tps, t = 0, 0.0, {}
-        async with self._http.stream("POST", "/v1/chat/completions", json=body) as r:
-            if r.status_code != 200:
-                raise RuntimeError(f"llama-server {r.status_code}: {(await r.aread())[:300]!r}")
-            async for line in r.aiter_lines():
-                if not line.startswith("data: "):
-                    continue
-                data = line[6:]
-                if data == "[DONE]":
-                    break
-                d = json.loads(data)
-                for ch in d.get("choices", []):
-                    delta = ch.get("delta") or {}
-                    if delta.get("reasoning_content"):
-                        split = None  # llama.cpp is separating them for us
-                        yield {"reasoning": delta["reasoning_content"]}
-                    if delta.get("content"):
-                        if split is None:
-                            yield {"text": delta["content"]}
-                        else:
-                            for part in split.feed(delta["content"]):
-                                yield part
-                if d.get("timings"):  # final chunk carries server-side timings
-                    t = d["timings"]
-                    tokens = int(t.get("predicted_n", 0))
-                    tps = float(t.get("predicted_per_second", 0.0))
+        await self._prefill.acquire()
+        prefilling = True
+        try:
+            async with self._http.stream("POST", "/v1/chat/completions", json=body) as r:
+                if r.status_code != 200:
+                    raise RuntimeError(f"llama-server {r.status_code}: {(await r.aread())[:300]!r}")
+                async for line in r.aiter_lines():
+                    if not line.startswith("data: "):
+                        continue
+                    data = line[6:]
+                    if data == "[DONE]":
+                        break
+                    d = json.loads(data)
+                    for ch in d.get("choices", []):
+                        delta = ch.get("delta") or {}
+                        if prefilling and (delta.get("content") or delta.get("reasoning_content")):
+                            prefilling = False          # first token out: prompt is processed
+                            self._prefill.release()
+                        if delta.get("reasoning_content"):
+                            split = None  # llama.cpp is separating them for us
+                            yield {"reasoning": delta["reasoning_content"]}
+                        if delta.get("content"):
+                            if split is None:
+                                yield {"text": delta["content"]}
+                            else:
+                                for part in split.feed(delta["content"]):
+                                    yield part
+                    if d.get("timings"):  # final chunk carries server-side timings
+                        t = d["timings"]
+                        tokens = int(t.get("predicted_n", 0))
+                        tps = float(t.get("predicted_per_second", 0.0))
+        finally:
+            if prefilling:                          # error, cancel, or no output at all
+                self._prefill.release()
         if split is not None:
             for part in split.flush():
                 yield part

@@ -79,3 +79,71 @@ async def test_embedding_ignores_pool():
     await r.acquire(10_000)
     await r.acquire(10_000)
     assert r.active == 2
+
+
+# --- one prompt in prefill at a time (bench/probes/stale_slot.py) ---------------
+
+def sse(*texts):
+    import json as _j
+    body = "".join(f"data: {_j.dumps({'choices': [{'delta': {'content': t}}]})}\n\n" for t in texts)
+    return body + 'data: {"choices": [], "timings": {"prompt_n": 10, "cache_n": 0}}\n\ndata: [DONE]\n\n'
+
+
+def mock(r: LlamaRunner, handler):
+    import httpx
+    r._http = httpx.AsyncClient(base_url="http://t", transport=httpx.MockTransport(handler))
+
+
+@pytest.mark.asyncio
+async def test_second_prompt_waits_for_first_token():
+    import httpx
+    r = runner()
+    sent = []
+
+    def handler(req):
+        sent.append(req)
+        return httpx.Response(200, text=sse("a", "b"))
+    mock(r, handler)
+    g1, g2 = r.generate("p1", 8), r.generate("p2", 8)
+    assert (await anext(g1)) == {"text": "a"}       # g1's first token: its prefill is done
+    t2 = asyncio.create_task(anext(g2))
+    await asyncio.wait_for(t2, 1)                    # so g2 may now be sent
+    assert len(sent) == 2
+    await g1.aclose(); await g2.aclose()
+
+
+@pytest.mark.asyncio
+async def test_blocked_until_first_prompt_produces_output():
+    import httpx
+    r = runner()
+    gate = asyncio.Event()
+    calls = []
+
+    async def slow_stream():
+        await gate.wait()                             # "prefilling"
+        yield sse("x").encode()
+
+    def handler(req):
+        calls.append(req)
+        return httpx.Response(200, content=slow_stream())
+    mock(r, handler)
+    g1, g2 = r.generate("p1", 8), r.generate("p2", 8)
+    t1 = asyncio.create_task(anext(g1))
+    t2 = asyncio.create_task(anext(g2))
+    await asyncio.sleep(0.05)
+    assert len(calls) == 1                            # second prompt not sent during prefill
+    gate.set()
+    await asyncio.wait_for(asyncio.gather(t1, t2), 1)
+    assert len(calls) == 2
+    await g1.aclose(); await g2.aclose()
+
+
+@pytest.mark.asyncio
+async def test_prefill_lock_released_on_error():
+    import httpx
+    r = runner()
+    mock(r, lambda req: httpx.Response(500, text="boom"))
+    with pytest.raises(RuntimeError):
+        async for _ in r.generate("p", 8):
+            pass
+    assert not r._prefill.locked()

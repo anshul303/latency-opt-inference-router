@@ -1,0 +1,509 @@
+0.00.607.026 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.00.607.062 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.00.622.076 I slot      release: id  0 | task 0 | stop processing: n_tokens = 13, truncated = 0
+0.01.707.667 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.167 (> 0.100 thold), f_keep = 0.231
+0.01.708.866 I slot launch_slot_: id  0 | task 2 | processing task, is_child = 0
+0.01.727.427 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.01.727.475 I slot launch_slot_: id  1 | task 4 | processing task, is_child = 0
+0.01.727.479 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.01.727.510 I slot launch_slot_: id  2 | task 5 | processing task, is_child = 0
+0.01.727.512 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.01.727.535 I slot launch_slot_: id  3 | task 6 | processing task, is_child = 0
+0.03.438.392 I slot      release: id  1 | task 4 | stop processing: n_tokens = 1731, truncated = 0
+0.03.459.107 I slot       select: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.167 (> 0.100 thold), f_keep = 0.002
+0.03.501.077 I slot launch_slot_: id  1 | task 40 | processing task, is_child = 0
+0.05.790.230 I slot      release: id  3 | task 6 | stop processing: n_tokens = 2569, truncated = 0
+0.05.816.928 I slot      release: id  0 | task 2 | stop processing: n_tokens = 145, truncated = 0
+0.05.817.662 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 2569, t_last = 9299103699
+0.05.876.079 I slot launch_slot_: id  3 | task 135 | processing task, is_child = 0
+0.05.882.382 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9299130398
+0.05.882.429 I slot launch_slot_: id  0 | task 136 | processing task, is_child = 0
+0.09.620.878 I slot      release: id  3 | task 135 | stop processing: n_tokens = 2029, truncated = 0
+0.09.655.196 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 2029, t_last = 9302934348
+0.09.695.090 I slot launch_slot_: id  3 | task 221 | processing task, is_child = 0
+0.13.478.515 I slot      release: id  2 | task 5 | stop processing: n_tokens = 273, truncated = 0
+0.13.523.644 I slot      release: id  0 | task 136 | stop processing: n_tokens = 4746, truncated = 0
+0.13.524.211 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 273, t_last = 9306791984
+0.13.562.266 I slot launch_slot_: id  2 | task 268 | processing task, is_child = 0
+0.13.658.850 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9306837113
+0.13.659.018 I slot launch_slot_: id  0 | task 269 | processing task, is_child = 0
+0.17.190.709 I slot      release: id  1 | task 40 | stop processing: n_tokens = 273, truncated = 0
+0.17.252.446 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 273, t_last = 9310504178
+0.17.260.637 I slot launch_slot_: id  1 | task 303 | processing task, is_child = 0
+0.20.161.969 I slot      release: id  3 | task 221 | stop processing: n_tokens = 7879, truncated = 0
+0.20.214.911 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 7879, t_last = 9313475439
+0.20.367.809 I slot launch_slot_: id  3 | task 357 | processing task, is_child = 0
+0.22.685.003 I slot      release: id  0 | task 269 | stop processing: n_tokens = 7885, truncated = 0
+0.22.685.765 I slot      release: id  2 | task 268 | stop processing: n_tokens = 1876, truncated = 0
+0.22.724.885 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 7885, t_last = 9315998473
+0.22.905.081 I slot launch_slot_: id  0 | task 404 | processing task, is_child = 0
+0.22.947.581 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9315999234
+0.23.014.673 I slot launch_slot_: id  2 | task 405 | processing task, is_child = 0
+0.24.376.992 I slot      release: id  1 | task 303 | stop processing: n_tokens = 291, truncated = 0
+0.24.377.771 I slot      release: id  2 | task 405 | stop processing: n_tokens = 4789, truncated = 0
+0.24.426.495 I slot       select: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.130 (> 0.100 thold), f_keep = 0.131
+0.24.434.470 I slot launch_slot_: id  1 | task 436 | processing task, is_child = 0
+0.24.527.327 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9317691240
+0.24.622.376 I slot launch_slot_: id  2 | task 437 | processing task, is_child = 0
+0.26.064.508 I slot      release: id  0 | task 404 | stop processing: n_tokens = 2111, truncated = 0
+0.26.087.919 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 2111, t_last = 9319377977
+0.26.157.967 I slot launch_slot_: id  0 | task 473 | processing task, is_child = 0
+0.26.870.788 I slot      release: id  3 | task 357 | stop processing: n_tokens = 878, truncated = 0
+0.27.021.036 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 878, t_last = 9320184257
+0.27.142.487 I slot launch_slot_: id  3 | task 495 | processing task, is_child = 0
+0.31.542.121 I slot      release: id  2 | task 437 | stop processing: n_tokens = 8026, truncated = 0
+0.31.594.570 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 8026, t_last = 9324855590
+0.31.755.874 I slot launch_slot_: id  2 | task 569 | processing task, is_child = 0
+0.33.536.443 I slot      release: id  0 | task 473 | stop processing: n_tokens = 2023, truncated = 0
+0.33.582.811 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 2023, t_last = 9326849913
+0.33.637.635 I slot launch_slot_: id  0 | task 605 | processing task, is_child = 0
+0.34.636.151 I slot      release: id  3 | task 495 | stop processing: n_tokens = 8032, truncated = 0
+0.34.677.943 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 8032, t_last = 9327949621
+0.34.837.001 I slot launch_slot_: id  3 | task 627 | processing task, is_child = 0
+0.36.091.336 I slot      release: id  2 | task 569 | stop processing: n_tokens = 429, truncated = 0
+0.36.139.973 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 429, t_last = 9329404805
+0.36.245.012 I slot launch_slot_: id  2 | task 635 | processing task, is_child = 0
+0.37.623.527 I slot      release: id  0 | task 605 | stop processing: n_tokens = 358, truncated = 0
+0.37.677.159 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 358, t_last = 9330936996
+0.37.690.660 I slot launch_slot_: id  0 | task 662 | processing task, is_child = 0
+0.39.667.184 I slot      release: id  1 | task 436 | stop processing: n_tokens = 548, truncated = 0
+0.39.720.616 I slot      release: id  2 | task 635 | stop processing: n_tokens = 8105, truncated = 0
+0.39.720.905 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 548, t_last = 9332980655
+0.39.770.286 I slot launch_slot_: id  1 | task 702 | processing task, is_child = 0
+0.39.935.490 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9333034087
+0.40.028.023 I slot launch_slot_: id  2 | task 703 | processing task, is_child = 0
+0.41.255.207 I slot      release: id  0 | task 662 | stop processing: n_tokens = 624, truncated = 0
+0.41.307.725 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.109 (> 0.100 thold), f_keep = 0.066
+0.41.331.952 I slot launch_slot_: id  0 | task 728 | processing task, is_child = 0
+0.42.985.150 I slot      release: id  3 | task 627 | stop processing: n_tokens = 4241, truncated = 0
+0.43.033.398 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 4241, t_last = 9336298619
+0.43.135.017 I slot launch_slot_: id  3 | task 764 | processing task, is_child = 0
+0.46.948.705 I slot      release: id  3 | task 764 | stop processing: n_tokens = 6058, truncated = 0
+0.46.974.666 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 6058, t_last = 9340262176
+0.47.105.297 I slot launch_slot_: id  3 | task 809 | processing task, is_child = 0
+0.48.663.169 I slot      release: id  1 | task 702 | stop processing: n_tokens = 2169, truncated = 0
+0.48.663.827 I slot      release: id  2 | task 703 | stop processing: n_tokens = 8178, truncated = 0
+0.48.708.341 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 2169, t_last = 9341976638
+0.48.772.821 I slot launch_slot_: id  1 | task 836 | processing task, is_child = 0
+0.48.773.085 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 0.756 MiB)
+0.48.773.087 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 149.303 MiB)
+0.48.778.784 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 8.428 MiB)
+0.48.779.168 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 15.867 MiB)
+0.48.779.675 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 15.867 MiB)
+0.48.780.233 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 278.323 MiB)
+0.48.959.992 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9341977297
+0.48.960.290 I slot launch_slot_: id  2 | task 837 | processing task, is_child = 0
+0.50.665.292 I slot      release: id  0 | task 728 | stop processing: n_tokens = 504, truncated = 0
+0.50.720.476 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 504, t_last = 9343978762
+0.50.802.874 I slot launch_slot_: id  0 | task 862 | processing task, is_child = 0
+0.53.686.245 I slot      release: id  3 | task 809 | stop processing: n_tokens = 1601, truncated = 0
+0.53.726.413 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 1601, t_last = 9346999714
+0.53.761.018 I slot launch_slot_: id  3 | task 928 | processing task, is_child = 0
+0.55.643.205 I slot      release: id  1 | task 836 | stop processing: n_tokens = 1171, truncated = 0
+0.55.687.657 I slot      release: id  2 | task 837 | stop processing: n_tokens = 3154, truncated = 0
+0.55.688.054 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 1171, t_last = 9348956674
+0.55.716.664 I slot launch_slot_: id  1 | task 969 | processing task, is_child = 0
+0.55.780.716 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9349001127
+0.55.807.045 I slot launch_slot_: id  2 | task 970 | processing task, is_child = 0
+0.57.068.154 I slot      release: id  0 | task 862 | stop processing: n_tokens = 6197, truncated = 0
+0.57.113.554 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 6197, t_last = 9350381624
+0.57.113.823 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 122.685 MiB)
+0.57.262.766 I slot launch_slot_: id  0 | task 989 | processing task, is_child = 0
+0.58.405.474 I slot      release: id  3 | task 928 | stop processing: n_tokens = 986, truncated = 0
+0.58.420.227 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 986, t_last = 9351718946
+0.58.451.517 I slot launch_slot_: id  3 | task 1029 | processing task, is_child = 0
+1.03.330.807 I slot      release: id  2 | task 970 | stop processing: n_tokens = 2316, truncated = 0
+1.03.383.366 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 2316, t_last = 9356644277
+1.03.383.515 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 24.933 MiB)
+1.03.384.332 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 31.849 MiB)
+1.03.385.287 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 471.038 MiB)
+1.03.452.954 I slot launch_slot_: id  2 | task 1103 | processing task, is_child = 0
+1.04.457.773 I slot      release: id  0 | task 989 | stop processing: n_tokens = 1746, truncated = 0
+1.04.502.950 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1746, t_last = 9357771243
+1.04.582.032 I slot launch_slot_: id  0 | task 1121 | processing task, is_child = 0
+1.08.636.971 I slot      release: id  0 | task 1121 | stop processing: n_tokens = 3253, truncated = 0
+1.08.693.536 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 3253, t_last = 9361950440
+1.08.779.646 I slot launch_slot_: id  0 | task 1208 | processing task, is_child = 0
+1.09.960.722 I slot      release: id  0 | task 1208 | stop processing: n_tokens = 1022, truncated = 0
+1.10.012.416 I slot      release: id  1 | task 969 | stop processing: n_tokens = 2602, truncated = 0
+1.10.013.349 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1022, t_last = 9363274191
+1.10.043.089 I slot launch_slot_: id  0 | task 1233 | processing task, is_child = 0
+1.10.099.396 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9363325886
+1.10.136.537 I slot launch_slot_: id  1 | task 1234 | processing task, is_child = 0
+1.14.034.525 I slot      release: id  0 | task 1233 | stop processing: n_tokens = 5075, truncated = 0
+1.14.081.454 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 5075, t_last = 9367347995
+1.14.185.472 I slot launch_slot_: id  0 | task 1286 | processing task, is_child = 0
+1.14.781.934 I slot      release: id  3 | task 1029 | stop processing: n_tokens = 7322, truncated = 0
+1.14.828.996 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 7322, t_last = 9368095404
+1.14.829.252 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 36.266 MiB)
+1.14.830.347 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 246.474 MiB)
+1.14.837.182 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 475.281 MiB)
+1.15.057.717 I slot launch_slot_: id  3 | task 1296 | processing task, is_child = 0
+1.18.355.650 I slot      release: id  2 | task 1103 | stop processing: n_tokens = 1098, truncated = 0
+1.18.403.361 I slot      release: id  1 | task 1234 | stop processing: n_tokens = 2463, truncated = 0
+1.18.403.695 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 1098, t_last = 9371669119
+1.18.441.097 I slot launch_slot_: id  2 | task 1367 | processing task, is_child = 0
+1.18.495.655 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9371716830
+1.18.530.527 I slot launch_slot_: id  1 | task 1368 | processing task, is_child = 0
+1.20.488.036 I slot      release: id  3 | task 1296 | stop processing: n_tokens = 3399, truncated = 0
+1.20.525.377 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 3399, t_last = 9373801506
+1.20.598.357 I slot launch_slot_: id  3 | task 1428 | processing task, is_child = 0
+1.23.731.739 I slot      release: id  1 | task 1368 | stop processing: n_tokens = 2731, truncated = 0
+1.23.771.013 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 2731, t_last = 9377045209
+1.23.936.658 I slot launch_slot_: id  1 | task 1486 | processing task, is_child = 0
+1.24.610.152 I slot      release: id  2 | task 1367 | stop processing: n_tokens = 796, truncated = 0
+1.24.661.151 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 796, t_last = 9377923622
+1.24.686.844 I slot launch_slot_: id  2 | task 1500 | processing task, is_child = 0
+1.28.268.787 I slot      release: id  0 | task 1286 | stop processing: n_tokens = 1096, truncated = 0
+1.28.331.932 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1096, t_last = 9381582256
+1.28.385.021 I slot launch_slot_: id  0 | task 1550 | processing task, is_child = 0
+1.29.178.170 I slot      release: id  3 | task 1428 | stop processing: n_tokens = 5462, truncated = 0
+1.29.236.928 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 5462, t_last = 9382491640
+1.29.388.683 I slot launch_slot_: id  3 | task 1563 | processing task, is_child = 0
+1.31.793.199 I slot      release: id  0 | task 1550 | stop processing: n_tokens = 1960, truncated = 0
+1.31.844.309 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1960, t_last = 9385106669
+1.31.890.232 I slot launch_slot_: id  0 | task 1606 | processing task, is_child = 0
+1.32.534.825 I slot      release: id  3 | task 1563 | stop processing: n_tokens = 2523, truncated = 0
+1.32.585.242 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 2523, t_last = 9385848295
+1.32.674.860 I slot launch_slot_: id  3 | task 1612 | processing task, is_child = 0
+1.33.446.762 I slot      release: id  0 | task 1606 | stop processing: n_tokens = 1604, truncated = 0
+1.33.507.767 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1604, t_last = 9386760231
+1.33.565.835 I slot launch_slot_: id  0 | task 1627 | processing task, is_child = 0
+1.33.998.914 I slot      release: id  2 | task 1500 | stop processing: n_tokens = 2589, truncated = 0
+1.34.049.075 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 2589, t_last = 9387312384
+1.34.108.354 I slot launch_slot_: id  2 | task 1636 | processing task, is_child = 0
+1.38.467.412 I slot      release: id  0 | task 1627 | stop processing: n_tokens = 1223, truncated = 0
+1.38.522.975 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1223, t_last = 9391780881
+1.38.569.825 I slot launch_slot_: id  0 | task 1713 | processing task, is_child = 0
+1.40.337.055 I slot      release: id  3 | task 1612 | stop processing: n_tokens = 2876, truncated = 0
+1.40.387.247 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 2876, t_last = 9393650525
+1.40.387.485 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 68.056 MiB)
+1.40.533.139 I slot launch_slot_: id  3 | task 1745 | processing task, is_child = 0
+1.40.934.758 I slot      release: id  1 | task 1486 | stop processing: n_tokens = 7596, truncated = 0
+1.40.991.821 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 7596, t_last = 9394248229
+1.40.992.161 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 360.151 MiB)
+1.41.158.015 I slot launch_slot_: id  1 | task 1753 | processing task, is_child = 0
+1.46.322.846 I slot      release: id  1 | task 1753 | stop processing: n_tokens = 8768, truncated = 0
+1.46.352.251 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 8768, t_last = 9399636316
+1.46.352.595 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 294.944 MiB)
+1.46.554.697 I slot launch_slot_: id  1 | task 1799 | processing task, is_child = 0
+1.50.513.450 I slot      release: id  3 | task 1745 | stop processing: n_tokens = 5609, truncated = 0
+1.50.564.770 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 5609, t_last = 9403826920
+1.50.565.059 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 63.813 MiB)
+1.50.567.899 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 197.540 MiB)
+1.50.690.971 I slot launch_slot_: id  3 | task 1877 | processing task, is_child = 0
+1.53.317.995 I slot      release: id  2 | task 1636 | stop processing: n_tokens = 1432, truncated = 0
+1.53.371.097 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 1432, t_last = 9406631464
+1.53.420.857 I slot launch_slot_: id  2 | task 1899 | processing task, is_child = 0
+1.54.990.299 I slot      release: id  1 | task 1799 | stop processing: n_tokens = 2106, truncated = 0
+1.55.043.298 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 2106, t_last = 9408303769
+1.55.043.470 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 46.262 MiB)
+1.55.130.415 I slot launch_slot_: id  1 | task 1931 | processing task, is_child = 0
+1.57.524.956 I slot      release: id  0 | task 1713 | stop processing: n_tokens = 1371, truncated = 0
+1.57.571.860 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1371, t_last = 9410838426
+1.57.608.603 I slot launch_slot_: id  0 | task 1977 | processing task, is_child = 0
+2.01.678.907 I slot      release: id  3 | task 1877 | stop processing: n_tokens = 5403, truncated = 0
+2.01.736.026 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 5403, t_last = 9414992377
+2.01.736.381 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 146.630 MiB)
+2.01.741.429 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 93.220 MiB)
+2.01.967.276 I slot launch_slot_: id  3 | task 2027 | processing task, is_child = 0
+2.03.239.271 I slot      release: id  2 | task 1899 | stop processing: n_tokens = 1384, truncated = 0
+2.07.340.577 I slot      release: id  0 | task 1977 | stop processing: n_tokens = 6202, truncated = 0
+2.07.403.314 I slot      release: id  1 | task 1931 | stop processing: n_tokens = 3070, truncated = 0
+2.07.451.010 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 1384, t_last = 9416552740
+2.07.481.170 I slot launch_slot_: id  2 | task 2111 | processing task, is_child = 0
+2.07.605.636 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 150.465 MiB)
+2.14.414.792 I slot      release: id  3 | task 2027 | stop processing: n_tokens = 8913, truncated = 0
+2.14.479.098 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9420654047
+2.14.479.170 I slot launch_slot_: id  0 | task 2158 | processing task, is_child = 0
+2.14.479.551 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 441.457 MiB)
+2.14.494.455 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 325.978 MiB)
+2.14.696.420 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9420716784
+2.14.724.891 I slot launch_slot_: id  1 | task 2159 | processing task, is_child = 0
+2.14.724.898 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9427728262
+2.14.724.924 I slot launch_slot_: id  3 | task 2160 | processing task, is_child = 0
+2.19.523.571 I slot      release: id  0 | task 2158 | stop processing: n_tokens = 1741, truncated = 0
+2.22.007.733 I slot      release: id  3 | task 2160 | stop processing: n_tokens = 5692, truncated = 0
+2.22.039.555 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1741, t_last = 9432837042
+2.22.302.529 I slot launch_slot_: id  0 | task 2234 | processing task, is_child = 0
+2.26.108.881 I slot      release: id  1 | task 2159 | stop processing: n_tokens = 2253, truncated = 0
+2.28.457.918 I slot      release: id  0 | task 2234 | stop processing: n_tokens = 5508, truncated = 0
+2.28.523.325 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9435321202
+2.28.563.206 I slot launch_slot_: id  3 | task 2323 | processing task, is_child = 0
+2.28.722.656 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9439422351
+2.28.799.614 I slot launch_slot_: id  1 | task 2324 | processing task, is_child = 0
+2.31.407.813 I slot      release: id  1 | task 2324 | stop processing: n_tokens = 6251, truncated = 0
+2.32.801.285 I slot      release: id  2 | task 2111 | stop processing: n_tokens = 12783, truncated = 0
+2.32.851.093 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9441771387
+2.32.851.143 I slot launch_slot_: id  0 | task 2381 | processing task, is_child = 0
+2.32.977.228 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 83.224 MiB)
+2.32.979.060 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 79.679 MiB)
+2.32.981.163 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 80.434 MiB)
+2.32.983.410 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 517.997 MiB)
+2.33.263.922 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9444721282
+2.33.286.557 I slot launch_slot_: id  1 | task 2382 | processing task, is_child = 0
+2.33.286.565 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9446114754
+2.33.286.593 I slot launch_slot_: id  2 | task 2383 | processing task, is_child = 0
+2.38.988.575 I slot      release: id  1 | task 2382 | stop processing: n_tokens = 1806, truncated = 0
+2.39.055.437 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 1806, t_last = 9452302044
+2.39.093.926 I slot launch_slot_: id  1 | task 2432 | processing task, is_child = 0
+2.47.506.560 I slot      release: id  2 | task 2383 | stop processing: n_tokens = 9060, truncated = 0
+2.47.567.008 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 9060, t_last = 9460820030
+2.47.567.398 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 330.802 MiB)
+2.47.577.486 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 320.109 MiB)
+2.47.791.535 I slot launch_slot_: id  2 | task 2518 | processing task, is_child = 0
+2.52.307.196 I slot      release: id  3 | task 2323 | stop processing: n_tokens = 3344, truncated = 0
+2.52.372.155 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 3344, t_last = 9465620665
+2.52.441.115 I slot launch_slot_: id  3 | task 2587 | processing task, is_child = 0
+2.54.096.070 I slot      release: id  1 | task 2432 | stop processing: n_tokens = 7834, truncated = 0
+2.54.148.196 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 7834, t_last = 9467409539
+2.54.148.549 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 363.289 MiB)
+2.54.308.480 I slot launch_slot_: id  1 | task 2592 | processing task, is_child = 0
+3.00.083.965 I slot      release: id  0 | task 2381 | stop processing: n_tokens = 548, truncated = 0
+3.00.147.674 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 548, t_last = 9473397434
+3.00.147.815 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 742.909 MiB)
+3.00.183.225 I slot launch_slot_: id  0 | task 2645 | processing task, is_child = 0
+3.01.409.459 I slot      release: id  2 | task 2518 | stop processing: n_tokens = 2399, truncated = 0
+3.08.203.071 I slot      release: id  0 | task 2645 | stop processing: n_tokens = 3646, truncated = 0
+3.08.262.052 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 2399, t_last = 9474722928
+3.08.496.163 I slot launch_slot_: id  2 | task 2758 | processing task, is_child = 0
+3.09.454.680 I slot      release: id  3 | task 2587 | stop processing: n_tokens = 5702, truncated = 0
+3.09.531.477 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9481516540
+3.09.531.584 I slot launch_slot_: id  0 | task 2771 | processing task, is_child = 0
+3.09.644.968 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9482768150
+3.09.686.439 I slot launch_slot_: id  3 | task 2772 | processing task, is_child = 0
+3.16.602.899 I slot      release: id  1 | task 2592 | stop processing: n_tokens = 9404, truncated = 0
+3.16.672.273 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 9404, t_last = 9489916368
+3.16.853.918 I slot launch_slot_: id  1 | task 2858 | processing task, is_child = 0
+3.19.312.891 I slot      release: id  2 | task 2758 | stop processing: n_tokens = 9207, truncated = 0
+3.19.380.637 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 9207, t_last = 9492626360
+3.19.381.007 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 104.960 MiB)
+3.19.384.507 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 455.289 MiB)
+3.19.582.949 I slot launch_slot_: id  2 | task 2891 | processing task, is_child = 0
+3.24.668.463 I slot      release: id  0 | task 2771 | stop processing: n_tokens = 1874, truncated = 0
+3.24.669.678 I slot      release: id  3 | task 2772 | stop processing: n_tokens = 3618, truncated = 0
+3.24.706.162 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1874, t_last = 9497981932
+3.24.858.742 I slot launch_slot_: id  0 | task 3032 | processing task, is_child = 0
+3.24.930.222 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9497983147
+3.24.930.383 I slot launch_slot_: id  3 | task 3033 | processing task, is_child = 0
+3.31.254.560 I slot      release: id  2 | task 2891 | stop processing: n_tokens = 778, truncated = 0
+3.31.893.148 I slot      release: id  1 | task 2858 | stop processing: n_tokens = 1370, truncated = 0
+3.34.854.551 I slot      release: id  3 | task 3033 | stop processing: n_tokens = 6542, truncated = 0
+3.34.910.471 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 778, t_last = 9504568029
+3.34.929.956 I slot launch_slot_: id  2 | task 3166 | processing task, is_child = 0
+3.35.079.411 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9505206618
+3.35.186.136 I slot launch_slot_: id  1 | task 3167 | processing task, is_child = 0
+3.42.158.288 I slot      release: id  2 | task 3166 | stop processing: n_tokens = 2112, truncated = 0
+3.43.915.165 I slot      release: id  0 | task 3032 | stop processing: n_tokens = 9679, truncated = 0
+3.43.975.319 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9508168021
+3.43.975.362 I slot launch_slot_: id  3 | task 3293 | processing task, is_child = 0
+3.43.975.733 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 139.423 MiB)
+3.44.168.722 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 211.895 MiB)
+3.46.255.243 I slot      release: id  1 | task 3167 | stop processing: n_tokens = 9354, truncated = 0
+3.46.735.678 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9515471758
+3.46.735.797 I slot launch_slot_: id  2 | task 3298 | processing task, is_child = 0
+3.46.736.157 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 331.383 MiB)
+3.46.746.140 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 108.912 MiB)
+3.52.633.705 I slot      release: id  3 | task 3293 | stop processing: n_tokens = 7469, truncated = 0
+3.52.697.010 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9517228635
+3.52.707.030 I slot launch_slot_: id  0 | task 3327 | processing task, is_child = 0
+3.52.707.262 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 210.268 MiB)
+3.52.712.555 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 79.621 MiB)
+3.52.859.873 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9519568713
+3.52.860.117 I slot launch_slot_: id  1 | task 3328 | processing task, is_child = 0
+3.52.860.121 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9525947175
+3.52.860.148 I slot launch_slot_: id  3 | task 3329 | processing task, is_child = 0
+3.57.263.996 I slot      release: id  3 | task 3329 | stop processing: n_tokens = 6499, truncated = 0
+3.57.334.057 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 6499, t_last = 9530577467
+3.57.334.358 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 380.202 MiB)
+3.57.470.358 I slot launch_slot_: id  3 | task 3364 | processing task, is_child = 0
+4.02.335.412 I slot      release: id  0 | task 3327 | stop processing: n_tokens = 862, truncated = 0
+4.08.678.408 I slot      release: id  2 | task 3298 | stop processing: n_tokens = 13253, truncated = 0
+4.08.745.006 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 862, t_last = 9535648883
+4.08.745.140 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 562.514 MiB)
+4.08.782.163 I slot launch_slot_: id  0 | task 3491 | processing task, is_child = 0
+4.08.782.721 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 122.744 MiB)
+4.08.786.575 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 543.626 MiB)
+4.12.358.826 I slot      release: id  3 | task 3364 | stop processing: n_tokens = 6689, truncated = 0
+4.20.576.219 I slot      release: id  1 | task 3328 | stop processing: n_tokens = 1645, truncated = 0
+4.23.076.154 I slot      release: id  0 | task 3491 | stop processing: n_tokens = 15402, truncated = 0
+4.23.083.451 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9541991878
+4.23.083.502 I slot launch_slot_: id  2 | task 3627 | processing task, is_child = 0
+4.23.084.055 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 434.076 MiB)
+4.23.095.870 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 377.702 MiB)
+4.23.509.712 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 50.097 MiB)
+4.23.510.978 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 770.224 MiB)
+4.23.671.269 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9545672296
+4.23.671.575 I slot launch_slot_: id  3 | task 3628 | processing task, is_child = 0
+4.23.671.580 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9553889688
+4.23.671.615 I slot launch_slot_: id  1 | task 3629 | processing task, is_child = 0
+4.23.671.617 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9556389623
+4.23.671.655 I slot launch_slot_: id  0 | task 3630 | processing task, is_child = 0
+4.33.540.291 I slot      release: id  1 | task 3629 | stop processing: n_tokens = 9758, truncated = 0
+4.33.602.351 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 9758, t_last = 9566853761
+4.33.787.591 I slot launch_slot_: id  1 | task 3705 | processing task, is_child = 0
+4.50.637.756 I slot      release: id  0 | task 3630 | stop processing: n_tokens = 8382, truncated = 0
+4.50.703.548 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 8382, t_last = 9583951227
+4.50.703.901 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 895.117 MiB)
+4.50.887.672 I slot launch_slot_: id  0 | task 3892 | processing task, is_child = 0
+4.51.872.436 I slot      release: id  2 | task 3627 | stop processing: n_tokens = 790, truncated = 0
+4.51.941.230 I slot      release: id  3 | task 3628 | stop processing: n_tokens = 1136, truncated = 0
+4.51.941.265 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 790, t_last = 9585185907
+4.51.980.468 I slot launch_slot_: id  2 | task 3898 | processing task, is_child = 0
+4.53.710.341 I slot      release: id  0 | task 3892 | stop processing: n_tokens = 2959, truncated = 0
+4.53.778.366 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9585254699
+4.53.778.467 I slot launch_slot_: id  3 | task 3925 | processing task, is_child = 0
+4.59.262.198 I slot      release: id  1 | task 3705 | stop processing: n_tokens = 12309, truncated = 0
+4.59.326.129 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9587023811
+4.59.327.183 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 388.745 MiB)
+4.59.339.120 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 567.106 MiB)
+4.59.593.136 I slot launch_slot_: id  0 | task 3971 | processing task, is_child = 0
+5.05.606.836 I slot      release: id  3 | task 3925 | stop processing: n_tokens = 8518, truncated = 0
+5.05.666.667 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9592575668
+5.05.682.776 I slot launch_slot_: id  1 | task 4015 | processing task, is_child = 0
+5.05.846.679 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9598920306
+5.05.846.938 I slot launch_slot_: id  3 | task 4016 | processing task, is_child = 0
+5.09.382.355 I slot      release: id  0 | task 3971 | stop processing: n_tokens = 9851, truncated = 0
+5.09.440.675 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 9851, t_last = 9602695824
+5.09.441.036 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 487.137 MiB)
+5.09.659.087 I slot launch_slot_: id  0 | task 4054 | processing task, is_child = 0
+5.12.967.410 I slot      release: id  0 | task 4054 | stop processing: n_tokens = 863, truncated = 0
+5.13.034.713 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 863, t_last = 9606280879
+5.13.053.778 I slot launch_slot_: id  0 | task 4115 | processing task, is_child = 0
+5.19.781.198 I slot      release: id  3 | task 4016 | stop processing: n_tokens = 4251, truncated = 0
+5.20.953.559 I slot      release: id  2 | task 3898 | stop processing: n_tokens = 1919, truncated = 0
+5.23.668.943 I slot      release: id  1 | task 4015 | stop processing: n_tokens = 1341, truncated = 0
+5.34.212.645 I slot      release: id  0 | task 4115 | stop processing: n_tokens = 13802, truncated = 0
+5.34.229.840 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 4251, t_last = 9613094668
+5.34.230.013 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 171.969 MiB)
+5.34.234.482 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 715.362 MiB)
+5.34.343.961 I slot launch_slot_: id  3 | task 4378 | processing task, is_child = 0
+5.34.344.336 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 495.041 MiB)
+5.49.134.868 I slot      release: id  3 | task 4378 | stop processing: n_tokens = 12583, truncated = 0
+5.49.139.407 I slot       select: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.167 (> 0.100 thold), f_keep = 0.000
+5.49.139.783 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 572.510 MiB)
+5.49.394.862 I slot launch_slot_: id  3 | task 4641 | processing task, is_child = 0
+5.49.394.873 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9614267028
+5.49.394.910 I slot launch_slot_: id  2 | task 4642 | processing task, is_child = 0
+5.52.872.049 E srv        decode: Context size has been exceeded. off = 1753, n_batch = 1, ret = 1
+5.52.872.050 E srv    send_error: task id = 4642, error: Context size has been exceeded.
+5.52.872.052 I slot      release: id  2 | task 4642 | stop processing: n_tokens = 12288, truncated = 0
+5.52.873.242 E srv    send_error: task id = 4641, error: Context size has been exceeded.
+5.52.873.246 I slot      release: id  3 | task 4641 | stop processing: n_tokens = 12583, truncated = 0
+5.52.923.849 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9616982413
+5.52.924.716 I slot launch_slot_: id  1 | task 4651 | processing task, is_child = 0
+5.52.924.721 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9627526114
+5.52.940.691 I slot launch_slot_: id  0 | task 4652 | processing task, is_child = 0
+5.52.940.696 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9646185521
+5.52.993.588 I slot launch_slot_: id  2 | task 4653 | processing task, is_child = 0
+5.52.993.596 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9646186715
+5.52.993.624 I slot launch_slot_: id  3 | task 4654 | processing task, is_child = 0
+6.02.724.996 I slot      release: id  2 | task 4653 | stop processing: n_tokens = 4397, truncated = 0
+6.02.773.852 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 4397, t_last = 9656038466
+6.02.861.690 I slot launch_slot_: id  2 | task 4784 | processing task, is_child = 0
+6.05.173.625 I slot      release: id  3 | task 4654 | stop processing: n_tokens = 9996, truncated = 0
+6.05.228.155 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 9996, t_last = 9658487096
+6.05.228.545 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 50.156 MiB)
+6.05.230.386 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 802.130 MiB)
+6.05.446.383 I slot launch_slot_: id  3 | task 4790 | processing task, is_child = 0
+6.09.157.679 I slot      release: id  1 | task 4651 | stop processing: n_tokens = 1068, truncated = 0
+6.09.217.172 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 1068, t_last = 9662471148
+6.09.240.109 I slot launch_slot_: id  1 | task 4830 | processing task, is_child = 0
+6.16.589.965 I slot      release: id  0 | task 4652 | stop processing: n_tokens = 1614, truncated = 0
+6.16.656.305 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1614, t_last = 9669903434
+6.16.689.917 I slot launch_slot_: id  0 | task 4915 | processing task, is_child = 0
+6.17.639.157 I slot      release: id  2 | task 4784 | stop processing: n_tokens = 7908, truncated = 0
+6.17.700.646 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 7908, t_last = 9670952627
+6.17.701.037 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 111.527 MiB)
+6.17.704.832 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 731.286 MiB)
+6.17.889.332 I slot launch_slot_: id  2 | task 4920 | processing task, is_child = 0
+6.17.993.895 I slot      release: id  3 | task 4790 | stop processing: n_tokens = 4084, truncated = 0
+6.18.025.678 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 4084, t_last = 9671307364
+6.18.161.956 I slot launch_slot_: id  3 | task 4924 | processing task, is_child = 0
+6.20.777.772 I slot      release: id  1 | task 4830 | stop processing: n_tokens = 6938, truncated = 0
+6.20.839.786 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 6938, t_last = 9674091242
+6.20.969.740 I slot launch_slot_: id  1 | task 4966 | processing task, is_child = 0
+6.23.459.227 I slot      release: id  0 | task 4915 | stop processing: n_tokens = 2663, truncated = 0
+6.23.513.535 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 2663, t_last = 9676772697
+6.23.513.706 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 255.541 MiB)
+6.23.668.217 I slot launch_slot_: id  0 | task 5011 | processing task, is_child = 0
+6.26.329.090 I slot      release: id  3 | task 4924 | stop processing: n_tokens = 1234, truncated = 0
+6.26.372.073 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 1234, t_last = 9679642559
+6.26.446.084 I slot launch_slot_: id  3 | task 5076 | processing task, is_child = 0
+6.26.571.448 I slot      release: id  0 | task 5011 | stop processing: n_tokens = 7988, truncated = 0
+6.26.612.222 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 7988, t_last = 9679884918
+6.26.768.056 I slot launch_slot_: id  0 | task 5080 | processing task, is_child = 0
+6.32.753.665 I slot      release: id  2 | task 4920 | stop processing: n_tokens = 487, truncated = 0
+6.32.816.289 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 487, t_last = 9686067135
+6.32.864.099 I slot launch_slot_: id  2 | task 5123 | processing task, is_child = 0
+6.37.976.542 I slot      release: id  3 | task 5076 | stop processing: n_tokens = 4231, truncated = 0
+6.38.041.624 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 4231, t_last = 9691290012
+6.38.123.190 I slot launch_slot_: id  3 | task 5208 | processing task, is_child = 0
+6.39.199.488 I slot      release: id  0 | task 5080 | stop processing: n_tokens = 12831, truncated = 0
+6.39.253.021 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 12831, t_last = 9692512958
+6.39.253.496 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 580.937 MiB)
+6.39.272.107 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 93.801 MiB)
+6.39.623.727 I slot launch_slot_: id  0 | task 5218 | processing task, is_child = 0
+6.40.139.006 I slot      release: id  1 | task 4966 | stop processing: n_tokens = 548, truncated = 0
+6.40.197.411 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 548, t_last = 9693452475
+6.40.230.462 I slot launch_slot_: id  1 | task 5230 | processing task, is_child = 0
+6.41.696.708 I slot      release: id  2 | task 5123 | stop processing: n_tokens = 2809, truncated = 0
+6.41.757.845 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 2809, t_last = 9695010179
+6.41.819.644 I slot launch_slot_: id  2 | task 5256 | processing task, is_child = 0
+6.46.453.433 I slot      release: id  0 | task 5218 | stop processing: n_tokens = 8110, truncated = 0
+6.46.506.740 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 8110, t_last = 9699766903
+6.46.507.086 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 403.216 MiB)
+6.46.671.476 I slot launch_slot_: id  0 | task 5327 | processing task, is_child = 0
+6.53.844.411 I slot      release: id  0 | task 5327 | stop processing: n_tokens = 3168, truncated = 0
+6.53.898.389 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 3168, t_last = 9707157881
+6.53.959.017 I slot launch_slot_: id  0 | task 5462 | processing task, is_child = 0
+6.54.335.144 I slot      release: id  3 | task 5208 | stop processing: n_tokens = 2573, truncated = 0
+6.54.357.326 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 2573, t_last = 9707648613
+6.54.431.514 I slot launch_slot_: id  3 | task 5472 | processing task, is_child = 0
+6.56.784.908 I slot      release: id  1 | task 5230 | stop processing: n_tokens = 1508, truncated = 0
+6.56.812.165 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 1508, t_last = 9710098377
+6.56.812.311 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 28.304 MiB)
+6.56.812.313 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 245.893 MiB)
+6.56.959.452 I slot launch_slot_: id  1 | task 5492 | processing task, is_child = 0
+6.57.907.765 I slot      release: id  2 | task 5256 | stop processing: n_tokens = 3686, truncated = 0
+6.57.974.423 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 3686, t_last = 9711221235
+6.58.048.653 I slot launch_slot_: id  2 | task 5513 | processing task, is_child = 0
+7.01.404.290 I slot      release: id  2 | task 5513 | stop processing: n_tokens = 4425, truncated = 0
+7.01.460.748 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 4425, t_last = 9714717760
+7.01.547.453 I slot launch_slot_: id  2 | task 5550 | processing task, is_child = 0
+7.04.358.440 I slot      release: id  0 | task 5462 | stop processing: n_tokens = 439, truncated = 0
+7.04.417.236 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 439, t_last = 9717671910
+7.04.465.931 I slot launch_slot_: id  0 | task 5596 | processing task, is_child = 0
+7.04.605.581 I slot      release: id  3 | task 5472 | stop processing: n_tokens = 6086, truncated = 0
+7.05.922.165 I slot      release: id  1 | task 5492 | stop processing: n_tokens = 8256, truncated = 0
+7.06.592.344 I slot       select: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.977 (> 0.100 thold), f_keep = 0.980
+7.06.592.397 I slot launch_slot_: id  3 | task 5638 | processing task, is_child = 0
+7.06.592.777 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 745.699 MiB)
+7.08.018.561 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9719235634
+7.08.026.459 I slot launch_slot_: id  1 | task 5664 | processing task, is_child = 0
+7.09.182.011 I slot      release: id  0 | task 5596 | stop processing: n_tokens = 2973, truncated = 0
+7.12.361.612 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.963 (> 0.100 thold), f_keep = 0.969
+7.12.361.675 I slot launch_slot_: id  0 | task 5757 | processing task, is_child = 0
+7.12.488.422 I slot      release: id  3 | task 5638 | stop processing: n_tokens = 6223, truncated = 0
+7.14.038.165 I slot      release: id  1 | task 5664 | stop processing: n_tokens = 585, truncated = 0
+7.14.760.111 I slot      release: id  2 | task 5550 | stop processing: n_tokens = 1035, truncated = 0
+7.17.254.124 I slot      release: id  0 | task 5757 | stop processing: n_tokens = 3118, truncated = 0
+7.17.503.844 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 6223, t_last = 9725801892
+7.17.647.437 I slot launch_slot_: id  3 | task 5886 | processing task, is_child = 0
+7.18.167.896 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9727351635
+7.18.181.563 I slot launch_slot_: id  1 | task 5902 | processing task, is_child = 0
+7.23.466.586 I slot      release: id  3 | task 5886 | stop processing: n_tokens = 2057, truncated = 0
+7.23.657.474 I slot      release: id  1 | task 5902 | stop processing: n_tokens = 1310, truncated = 0
+7.25.600.402 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9728073581
+7.25.668.852 I slot launch_slot_: id  2 | task 6159 | processing task, is_child = 0
+7.27.936.186 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9730567593
+7.27.960.525 I slot launch_slot_: id  0 | task 6228 | processing task, is_child = 0
+7.30.276.908 I slot      release: id  2 | task 6159 | stop processing: n_tokens = 6514, truncated = 0
+7.30.858.305 I slot      release: id  0 | task 6228 | stop processing: n_tokens = 2149, truncated = 0
+7.35.226.073 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 0, t_last = 9736780056
+7.35.233.011 I slot launch_slot_: id  3 | task 6308 | processing task, is_child = 0
+7.35.272.418 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 184.115 MiB)
+7.36.125.011 I slot      release: id  3 | task 6308 | stop processing: n_tokens = 1461, truncated = 0
+7.38.108.279 I slot       select: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.935 (> 0.100 thold), f_keep = 0.947
+7.38.108.353 I slot launch_slot_: id  3 | task 6384 | processing task, is_child = 0
+7.38.982.988 I slot      release: id  3 | task 6384 | stop processing: n_tokens = 1581, truncated = 0

@@ -1,0 +1,1012 @@
+{
+ "meta": {
+  "phases": "qwen3-1.7b:30,qwen3-vl-2b:30,qwen3-1.7b:30,qwen3-vl-2b:30,qwen3-1.7b:30,qwen3-vl-2b:30",
+  "workers": {
+   "A": [
+    50061,
+    [
+     "qwen3-1.7b@4",
+     "qwen3-vl-2b@4"
+    ]
+   ],
+   "B": [
+    50062,
+    [
+     "qwen3-vl-2b@4"
+    ]
+   ]
+  },
+  "ctx": 512,
+  "reps": 2,
+  "git": "787b48e",
+  "time": "2026-11-26 21:45",
+  "settings": {
+   "sustain_s": 3.0,
+   "idle_s": 20.0,
+   "min_residency_s": 30.0,
+   "cooldown_s": 10.0,
+   "headroom_mib": 512,
+   "default_load_ms": 5000,
+   "work_tokens": 160
+  }
+ },
+ "table": [
+  {
+   "rate": 4.0,
+   "arm": "static",
+   "n": 2,
+   "ttft_p50_phase0": 1304.1,
+   "ttft_p50_phase0_sd": 75.8,
+   "ttft_p95_phase0": 3818.9,
+   "ttft_p95_phase0_sd": 1544.8,
+   "ttft_p99_phase0": 4321.2,
+   "ttft_p99_phase0_sd": 1755.5,
+   "ttft_p50_phase1": 69.2,
+   "ttft_p50_phase1_sd": 7.1,
+   "ttft_p95_phase1": 868.9,
+   "ttft_p95_phase1_sd": 257.5,
+   "ttft_p99_phase1": 1200.7,
+   "ttft_p99_phase1_sd": 331.1,
+   "ttft_p50": 3094.3,
+   "ttft_p50_sd": 520.1,
+   "ttft_p95": 14123.5,
+   "ttft_p95_sd": 2286.5,
+   "ttft_p99": 21160.4,
+   "ttft_p99_sd": 2964.9,
+   "throughput_rps": 3.8,
+   "throughput_rps_sd": 0.1,
+   "errors": 0.0,
+   "errors_sd": 0.0
+  },
+  {
+   "rate": 4.0,
+   "arm": "dynamic:idle_s=20",
+   "n": 2,
+   "ttft_p50_phase0": 424.0,
+   "ttft_p50_phase0_sd": 309.3,
+   "ttft_p95_phase0": 1871.4,
+   "ttft_p95_phase0_sd": 639.4,
+   "ttft_p99_phase0": 2992.0,
+   "ttft_p99_phase0_sd": 1245.4,
+   "ttft_p50_phase1": 2274.6,
+   "ttft_p50_phase1_sd": 351.5,
+   "ttft_p95_phase1": 5509.2,
+   "ttft_p95_phase1_sd": 910.1,
+   "ttft_p99_phase1": 5907.8,
+   "ttft_p99_phase1_sd": 1154.6,
+   "ttft_p50": 3973.8,
+   "ttft_p50_sd": 1396.5,
+   "ttft_p95": 21957.6,
+   "ttft_p95_sd": 5238.1,
+   "ttft_p99": 35065.1,
+   "ttft_p99_sd": 5747.5,
+   "throughput_rps": 3.7,
+   "throughput_rps_sd": 0.1,
+   "errors": 0.0,
+   "errors_sd": 0.0
+  },
+  {
+   "rate": 4.0,
+   "arm": "dynamic:idle_s=5",
+   "n": 2,
+   "ttft_p50_phase0": 410.8,
+   "ttft_p50_phase0_sd": 279.2,
+   "ttft_p95_phase0": 1818.8,
+   "ttft_p95_phase0_sd": 546.4,
+   "ttft_p99_phase0": 2742.2,
+   "ttft_p99_phase0_sd": 1016.4,
+   "ttft_p50_phase1": 317.1,
+   "ttft_p50_phase1_sd": 363.2,
+   "ttft_p95_phase1": 2530.8,
+   "ttft_p95_phase1_sd": 1585.1,
+   "ttft_p99_phase1": 2910.0,
+   "ttft_p99_phase1_sd": 1641.3,
+   "ttft_p50": 2060.2,
+   "ttft_p50_sd": 1179.2,
+   "ttft_p95": 14749.1,
+   "ttft_p95_sd": 8057.3,
+   "ttft_p99": 21253.2,
+   "ttft_p99_sd": 10749.1,
+   "throughput_rps": 3.8,
+   "throughput_rps_sd": 0.2,
+   "errors": 0.0,
+   "errors_sd": 0.0
+  }
+ ],
+ "runs": [
+  {
+   "rate": 4.0,
+   "rep": 0,
+   "arm": "static",
+   "label": "open rate=4.0/s",
+   "requests": 739,
+   "errors": 0,
+   "wall_s": 194.51,
+   "throughput_rps": 3.8,
+   "output_tok_per_s": 380.9,
+   "queue_wait_p95": 15666.6,
+   "routing_ms_p50": 0.026,
+   "routing_ms_p99": 0.049,
+   "routing_ms_max": 0.106,
+   "ttft_p50": 3462.1,
+   "ttft_p95": 15740.3,
+   "ttft_p99": 23256.9,
+   "ttfa_p50": 3462.1,
+   "ttfa_p95": 15740.3,
+   "ttfa_p99": 23256.9,
+   "e2e_p50": 5383.2,
+   "e2e_p95": 18630.5,
+   "e2e_p99": 26462.2,
+   "ttft_mean": 5069.6,
+   "by_node": {
+    "local-A": 566,
+    "local-B": 173
+   },
+   "by_model": {
+    "qwen3-1.7b": 389,
+    "qwen3-vl-2b": 350
+   },
+   "ttft_p95_easy": 14382.3,
+   "ttft_p95_hard": 17090.2,
+   "ttft_p95_medium": 17837.0,
+   "ttft_p50_phase0": 1357.7,
+   "ttft_p95_phase0": 4911.3,
+   "ttft_p99_phase0": 5562.6,
+   "ttft_p50_phase1": 74.3,
+   "ttft_p95_phase1": 1051.0,
+   "ttft_p99_phase1": 1434.8,
+   "ttft_p50_phase2": 4731.7,
+   "ttft_p95_phase2": 23960.4,
+   "ttft_p99_phase2": 28164.8,
+   "ttft_p50_phase3": 6410.4,
+   "ttft_p95_phase3": 14042.1,
+   "ttft_p99_phase3": 16928.7,
+   "ttft_p50_phase4": 7826.3,
+   "ttft_p95_phase4": 18017.2,
+   "ttft_p99_phase4": 19825.4,
+   "ttft_p50_phase5": 4163.0,
+   "ttft_p95_phase5": 12341.6,
+   "ttft_p99_phase5": 13980.8,
+   "placement_events": []
+  },
+  {
+   "rate": 4.0,
+   "rep": 0,
+   "arm": "dynamic:idle_s=20",
+   "label": "open rate=4.0/s",
+   "requests": 739,
+   "errors": 0,
+   "wall_s": 204.46,
+   "throughput_rps": 3.61,
+   "output_tok_per_s": 362.5,
+   "queue_wait_p95": 25541.1,
+   "routing_ms_p50": 0.025,
+   "routing_ms_p99": 0.049,
+   "routing_ms_max": 0.402,
+   "ttft_p50": 4961.3,
+   "ttft_p95": 25661.5,
+   "ttft_p99": 39129.2,
+   "ttfa_p50": 4961.3,
+   "ttfa_p95": 25661.5,
+   "ttfa_p99": 39129.2,
+   "e2e_p50": 6596.8,
+   "e2e_p95": 28266.4,
+   "e2e_p99": 40532.7,
+   "ttft_mean": 7937.9,
+   "by_node": {
+    "local-A": 613,
+    "local-B": 126
+   },
+   "by_model": {
+    "qwen3-1.7b": 389,
+    "qwen3-vl-2b": 350
+   },
+   "ttft_p95_easy": 26724.4,
+   "ttft_p95_hard": 30170.8,
+   "ttft_p95_medium": 23267.8,
+   "ttft_p50_phase0": 642.7,
+   "ttft_p95_phase0": 2323.6,
+   "ttft_p99_phase0": 3872.6,
+   "ttft_p50_phase1": 2523.1,
+   "ttft_p95_phase1": 6152.8,
+   "ttft_p99_phase1": 6724.2,
+   "ttft_p50_phase2": 7187.2,
+   "ttft_p95_phase2": 20922.4,
+   "ttft_p99_phase2": 24071.9,
+   "ttft_p50_phase3": 13732.2,
+   "ttft_p95_phase3": 39541.8,
+   "ttft_p99_phase3": 41323.8,
+   "ttft_p50_phase4": 590.2,
+   "ttft_p95_phase4": 5231.5,
+   "ttft_p99_phase4": 6506.0,
+   "ttft_p50_phase5": 16958.9,
+   "ttft_p95_phase5": 23145.7,
+   "ttft_p99_phase5": 23840.1,
+   "placement_events": [
+    {
+     "phase": "start",
+     "action": "replace",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "evict": [
+      "qwen3-vl-2b"
+     ],
+     "reason": "queue 4 on 4 slots, drain ~1.6s > load ~1.4s",
+     "t": 1795708599.0018692,
+     "t_rel": 3.9
+    },
+    {
+     "phase": "unloaded",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "took_ms": 162.17488100119226,
+     "t": 1795708599.1658754,
+     "t_rel": 4.1
+    },
+    {
+     "phase": "loaded",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "took_ms": 1044.3562979999115,
+     "t": 1795708600.2278402,
+     "t_rel": 5.1
+    },
+    {
+     "phase": "start",
+     "action": "replace",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "evict": [
+      "qwen3-1.7b"
+     ],
+     "reason": "queue 19 on 4 slots, drain ~10.0s > load ~1.4s",
+     "t": 1795708647.5759447,
+     "t_rel": 52.5
+    },
+    {
+     "phase": "unloaded",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "took_ms": 158.02129400071863,
+     "t": 1795708647.7352357,
+     "t_rel": 52.6
+    },
+    {
+     "phase": "loaded",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "took_ms": 1250.8002690010471,
+     "t": 1795708649.0017564,
+     "t_rel": 53.9
+    },
+    {
+     "phase": "start",
+     "action": "replace",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "evict": [
+      "qwen3-vl-2b"
+     ],
+     "reason": "queue 34 on 4 slots, drain ~13.5s > load ~1.4s",
+     "t": 1795708684.1276622,
+     "t_rel": 89.0
+    },
+    {
+     "phase": "unloaded",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "took_ms": 160.01258899996174,
+     "t": 1795708684.289395,
+     "t_rel": 89.2
+    },
+    {
+     "phase": "loaded",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "took_ms": 1257.9516169989802,
+     "t": 1795708685.570004,
+     "t_rel": 90.5
+    },
+    {
+     "phase": "start",
+     "action": "replace",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "evict": [
+      "qwen3-1.7b"
+     ],
+     "reason": "queue 55 on 4 slots, drain ~29.4s > load ~1.4s",
+     "t": 1795708773.264744,
+     "t_rel": 178.1
+    },
+    {
+     "phase": "unloaded",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "took_ms": 207.67464800155722,
+     "t": 1795708773.4742134,
+     "t_rel": 178.4
+    },
+    {
+     "phase": "loaded",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "took_ms": 3071.157983999001,
+     "t": 1795708776.5633688,
+     "t_rel": 181.4
+    }
+   ]
+  },
+  {
+   "rate": 4.0,
+   "rep": 0,
+   "arm": "dynamic:idle_s=5",
+   "label": "open rate=4.0/s",
+   "requests": 739,
+   "errors": 0,
+   "wall_s": 199.24,
+   "throughput_rps": 3.71,
+   "output_tok_per_s": 371.7,
+   "queue_wait_p95": 20377.9,
+   "routing_ms_p50": 0.026,
+   "routing_ms_p99": 0.049,
+   "routing_ms_max": 0.461,
+   "ttft_p50": 2894.1,
+   "ttft_p95": 20446.5,
+   "ttft_p99": 28854.0,
+   "ttfa_p50": 2894.1,
+   "ttfa_p95": 20446.5,
+   "ttfa_p99": 28854.0,
+   "e2e_p50": 5111.9,
+   "e2e_p95": 22693.2,
+   "e2e_p99": 31122.3,
+   "ttft_mean": 5883.9,
+   "by_node": {
+    "local-A": 504,
+    "local-B": 235
+   },
+   "by_model": {
+    "qwen3-1.7b": 389,
+    "qwen3-vl-2b": 350
+   },
+   "ttft_p95_easy": 20495.6,
+   "ttft_p95_hard": 21268.9,
+   "ttft_p95_medium": 20178.8,
+   "ttft_p50_phase0": 608.3,
+   "ttft_p95_phase0": 2205.1,
+   "ttft_p99_phase0": 3460.9,
+   "ttft_p50_phase1": 573.9,
+   "ttft_p95_phase1": 3651.6,
+   "ttft_p99_phase1": 4070.6,
+   "ttft_p50_phase2": 3363.9,
+   "ttft_p95_phase2": 9019.6,
+   "ttft_p99_phase2": 12225.1,
+   "ttft_p50_phase3": 11396.1,
+   "ttft_p95_phase3": 28953.8,
+   "ttft_p99_phase3": 29659.7,
+   "ttft_p50_phase4": 5056.6,
+   "ttft_p95_phase4": 19826.8,
+   "ttft_p99_phase4": 21077.7,
+   "ttft_p50_phase5": 9244.2,
+   "ttft_p95_phase5": 20178.8,
+   "ttft_p99_phase5": 21015.3,
+   "placement_events": [
+    {
+     "phase": "start",
+     "action": "replace",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "evict": [
+      "qwen3-vl-2b"
+     ],
+     "reason": "queue 4 on 4 slots, drain ~1.6s > load ~1.5s",
+     "t": 1795708846.541075,
+     "t_rel": 3.9
+    },
+    {
+     "phase": "unloaded",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "took_ms": 158.3227649989567,
+     "t": 1795708846.7013059,
+     "t_rel": 4.0
+    },
+    {
+     "phase": "loaded",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "took_ms": 1039.565238999785,
+     "t": 1795708847.7562797,
+     "t_rel": 5.1
+    },
+    {
+     "phase": "start",
+     "action": "replace",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "evict": [
+      "qwen3-1.7b"
+     ],
+     "reason": "queue 8 on 4 slots, drain ~4.6s > load ~1.2s",
+     "t": 1795708880.5898163,
+     "t_rel": 37.9
+    },
+    {
+     "phase": "unloaded",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "took_ms": 149.03405200129782,
+     "t": 1795708880.7409303,
+     "t_rel": 38.1
+    },
+    {
+     "phase": "loaded",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "took_ms": 1246.8174370005727,
+     "t": 1795708882.0056596,
+     "t_rel": 39.4
+    },
+    {
+     "phase": "start",
+     "action": "replace",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "evict": [
+      "qwen3-vl-2b"
+     ],
+     "reason": "queue 9 on 4 slots, drain ~3.9s > load ~1.5s",
+     "t": 1795708912.1293848,
+     "t_rel": 69.5
+    },
+    {
+     "phase": "unloaded",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "took_ms": 173.58477500056324,
+     "t": 1795708912.3042564,
+     "t_rel": 69.7
+    },
+    {
+     "phase": "loaded",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "took_ms": 1251.950186000613,
+     "t": 1795708913.5752788,
+     "t_rel": 70.9
+    },
+    {
+     "phase": "start",
+     "action": "replace",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "evict": [
+      "qwen3-1.7b"
+     ],
+     "reason": "queue 50 on 4 slots, drain ~34.6s > load ~1.2s",
+     "t": 1795708953.1849778,
+     "t_rel": 110.5
+    },
+    {
+     "phase": "unloaded",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "took_ms": 156.34015199975693,
+     "t": 1795708953.3425202,
+     "t_rel": 110.7
+    },
+    {
+     "phase": "loaded",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "took_ms": 1448.4088400004111,
+     "t": 1795708954.8068695,
+     "t_rel": 112.2
+    },
+    {
+     "phase": "start",
+     "action": "replace",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "evict": [
+      "qwen3-vl-2b"
+     ],
+     "reason": "queue 29 on 4 slots, drain ~21.2s > load ~1.5s",
+     "t": 1795708985.230756,
+     "t_rel": 142.6
+    },
+    {
+     "phase": "unloaded",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "took_ms": 191.65799599977618,
+     "t": 1795708985.4238548,
+     "t_rel": 142.8
+    },
+    {
+     "phase": "loaded",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "took_ms": 1464.007042999583,
+     "t": 1795708986.904586,
+     "t_rel": 144.3
+    },
+    {
+     "phase": "start",
+     "action": "replace",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "evict": [
+      "qwen3-1.7b"
+     ],
+     "reason": "queue 47 on 4 slots, drain ~26.5s > load ~1.2s",
+     "t": 1795709017.2820108,
+     "t_rel": 174.6
+    },
+    {
+     "phase": "unloaded",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "took_ms": 142.7985919999628,
+     "t": 1795709017.4258869,
+     "t_rel": 174.8
+    },
+    {
+     "phase": "loaded",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "took_ms": 1249.8743390005984,
+     "t": 1795709018.6914725,
+     "t_rel": 176.0
+    }
+   ]
+  },
+  {
+   "rate": 4.0,
+   "rep": 1,
+   "arm": "dynamic:idle_s=20",
+   "label": "open rate=4.0/s",
+   "requests": 739,
+   "errors": 0,
+   "wall_s": 196.61,
+   "throughput_rps": 3.76,
+   "output_tok_per_s": 378.0,
+   "queue_wait_p95": 18115.5,
+   "routing_ms_p50": 0.022,
+   "routing_ms_p99": 0.048,
+   "routing_ms_max": 0.171,
+   "ttft_p50": 2986.3,
+   "ttft_p95": 18253.7,
+   "ttft_p99": 31001.0,
+   "ttfa_p50": 2986.3,
+   "ttfa_p95": 18253.7,
+   "ttfa_p99": 31001.0,
+   "e2e_p50": 4756.4,
+   "e2e_p95": 20673.0,
+   "e2e_p99": 33114.2,
+   "ttft_mean": 5288.1,
+   "by_node": {
+    "local-A": 590,
+    "local-B": 149
+   },
+   "by_model": {
+    "qwen3-1.7b": 389,
+    "qwen3-vl-2b": 350
+   },
+   "ttft_p95_easy": 19794.6,
+   "ttft_p95_hard": 22306.0,
+   "ttft_p95_medium": 16000.7,
+   "ttft_p50_phase0": 205.3,
+   "ttft_p95_phase0": 1419.3,
+   "ttft_p99_phase0": 2111.4,
+   "ttft_p50_phase1": 2026.0,
+   "ttft_p95_phase1": 4865.7,
+   "ttft_p99_phase1": 5091.4,
+   "ttft_p50_phase2": 3588.6,
+   "ttft_p95_phase2": 10319.0,
+   "ttft_p99_phase2": 11593.4,
+   "ttft_p50_phase3": 10824.1,
+   "ttft_p95_phase3": 31430.5,
+   "ttft_p99_phase3": 35176.2,
+   "ttft_p50_phase4": 237.8,
+   "ttft_p95_phase4": 3133.8,
+   "ttft_p99_phase4": 3697.7,
+   "ttft_p50_phase5": 10760.4,
+   "ttft_p95_phase5": 16144.9,
+   "ttft_p99_phase5": 16686.2,
+   "placement_events": [
+    {
+     "phase": "start",
+     "action": "replace",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "evict": [
+      "qwen3-vl-2b"
+     ],
+     "reason": "queue 3 on 4 slots, drain ~1.0s > load ~0.8s",
+     "t": 1795709088.0625756,
+     "t_rel": 3.9
+    },
+    {
+     "phase": "unloaded",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "took_ms": 148.3407720006653,
+     "t": 1795709088.2125683,
+     "t_rel": 4.0
+    },
+    {
+     "phase": "loaded",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "took_ms": 1042.076020001332,
+     "t": 1795709089.2698603,
+     "t_rel": 5.1
+    },
+    {
+     "phase": "start",
+     "action": "replace",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "evict": [
+      "qwen3-1.7b"
+     ],
+     "reason": "queue 15 on 4 slots, drain ~7.5s > load ~1.0s",
+     "t": 1795709137.13603,
+     "t_rel": 52.9
+    },
+    {
+     "phase": "unloaded",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "took_ms": 152.49220199984848,
+     "t": 1795709137.2897093,
+     "t_rel": 53.1
+    },
+    {
+     "phase": "loaded",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "took_ms": 1241.3007539998944,
+     "t": 1795709138.546476,
+     "t_rel": 54.4
+    },
+    {
+     "phase": "start",
+     "action": "replace",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "evict": [
+      "qwen3-vl-2b"
+     ],
+     "reason": "queue 14 on 4 slots, drain ~4.8s > load ~0.8s",
+     "t": 1795709170.1796894,
+     "t_rel": 86.0
+    },
+    {
+     "phase": "unloaded",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "took_ms": 153.57246799976565,
+     "t": 1795709170.335193,
+     "t_rel": 86.1
+    },
+    {
+     "phase": "loaded",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "took_ms": 1046.7177430000447,
+     "t": 1795709171.3965394,
+     "t_rel": 87.2
+    },
+    {
+     "phase": "start",
+     "action": "replace",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "evict": [
+      "qwen3-1.7b"
+     ],
+     "reason": "queue 46 on 4 slots, drain ~22.4s > load ~1.0s",
+     "t": 1795709260.3063607,
+     "t_rel": 176.1
+    },
+    {
+     "phase": "unloaded",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "took_ms": 413.3643580007629,
+     "t": 1795709260.7238386,
+     "t_rel": 176.5
+    },
+    {
+     "phase": "loaded",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "took_ms": 3275.058891000299,
+     "t": 1795709264.0207007,
+     "t_rel": 179.8
+    }
+   ]
+  },
+  {
+   "rate": 4.0,
+   "rep": 1,
+   "arm": "dynamic:idle_s=5",
+   "label": "open rate=4.0/s",
+   "requests": 739,
+   "errors": 0,
+   "wall_s": 186.17,
+   "throughput_rps": 3.97,
+   "output_tok_per_s": 399.5,
+   "queue_wait_p95": 8983.5,
+   "routing_ms_p50": 0.022,
+   "routing_ms_p99": 0.043,
+   "routing_ms_max": 0.309,
+   "ttft_p50": 1226.4,
+   "ttft_p95": 9051.8,
+   "ttft_p99": 13652.5,
+   "ttfa_p50": 1226.4,
+   "ttfa_p95": 9051.8,
+   "ttfa_p99": 13652.5,
+   "e2e_p50": 2870.9,
+   "e2e_p95": 11316.3,
+   "e2e_p99": 17292.5,
+   "ttft_mean": 2479.4,
+   "by_node": {
+    "local-A": 508,
+    "local-B": 231
+   },
+   "by_model": {
+    "qwen3-1.7b": 389,
+    "qwen3-vl-2b": 350
+   },
+   "ttft_p95_easy": 9051.8,
+   "ttft_p95_hard": 12523.1,
+   "ttft_p95_medium": 8478.8,
+   "ttft_p50_phase0": 213.4,
+   "ttft_p95_phase0": 1432.4,
+   "ttft_p99_phase0": 2023.5,
+   "ttft_p50_phase1": 60.3,
+   "ttft_p95_phase1": 1409.9,
+   "ttft_p99_phase1": 1749.4,
+   "ttft_p50_phase2": 1431.8,
+   "ttft_p95_phase2": 4298.2,
+   "ttft_p99_phase2": 5295.7,
+   "ttft_p50_phase3": 6599.2,
+   "ttft_p95_phase3": 13859.7,
+   "ttft_p99_phase3": 16859.0,
+   "ttft_p50_phase4": 2980.3,
+   "ttft_p95_phase4": 5232.1,
+   "ttft_p99_phase4": 5436.0,
+   "ttft_p50_phase5": 1972.6,
+   "ttft_p95_phase5": 8737.3,
+   "ttft_p99_phase5": 9051.8,
+   "placement_events": [
+    {
+     "phase": "start",
+     "action": "replace",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "evict": [
+      "qwen3-vl-2b"
+     ],
+     "reason": "queue 5 on 4 slots, drain ~1.7s > load ~1.4s",
+     "t": 1795709330.0012054,
+     "t_rel": 6.4
+    },
+    {
+     "phase": "unloaded",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "took_ms": 149.30728699982865,
+     "t": 1795709330.1530097,
+     "t_rel": 6.5
+    },
+    {
+     "phase": "loaded",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "took_ms": 1050.8813129999908,
+     "t": 1795709331.2256777,
+     "t_rel": 7.6
+    },
+    {
+     "phase": "start",
+     "action": "replace",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "evict": [
+      "qwen3-1.7b"
+     ],
+     "reason": "queue 4 on 4 slots, drain ~1.8s > load ~1.2s",
+     "t": 1795709361.5455241,
+     "t_rel": 37.9
+    },
+    {
+     "phase": "unloaded",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "took_ms": 142.2557810001308,
+     "t": 1795709361.6896317,
+     "t_rel": 38.1
+    },
+    {
+     "phase": "loaded",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "took_ms": 1242.3693699984142,
+     "t": 1795709362.9460375,
+     "t_rel": 39.3
+    },
+    {
+     "phase": "start",
+     "action": "replace",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "evict": [
+      "qwen3-vl-2b"
+     ],
+     "reason": "queue 8 on 4 slots, drain ~2.9s > load ~1.4s",
+     "t": 1795709393.0871933,
+     "t_rel": 69.5
+    },
+    {
+     "phase": "unloaded",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "took_ms": 164.68770499886887,
+     "t": 1795709393.2535384,
+     "t_rel": 69.6
+    },
+    {
+     "phase": "loaded",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "took_ms": 1046.8101499991462,
+     "t": 1795709394.3147724,
+     "t_rel": 70.7
+    },
+    {
+     "phase": "start",
+     "action": "replace",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "evict": [
+      "qwen3-1.7b"
+     ],
+     "reason": "queue 34 on 4 slots, drain ~16.2s > load ~1.2s",
+     "t": 1795709429.6460805,
+     "t_rel": 106.0
+    },
+    {
+     "phase": "unloaded",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "took_ms": 147.44075700036774,
+     "t": 1795709429.795434,
+     "t_rel": 106.2
+    },
+    {
+     "phase": "loaded",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "took_ms": 1249.868348999371,
+     "t": 1795709431.0609977,
+     "t_rel": 107.4
+    },
+    {
+     "phase": "start",
+     "action": "replace",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "evict": [
+      "qwen3-vl-2b"
+     ],
+     "reason": "queue 14 on 4 slots, drain ~5.7s > load ~1.4s",
+     "t": 1795709462.6938188,
+     "t_rel": 139.1
+    },
+    {
+     "phase": "unloaded",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "took_ms": 169.4258829993487,
+     "t": 1795709462.864566,
+     "t_rel": 139.2
+    },
+    {
+     "phase": "loaded",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "took_ms": 1040.6124069995712,
+     "t": 1795709463.9196882,
+     "t_rel": 140.3
+    },
+    {
+     "phase": "start",
+     "action": "replace",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "evict": [
+      "qwen3-1.7b"
+     ],
+     "reason": "queue 22 on 4 slots, drain ~10.9s > load ~1.2s",
+     "t": 1795709494.2350888,
+     "t_rel": 170.6
+    },
+    {
+     "phase": "unloaded",
+     "node": "local-B",
+     "model": "qwen3-1.7b",
+     "took_ms": 148.2015940000565,
+     "t": 1795709494.3848517,
+     "t_rel": 170.8
+    },
+    {
+     "phase": "loaded",
+     "node": "local-B",
+     "model": "qwen3-vl-2b",
+     "took_ms": 1445.7457509997766,
+     "t": 1795709495.8467937,
+     "t_rel": 172.2
+    }
+   ]
+  },
+  {
+   "rate": 4.0,
+   "rep": 1,
+   "arm": "static",
+   "label": "open rate=4.0/s",
+   "requests": 739,
+   "errors": 0,
+   "wall_s": 189.85,
+   "throughput_rps": 3.89,
+   "output_tok_per_s": 389.7,
+   "queue_wait_p95": 12420.3,
+   "routing_ms_p50": 0.025,
+   "routing_ms_p99": 0.048,
+   "routing_ms_max": 0.1,
+   "ttft_p50": 2726.6,
+   "ttft_p95": 12506.7,
+   "ttft_p99": 19063.9,
+   "ttfa_p50": 2726.6,
+   "ttfa_p95": 12506.7,
+   "ttfa_p99": 19063.9,
+   "e2e_p50": 4332.5,
+   "e2e_p95": 15080.8,
+   "e2e_p99": 22016.1,
+   "ttft_mean": 3945.1,
+   "by_node": {
+    "local-A": 566,
+    "local-B": 173
+   },
+   "by_model": {
+    "qwen3-1.7b": 389,
+    "qwen3-vl-2b": 350
+   },
+   "ttft_p95_easy": 12315.4,
+   "ttft_p95_hard": 13258.0,
+   "ttft_p95_medium": 13529.6,
+   "ttft_p50_phase0": 1250.5,
+   "ttft_p95_phase0": 2726.6,
+   "ttft_p99_phase0": 3079.9,
+   "ttft_p50_phase1": 64.2,
+   "ttft_p95_phase1": 686.8,
+   "ttft_p99_phase1": 966.5,
+   "ttft_p50_phase2": 4200.5,
+   "ttft_p95_phase2": 19569.3,
+   "ttft_p99_phase2": 23575.4,
+   "ttft_p50_phase3": 6333.7,
+   "ttft_p95_phase3": 12506.7,
+   "ttft_p99_phase3": 14691.4,
+   "ttft_p50_phase4": 6391.4,
+   "ttft_p95_phase4": 13597.7,
+   "ttft_p99_phase4": 14113.7,
+   "ttft_p50_phase5": 2322.8,
+   "ttft_p95_phase5": 7853.4,
+   "ttft_p99_phase5": 7999.6,
+   "placement_events": []
+  }
+ ]
+}

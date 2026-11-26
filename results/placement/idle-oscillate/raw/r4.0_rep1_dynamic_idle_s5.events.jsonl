@@ -1,0 +1,18 @@
+{"phase": "start", "action": "replace", "node": "local-B", "model": "qwen3-1.7b", "evict": ["qwen3-vl-2b"], "reason": "queue 5 on 4 slots, drain ~1.7s > load ~1.4s", "t": 1795709330.0012054}
+{"phase": "unloaded", "node": "local-B", "model": "qwen3-vl-2b", "took_ms": 149.30728699982865, "t": 1795709330.1530097}
+{"phase": "loaded", "node": "local-B", "model": "qwen3-1.7b", "took_ms": 1050.8813129999908, "t": 1795709331.2256777}
+{"phase": "start", "action": "replace", "node": "local-B", "model": "qwen3-vl-2b", "evict": ["qwen3-1.7b"], "reason": "queue 4 on 4 slots, drain ~1.8s > load ~1.2s", "t": 1795709361.5455241}
+{"phase": "unloaded", "node": "local-B", "model": "qwen3-1.7b", "took_ms": 142.2557810001308, "t": 1795709361.6896317}
+{"phase": "loaded", "node": "local-B", "model": "qwen3-vl-2b", "took_ms": 1242.3693699984142, "t": 1795709362.9460375}
+{"phase": "start", "action": "replace", "node": "local-B", "model": "qwen3-1.7b", "evict": ["qwen3-vl-2b"], "reason": "queue 8 on 4 slots, drain ~2.9s > load ~1.4s", "t": 1795709393.0871933}
+{"phase": "unloaded", "node": "local-B", "model": "qwen3-vl-2b", "took_ms": 164.68770499886887, "t": 1795709393.2535384}
+{"phase": "loaded", "node": "local-B", "model": "qwen3-1.7b", "took_ms": 1046.8101499991462, "t": 1795709394.3147724}
+{"phase": "start", "action": "replace", "node": "local-B", "model": "qwen3-vl-2b", "evict": ["qwen3-1.7b"], "reason": "queue 34 on 4 slots, drain ~16.2s > load ~1.2s", "t": 1795709429.6460805}
+{"phase": "unloaded", "node": "local-B", "model": "qwen3-1.7b", "took_ms": 147.44075700036774, "t": 1795709429.795434}
+{"phase": "loaded", "node": "local-B", "model": "qwen3-vl-2b", "took_ms": 1249.868348999371, "t": 1795709431.0609977}
+{"phase": "start", "action": "replace", "node": "local-B", "model": "qwen3-1.7b", "evict": ["qwen3-vl-2b"], "reason": "queue 14 on 4 slots, drain ~5.7s > load ~1.4s", "t": 1795709462.6938188}
+{"phase": "unloaded", "node": "local-B", "model": "qwen3-vl-2b", "took_ms": 169.4258829993487, "t": 1795709462.864566}
+{"phase": "loaded", "node": "local-B", "model": "qwen3-1.7b", "took_ms": 1040.6124069995712, "t": 1795709463.9196882}
+{"phase": "start", "action": "replace", "node": "local-B", "model": "qwen3-vl-2b", "evict": ["qwen3-1.7b"], "reason": "queue 22 on 4 slots, drain ~10.9s > load ~1.2s", "t": 1795709494.2350888}
+{"phase": "unloaded", "node": "local-B", "model": "qwen3-1.7b", "took_ms": 148.2015940000565, "t": 1795709494.3848517}
+{"phase": "loaded", "node": "local-B", "model": "qwen3-vl-2b", "took_ms": 1445.7457509997766, "t": 1795709495.8467937}

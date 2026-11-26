@@ -29,4 +29,42 @@ On one GPU an extra replica adds batch width, not hardware. These are rehearsals
 ## v2: hysteresis sensitivity (`idle-sensitivity`)
 `idle_s` trades reaction time against thrashing. Rather than pick the value that wins on the
 step-shift workload, measure static / idle_s=20 / idle_s=5 on the step shift AND on oscillating
-demand (30 s phases), where short hysteresis should hurt. Results below.
+demand (30 s phases), where short hysteresis should hurt. Rate 4 req/s, 2 reps, order rotated,
+segfault fix in place (0 failed loads in 8 dynamic runs).
+
+### Step shift (`idle-step`): qwen 90 s -> vl 90 s
+| arm | overall p50 | overall p95 | phase 0 p95 | phase 1 p95 |
+|---|---:|---:|---:|---:|
+| static | 2146 ms | 7986 ±2726 | 9029 ±4234 | 7927 ±2643 |
+| idle_s=20 | **619** | 12466 ±1483 | **1935** ±57 | 13959 ±1464 |
+| idle_s=5 | **746** | 8971 ±2262 | **2270** ±354 | 12484 ±2827 |
+
+### Oscillating (`idle-oscillate`): qwen/vl alternating every 30 s, 180 s
+| arm | overall p50 | overall p95 | swaps per run |
+|---|---:|---:|---:|
+| static | 3094 ms | 14124 ±2287 | 0 |
+| idle_s=20 | 3974 | 21958 ±5238 | 2 |
+| idle_s=5 | 2060 | 14749 ±8057 | 3 |
+
+### What this shows
+1. **Adding capacity works.** In the phase where demand rises into an under-provisioned model,
+   p95 drops 75–79% (9.0 s -> 1.9–2.3 s), with low variance. The swap itself is fast: unload ~0.2 s,
+   load ~1.1 s.
+2. **Giving it back is the problem.** The reverse swap waits until the borrowed replica has
+   drained its own backlog AND been idle for `idle_s`. By the time it fires, the other model has
+   4–51 requests queued (`reason` field in the events). That backlog sets the phase-1 tail.
+3. **Overall p95 is not better than static** (step: 9.0 s vs 8.0 s with idle_s=5, inside the noise;
+   idle_s=20 is worse in both workloads). Overall *median* improves 65–70% on the step shift.
+4. **idle_s=5 did not thrash** under 30 s oscillation (3 swaps per run, no failures), and it beat
+   idle_s=20 on every metric. So 20 s was too conservative *here*. But a 5 s idle window on real
+   bursty traffic is unproven, and these are 2 reps with large variance.
+5. The cause is structural, not a tuning problem: the rule "only evict an *idle* model" means
+   swapping back can never be faster than drain + idle_s. A faster design would start draining
+   the borrowed replica as soon as the original model backs up (stop routing new requests to it,
+   finish in-flight ones), when the borrower has another replica to absorb its traffic. That
+   changes the user's "only if idle" rule, so it is a decision for the user, not a silent tweak.
+6. Single-GPU caveat: here both models compete for one GPU, so a swap moves batch width, not
+   compute. On the real cluster a swap moves a whole machine's capacity, and the gain and the
+   cost of a late swap back should both be larger.
+
+Defaults unchanged (idle_s=20) pending that decision.

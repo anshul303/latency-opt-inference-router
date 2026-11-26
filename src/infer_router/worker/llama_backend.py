@@ -464,10 +464,14 @@ class LlamaRunner:
 
     def _pump(self) -> None:
         """Admit waiters in arrival order while the head one fits."""
-        while self._waiters and self._fits(self._waiters[0][0]):
-            tokens, fut = self._waiters.popleft()
-            if fut.done():          # cancelled while waiting
+        while self._waiters:
+            tokens, fut = self._waiters[0]
+            if fut.done():          # cancelled while waiting: drop it BEFORE the fit
+                self._waiters.popleft()  # check, or a dead head blocks everyone behind it
                 continue
+            if not self._fits(tokens):
+                return
+            self._waiters.popleft()
             self.active += 1
             self.reserved += tokens
             fut.set_result(None)

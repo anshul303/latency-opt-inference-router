@@ -30,6 +30,10 @@ surprises you. Wrong entries get corrected, not deleted silently.
   (-11) in about 1 of 8 loads. `setpriv --pdeathsig TERM --` fixed it (40/40). (commit 787b48e)
 - Ollama silently offloaded to CPU / evicted: TTFT went 150 ms -> 9.4 s. Hence llama.cpp.
 
+- When a task awaiting a future is cancelled, asyncio cancels that future too. A FIFO
+  admission queue must therefore drop done futures at its head *before* checking fit,
+  or a cancelled big request blocks the queue (caught by tests/test_admission.py).
+
 ## Measurement traps
 - Synthetic "N-token" filler text isn't N tokens: random `wNNNN` words came out ~3x longer.
   Read `prompt_n` from the server; don't trust your own estimate.

@@ -64,6 +64,18 @@ message ModelSlot {
   double tokens_per_sec = 7;        // EWMA: decode tok/s (chat) or input tok/s (embedding)
   string state = 8;                 // loading | ready | draining | stopped
   uint64 vram_bytes = 9;            // measured footprint (NVML per-process), 0 if unknown
+  double idle_s = 10;               // seconds with no active/queued request (0 = busy now)
+  double age_s = 11;                // seconds since it became ready
+  double load_ms = 12;              // how long it took to load (start -> ready)
+}
+
+// A model this worker COULD load (GGUF present on disk), with the memory it
+// would need at the slot count the worker would pick. Lets the placement
+// controller plan without knowing each machine's disk or profile.
+message LoadableModel {
+  string model = 1;
+  uint64 est_bytes = 2;
+  int32 parallel = 3;
 }
 
 message StatusRequest {
@@ -79,6 +91,21 @@ message NodeStatus {
   uint64 vram_used_bytes = 4;
   repeated ModelSlot models = 5;
   int64 timestamp_ms = 6;
+  repeated LoadableModel loadable = 7;
+}
+
+message LoadRequest {
+  string model = 1;
+  int32 parallel = 2;  // 0 = worker decides (profile sweet spot)
+}
+
+message UnloadRequest {
+  string model = 1;    // drained first: no new requests, in-flight ones finish
+}
+
+message LoadResponse {
+  string model = 1;
+  double took_ms = 2;
 }
 
 message ListModelsRequest {}
@@ -105,6 +132,9 @@ service Worker {
   rpc Embed(EmbedRequest) returns (EmbedResponse);
   rpc GetStatus(StatusRequest) returns (NodeStatus);
   rpc WatchStatus(StatusRequest) returns (stream NodeStatus);  // server push
+  // Placement (called by the router's controller or an operator):
+  rpc LoadModel(LoadRequest) returns (LoadResponse);      // RESOURCE_EXHAUSTED if it won't fit
+  rpc UnloadModel(UnloadRequest) returns (LoadResponse);
 }
 
 // The single entry point for clients.

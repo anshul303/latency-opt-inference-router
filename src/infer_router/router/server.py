@@ -26,13 +26,16 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import json
 import logging
 import time
+from pathlib import Path
 
 import grpc
 
 from infer_router.gen import inference_pb2 as pb
 from infer_router.gen import inference_pb2_grpc as pb_grpc
+from infer_router.router.placement import Config as PlacementConfig, PlacementController
 from infer_router.router.policy import POLICIES, NodeView, Policy, candidates
 from infer_router.router.telemetry import NodeState, NodeTracker
 
@@ -185,10 +188,19 @@ async def serve(args: argparse.Namespace) -> None:
     addr = f"{args.host}:{args.port}"
     server.add_insecure_port(addr)
     await server.start()
-    log.info("router on %s | policy=%s | workers=%s", addr, policy.name, args.worker)
+    controller = None
+    if args.placement:
+        settings = json.loads((Path(__file__).resolve().parents[3] / "config/settings.json").read_text())
+        controller = PlacementController(tracker, PlacementConfig.from_settings(settings["placement"]),
+                                         event_log=args.placement_log)
+        controller.start()
+    log.info("router on %s | policy=%s | placement=%s | workers=%s", addr, policy.name,
+             "on" if controller else "off", args.worker)
     try:
         await server.wait_for_termination()
     finally:
+        if controller:
+            await controller.stop()
         await tracker.stop()
 
 
@@ -200,6 +212,9 @@ def main() -> None:
     p.add_argument("--policy", choices=sorted(POLICIES), default="smart")
     p.add_argument("--telemetry-ms", type=int, default=100)
     p.add_argument("--log-decisions", action="store_true")
+    p.add_argument("--placement", action="store_true",
+                   help="dynamic placement: add/replace replicas as demand shifts")
+    p.add_argument("--placement-log", help="append placement events as JSON lines")
     args = p.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
     asyncio.run(serve(args))

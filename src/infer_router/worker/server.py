@@ -30,18 +30,45 @@ import grpc
 from infer_router.gen import inference_pb2 as pb
 from infer_router.gen import inference_pb2_grpc as pb_grpc
 from infer_router.worker.gpu_probe import GpuProbe, detect_probe
-from infer_router.worker.llama_backend import DEFAULT_LLAMA_SERVER, LlamaRunner, ModelSpec
+from infer_router.worker.llama_backend import (
+    DEFAULT_LLAMA_SERVER, LlamaRunner, ModelSpec, estimate_mib, load_catalog, model_files,
+)
 
 log = logging.getLogger("worker")
 
 
 class WorkerService(pb_grpc.WorkerServicer):
-    def __init__(self, node_id: str, runners: dict[str, LlamaRunner], probe: GpuProbe) -> None:
+    def __init__(self, node_id: str, runners: dict[str, LlamaRunner], probe: GpuProbe,
+                 profile: dict | None = None, ctx_per_slot: int | None = None,
+                 binary: Path = DEFAULT_LLAMA_SERVER, headroom_mib: int = 512) -> None:
         self.node_id = node_id
         self.runners = runners  # model id -> runner
         self.probe = probe
+        self.profile = profile or {}
+        self.ctx_override = ctx_per_slot
+        self.binary = binary
+        self.headroom_mib = headroom_mib
         self._mem = probe.sample([])
         self._proc_vram: dict[int, int] = {}
+        self._placement_lock = asyncio.Lock()  # one load/unload at a time per machine
+        self.loadable = self._loadable()
+
+    # ---------------------------------------------------------------- sizing
+    def slots_for(self, name: str, requested: int = 0) -> tuple[int, int]:
+        """(parallel, ctx_per_slot) for a model: request > profile sweet spot > 2."""
+        prof = self.profile.get(name, {})
+        return (requested or prof.get("parallel") or 2,
+                self.ctx_override or prof.get("ctx_per_slot") or 4096)
+
+    def _loadable(self) -> list[pb.LoadableModel]:
+        out = []
+        for name in sorted(load_catalog()):
+            if model_files(name) is None:
+                continue
+            par, ctx = self.slots_for(name)
+            est = estimate_mib(name, par, ctx, self.profile.get(name))
+            out.append(pb.LoadableModel(model=name, est_bytes=int(est * 2**20), parallel=par))
+        return out
 
     # ---------------------------------------------------------------- telemetry
     async def sampler_loop(self, interval_s: float = 0.1) -> None:
@@ -62,10 +89,57 @@ class WorkerService(pb_grpc.WorkerServicer):
                 model=name, kind=r.spec.kind, capabilities=r.spec.capabilities,
                 parallel=r.spec.parallel, active=r.active, queued=r.queued,
                 tokens_per_sec=r.ewma_tps, state=r.state,
-                vram_bytes=self._proc_vram.get(r.pid or -1, 0))
+                vram_bytes=self._proc_vram.get(r.pid or -1, 0),
+                idle_s=r.idle_s, age_s=r.age_s, load_ms=r.load_ms)
                 for name, r in sorted(self.runners.items())],
             timestamp_ms=int(time.time() * 1000),
+            loadable=self.loadable,
         )
+
+    # ---------------------------------------------------------------- placement
+    async def LoadModel(self, request, context):
+        name = request.model
+        if name in self.runners:
+            await context.abort(grpc.StatusCode.ALREADY_EXISTS, f"{name!r} is already {self.runners[name].state}")
+        if model_files(name) is None:
+            await context.abort(grpc.StatusCode.NOT_FOUND, f"{name!r} is not on this machine's disk")
+        async with self._placement_lock:
+            par, ctx = self.slots_for(name, request.parallel)
+            # Admission check BEFORE starting: a llama-server that OOMs halfway
+            # through loading wastes seconds and can disturb running models.
+            need = estimate_mib(name, par, ctx, self.profile.get(name)) or 0
+            mem = self.probe.sample([r.pid for r in self.runners.values() if r.pid])
+            free = (mem.total_bytes - mem.used_bytes) / 2**20 - self.headroom_mib
+            if mem.total_bytes and need > free:
+                await context.abort(grpc.StatusCode.RESOURCE_EXHAUSTED,
+                                    f"{name!r}@{par} needs ~{need:.0f} MiB, {free:.0f} MiB free")
+            r = LlamaRunner(ModelSpec.from_catalog(name, par, ctx), self.binary)
+            self.runners[name] = r   # visible as "loading" in telemetry right away
+            try:
+                await r.start()
+            except Exception as e:
+                del self.runners[name]
+                await r.stop()
+                await context.abort(grpc.StatusCode.INTERNAL, f"failed to load {name!r}: {e}")
+        log.info("loaded %s@%d in %.1fs", name, par, r.load_ms / 1000)
+        return pb.LoadResponse(model=name, took_ms=r.load_ms)
+
+    async def UnloadModel(self, request, context):
+        r = self.runners.get(request.model)
+        if r is None:
+            await context.abort(grpc.StatusCode.NOT_FOUND, f"{request.model!r} is not loaded")
+        t0 = time.perf_counter()
+        async with self._placement_lock:
+            # Drain: "draining" makes the router stop sending and makes new
+            # arrivals fail fast with UNAVAILABLE (the router retries them on
+            # another replica). Requests already admitted finish normally.
+            r.state = "draining"
+            while r.active or r.queued:
+                await asyncio.sleep(0.05)
+            del self.runners[request.model]
+            await r.stop()
+        log.info("unloaded %s in %.1fs", request.model, time.perf_counter() - t0)
+        return pb.LoadResponse(model=request.model, took_ms=(time.perf_counter() - t0) * 1000)
 
     async def GetStatus(self, request, context):
         return self.snapshot()
@@ -166,6 +240,7 @@ def load_profile(path: str | None) -> dict:
 
 async def serve(args: argparse.Namespace) -> None:
     profile = load_profile(args.profile)
+    settings = json.loads((Path(__file__).resolve().parents[3] / "config/settings.json").read_text())
     runners: dict[str, LlamaRunner] = {}
     for name, par in parse_models(args.model).items():
         prof = profile.get(name, {})
@@ -179,7 +254,8 @@ async def serve(args: argparse.Namespace) -> None:
                                     Path(args.llama_server))
 
     probe = detect_probe()
-    svc = WorkerService(args.node_id, runners, probe)
+    svc = WorkerService(args.node_id, runners, probe, profile, args.ctx_per_slot,
+                        Path(args.llama_server), settings["sweet_spot"]["headroom_mib"])
     try:
         # Start sequentially: loading two models at once fights over VRAM/disk.
         for r in runners.values():
@@ -190,6 +266,13 @@ async def serve(args: argparse.Namespace) -> None:
         addr = f"{args.host}:{args.port}"
         server.add_insecure_port(addr)
         await server.start()
+        mem = probe.sample([])
+        free_mib = (mem.total_bytes - mem.used_bytes) / 2**20
+        if mem.total_bytes and free_mib < svc.headroom_mib:
+            # Not fatal, but the placement controller keeps this much free, so it
+            # will never recreate a layout this tight once it changes it.
+            log.warning("only %.0f MiB free after startup, below the %d MiB headroom",
+                        free_mib, svc.headroom_mib)
         sampler = asyncio.create_task(svc.sampler_loop())
         log.info("worker %s on %s | probe=%s | models=%s",
                  args.node_id, addr, probe.name, list(runners))
@@ -204,7 +287,7 @@ async def serve(args: argparse.Namespace) -> None:
         sampler.cancel()
         await server.stop(grace=2)
     finally:
-        for r in runners.values():
+        for r in list(svc.runners.values()):  # includes models loaded at runtime
             await r.stop()
 
 
@@ -213,8 +296,9 @@ def main() -> None:
     p.add_argument("--node-id", required=True)
     p.add_argument("--host", default="0.0.0.0")
     p.add_argument("--port", type=int, default=50051)
-    p.add_argument("--model", action="append", required=True,
-                   help="catalog id, optionally @<batch slots> (repeatable)")
+    p.add_argument("--model", action="append", default=[],
+                   help="catalog id, optionally @<batch slots> (repeatable); "
+                        "a worker may start empty and get models via LoadModel")
     p.add_argument("--profile", help="config/profiles/<node>.json with per-model sweet spots")
     p.add_argument("--parallel", type=int, help="override batch slots for every model")
     p.add_argument("--ctx-per-slot", type=int, help="override context tokens per slot")

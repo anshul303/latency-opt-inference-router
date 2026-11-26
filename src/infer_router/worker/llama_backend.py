@@ -68,6 +68,38 @@ def free_port() -> int:
         return s.getsockname()[1]
 
 
+def model_files(name: str, models_dir: Path = DEFAULT_MODELS_DIR) -> list[Path] | None:
+    """GGUF files for a catalog model, or None if any is missing on this machine."""
+    spec = load_catalog().get(name)
+    if spec is None:
+        return None
+    d = models_dir / spec["repo"].replace("/", "__")
+    files = [d / spec["file"]] + ([d / spec["mmproj"]] if "mmproj" in spec else [])
+    return files if all(f.exists() for f in files) else None
+
+
+# Fallback KV estimate when a model hasn't been profiled on this machine:
+# qwen3-1.7b measured 448 MiB/slot at 4096 ctx; most of our models are in that
+# range or below. Over-estimating only makes the controller more cautious.
+KV_GUESS_MIB_PER_4K = 448
+RUNTIME_OVERHEAD_MIB = 300   # CUDA context + compute buffers, roughly
+
+
+def estimate_mib(name: str, parallel: int, ctx_per_slot: int, profile: dict | None) -> float | None:
+    """Memory a model would take at `parallel` slots. Measured profile if we
+    have one (base + N x kv/slot, from bench/profile_node.py), else file size
+    plus a conservative KV guess."""
+    if profile and "base_mib" in profile and profile.get("kv_per_slot_mib"):
+        kv = profile["kv_per_slot_mib"] * ctx_per_slot / profile.get("ctx_per_slot", 4096)
+        return profile["base_mib"] + parallel * kv
+    files = model_files(name)
+    if files is None:
+        return None
+    weights = sum(f.stat().st_size for f in files) / 2**20
+    kv = 0 if load_catalog()[name].get("kind") == "embedding" else KV_GUESS_MIB_PER_4K
+    return weights + RUNTIME_OVERHEAD_MIB + parallel * kv * ctx_per_slot / 4096
+
+
 class ThinkSplitter:
     """Streaming splitter for answers of the form  [<think>] reasoning </think> answer.
 
@@ -166,6 +198,8 @@ class LlamaRunner:
         self.queued = 0
         self.ewma_tps = 0.0
         self.load_ms = 0.0
+        self.ready_at = 0.0               # monotonic time it became ready
+        self.last_busy = time.monotonic()  # last time a request finished or started
         self._slots = asyncio.Semaphore(spec.parallel)
         self._http = httpx.AsyncClient(base_url=f"http://127.0.0.1:{self.port}",
                                        timeout=httpx.Timeout(10.0, read=None))
@@ -221,6 +255,7 @@ class LlamaRunner:
             async for _ in self.generate("hi", 1):
                 pass
         self.load_ms = (time.perf_counter() - t0) * 1000
+        self.ready_at = self.last_busy = time.monotonic()
         self.state = "ready"
         log.info("%s ready on :%d (pid %d, %s, parallel=%d, ctx/slot=%d) in %.1fs",
                  self.spec.name, self.port, self.pid, ",".join(self.spec.capabilities),
@@ -314,7 +349,18 @@ class LlamaRunner:
         self._update_tps(n_tok / max(time.perf_counter() - t0, 1e-6))
         return vecs, n_tok
 
+    @property
+    def idle_s(self) -> float:
+        if self.active or self.queued:
+            return 0.0
+        return time.monotonic() - self.last_busy
+
+    @property
+    def age_s(self) -> float:
+        return time.monotonic() - self.ready_at if self.ready_at else 0.0
+
     async def acquire(self) -> None:
+        self.last_busy = time.monotonic()
         self.queued += 1
         try:
             await self._slots.acquire()
@@ -323,5 +369,6 @@ class LlamaRunner:
         self.active += 1
 
     def release(self) -> None:
+        self.last_busy = time.monotonic()
         self.active -= 1
         self._slots.release()

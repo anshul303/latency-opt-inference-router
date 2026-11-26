@@ -55,6 +55,16 @@ class WorkerStub:
                 request_serializer=infer__router_dot_gen_dot_inference__pb2.StatusRequest.SerializeToString,
                 response_deserializer=infer__router_dot_gen_dot_inference__pb2.NodeStatus.FromString,
                 _registered_method=True)
+        self.LoadModel = channel.unary_unary(
+                '/inference.v1.Worker/LoadModel',
+                request_serializer=infer__router_dot_gen_dot_inference__pb2.LoadRequest.SerializeToString,
+                response_deserializer=infer__router_dot_gen_dot_inference__pb2.LoadResponse.FromString,
+                _registered_method=True)
+        self.UnloadModel = channel.unary_unary(
+                '/inference.v1.Worker/UnloadModel',
+                request_serializer=infer__router_dot_gen_dot_inference__pb2.UnloadRequest.SerializeToString,
+                response_deserializer=infer__router_dot_gen_dot_inference__pb2.LoadResponse.FromString,
+                _registered_method=True)
 
 
 class WorkerServicer:
@@ -86,6 +96,20 @@ class WorkerServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def LoadModel(self, request, context):
+        """Placement (called by the router's controller or an operator):
+        RESOURCE_EXHAUSTED if it won't fit
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def UnloadModel(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_WorkerServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -108,6 +132,16 @@ def add_WorkerServicer_to_server(servicer, server):
                     servicer.WatchStatus,
                     request_deserializer=infer__router_dot_gen_dot_inference__pb2.StatusRequest.FromString,
                     response_serializer=infer__router_dot_gen_dot_inference__pb2.NodeStatus.SerializeToString,
+            ),
+            'LoadModel': grpc.unary_unary_rpc_method_handler(
+                    servicer.LoadModel,
+                    request_deserializer=infer__router_dot_gen_dot_inference__pb2.LoadRequest.FromString,
+                    response_serializer=infer__router_dot_gen_dot_inference__pb2.LoadResponse.SerializeToString,
+            ),
+            'UnloadModel': grpc.unary_unary_rpc_method_handler(
+                    servicer.UnloadModel,
+                    request_deserializer=infer__router_dot_gen_dot_inference__pb2.UnloadRequest.FromString,
+                    response_serializer=infer__router_dot_gen_dot_inference__pb2.LoadResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -219,6 +253,60 @@ class Worker:
             '/inference.v1.Worker/WatchStatus',
             infer__router_dot_gen_dot_inference__pb2.StatusRequest.SerializeToString,
             infer__router_dot_gen_dot_inference__pb2.NodeStatus.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def LoadModel(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/inference.v1.Worker/LoadModel',
+            infer__router_dot_gen_dot_inference__pb2.LoadRequest.SerializeToString,
+            infer__router_dot_gen_dot_inference__pb2.LoadResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def UnloadModel(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/inference.v1.Worker/UnloadModel',
+            infer__router_dot_gen_dot_inference__pb2.UnloadRequest.SerializeToString,
+            infer__router_dot_gen_dot_inference__pb2.LoadResponse.FromString,
             options,
             channel_credentials,
             insecure,

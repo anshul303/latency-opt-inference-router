@@ -4,5 +4,14 @@
     "min_per_req_frac": 0.6,
     "max_ttft_ms": null,
     "headroom_mib": 512
+  },
+  "placement": {
+    "sustain_s": 3.0,
+    "idle_s": 20.0,
+    "min_residency_s": 30.0,
+    "cooldown_s": 10.0,
+    "headroom_mib": 512,
+    "default_load_ms": 5000,
+    "work_tokens": 160
   }
 }

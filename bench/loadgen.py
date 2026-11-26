@@ -72,6 +72,8 @@ class Result:
     error: str = ""
     routing_ms: float = 0.0
     cls: str = ""        # workload class (easy/medium/hard) if known
+    t_s: float = 0.0     # scheduled send time, seconds from start (open loop)
+    phase: int = -1      # --phases index
 
 
 def pct(xs: list[float], p: float) -> float:
@@ -84,7 +86,9 @@ def pct(xs: list[float], p: float) -> float:
 
 
 # ------------------------------------------------------------------- requests
-def pick_model(args, cls: str) -> str:
+def pick_model(args, cls: str, t_s: float = 0.0) -> str:
+    if args.phases:
+        return args.phases[phase_of(args, t_s)][0]
     if args.model_map and cls in args.model_map:
         return args.model_map[cls]
     return args.model
@@ -98,9 +102,19 @@ def make_item(i: int, args) -> tuple[str, int, str]:
     return random.choice(PROMPTS), args.max_tokens, ""
 
 
-async def chat_request(stub, i: int, args, t_sched: float) -> Result:
+def phase_of(args, t_s: float) -> int:
+    end = 0.0
+    for k, (_, dur) in enumerate(args.phases):
+        end += dur
+        if t_s < end:
+            return k
+    return len(args.phases) - 1
+
+
+async def chat_request(stub, i: int, args, t_sched: float, t_s: float = 0.0) -> Result:
     prompt, max_tokens, cls = make_item(i, args)
-    model = pick_model(args, cls)
+    model = pick_model(args, cls, t_s)
+    ph = phase_of(args, t_s) if args.phases else -1
     req = pb.GenerateRequest(request_id=f"r{i}", model=model, prompt=prompt,
                              max_tokens=max_tokens, think=args.think)
     ttft = ttfa = None
@@ -117,10 +131,10 @@ async def chat_request(stub, i: int, args, t_sched: float) -> Result:
         e2e = (time.perf_counter() - t_sched) * 1000
         return Result(True, ttft or e2e, ttfa or e2e, e2e, m.queue_wait_ms if m else 0,
                       m.output_tokens if m else 0, m.node_id if m else "", model,
-                      routing_ms=m.routing_ms if m else 0.0, cls=cls)
+                      routing_ms=m.routing_ms if m else 0.0, cls=cls, t_s=t_s, phase=ph)
     except grpc.aio.AioRpcError as e:
         return Result(False, 0, 0, (time.perf_counter() - t_sched) * 1000, 0, 0, "", model,
-                      f"{e.code().name}: {e.details()}", cls=cls)
+                      f"{e.code().name}: {e.details()}", cls=cls, t_s=t_s, phase=ph)
 
 
 async def embed_request(stub, i: int, args, t_sched: float) -> Result:
@@ -136,8 +150,10 @@ async def embed_request(stub, i: int, args, t_sched: float) -> Result:
                       f"{e.code().name}: {e.details()}")
 
 
-def one(stub, i, args, t_sched):
-    return (embed_request if args.embed else chat_request)(stub, i, args, t_sched)
+def one(stub, i, args, t_sched, t_s=0.0):
+    if args.embed:
+        return embed_request(stub, i, args, t_sched)
+    return chat_request(stub, i, args, t_sched, t_s)
 
 
 # ------------------------------------------------------------------- load models
@@ -158,9 +174,10 @@ async def run_open(stub, args) -> list[Result]:
     arrivals = random.Random(args.seed)  # same seed -> identical arrival times per policy
     t0 = t_next = time.perf_counter()
     i = 0
-    while t_next - t0 < args.duration:
+    duration = sum(d for _, d in args.phases) if args.phases else args.duration
+    while t_next - t0 < duration:
         await asyncio.sleep(max(0, t_next - time.perf_counter()))
-        tasks.append(asyncio.create_task(one(stub, i, args, t_next)))
+        tasks.append(asyncio.create_task(one(stub, i, args, t_next, t_next - t0)))
         i += 1
         t_next += arrivals.expovariate(args.rate)  # Poisson arrivals
     return list(await asyncio.gather(*tasks))
@@ -189,6 +206,9 @@ def summarize(results: list[Result], wall_s: float, label: str) -> dict:
         s[f"by_{key}"] = counts
     for cls in sorted({r.cls for r in ok if r.cls}):
         s[f"ttft_p95_{cls}"] = round(pct([r.ttft_ms for r in ok if r.cls == cls], 95), 1)
+    for ph in sorted({r.phase for r in ok if r.phase >= 0}):
+        xs = [r.ttft_ms for r in ok if r.phase == ph]
+        s.update({f"ttft_p{p}_phase{ph}": round(pct(xs, p), 1) for p in (50, 95, 99)})
     errs = {r.error for r in results if not r.ok}
     if errs:
         s["error_samples"] = sorted(errs)[:3]
@@ -215,6 +235,11 @@ async def main_async(args) -> dict:
     return summary
 
 
+def parse_phases(s: str) -> list[tuple[str, float]]:
+    """'qwen3-1.7b:90,qwen3-vl-2b:90' -> [(model, seconds), ...]"""
+    return [(m, float(d)) for m, d in (x.rsplit(":", 1) for x in s.split(","))]
+
+
 def parse_map(s: str | None) -> dict[str, str]:
     return dict(kv.split("=", 1) for kv in s.split(",")) if s else {}
 
@@ -230,6 +255,8 @@ def main() -> None:
     p.add_argument("--duration", type=float, default=30, help="open: seconds")
     p.add_argument("--model", help="model id for every request (or the fallback for --model-map)")
     p.add_argument("--model-map", type=parse_map, help="class=model,... e.g. easy=qwen3-1.7b")
+    p.add_argument("--phases", type=parse_phases,
+                   help="open loop: model:seconds,... -- demand shifts between models over time")
     p.add_argument("--think", action="store_true", help="enable reasoning on hybrid models")
     p.add_argument("--embed", type=int, default=0, help="Embed mode: N inputs per request")
     p.add_argument("--max-tokens", type=int, default=64)
@@ -238,7 +265,7 @@ def main() -> None:
     p.add_argument("--workload", help="JSONL from bench/workload.py (replayed in order)")
     p.add_argument("--out", help="write raw per-request results as JSON")
     args = p.parse_args()
-    if not args.model and not args.model_map:
+    if not args.model and not args.model_map and not args.phases:
         p.error("pick a model: --model <id> or --model-map class=id,...")
     if args.workload:
         WORKLOAD.extend(json.loads(l) for l in open(args.workload) if l.strip())

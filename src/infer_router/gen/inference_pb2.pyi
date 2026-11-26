@@ -79,7 +79,7 @@ class EmbedResponse(_message.Message):
     def __init__(self, embeddings: _Optional[_Iterable[_Union[Embedding, _Mapping]]] = ..., metrics: _Optional[_Union[RequestMetrics, _Mapping]] = ...) -> None: ...
 
 class ModelSlot(_message.Message):
-    __slots__ = ("model", "kind", "capabilities", "parallel", "active", "queued", "tokens_per_sec", "state", "vram_bytes")
+    __slots__ = ("model", "kind", "capabilities", "parallel", "active", "queued", "tokens_per_sec", "state", "vram_bytes", "idle_s", "age_s", "load_ms")
     MODEL_FIELD_NUMBER: _ClassVar[int]
     KIND_FIELD_NUMBER: _ClassVar[int]
     CAPABILITIES_FIELD_NUMBER: _ClassVar[int]
@@ -89,6 +89,9 @@ class ModelSlot(_message.Message):
     TOKENS_PER_SEC_FIELD_NUMBER: _ClassVar[int]
     STATE_FIELD_NUMBER: _ClassVar[int]
     VRAM_BYTES_FIELD_NUMBER: _ClassVar[int]
+    IDLE_S_FIELD_NUMBER: _ClassVar[int]
+    AGE_S_FIELD_NUMBER: _ClassVar[int]
+    LOAD_MS_FIELD_NUMBER: _ClassVar[int]
     model: str
     kind: str
     capabilities: _containers.RepeatedScalarFieldContainer[str]
@@ -98,7 +101,20 @@ class ModelSlot(_message.Message):
     tokens_per_sec: float
     state: str
     vram_bytes: int
-    def __init__(self, model: _Optional[str] = ..., kind: _Optional[str] = ..., capabilities: _Optional[_Iterable[str]] = ..., parallel: _Optional[int] = ..., active: _Optional[int] = ..., queued: _Optional[int] = ..., tokens_per_sec: _Optional[float] = ..., state: _Optional[str] = ..., vram_bytes: _Optional[int] = ...) -> None: ...
+    idle_s: float
+    age_s: float
+    load_ms: float
+    def __init__(self, model: _Optional[str] = ..., kind: _Optional[str] = ..., capabilities: _Optional[_Iterable[str]] = ..., parallel: _Optional[int] = ..., active: _Optional[int] = ..., queued: _Optional[int] = ..., tokens_per_sec: _Optional[float] = ..., state: _Optional[str] = ..., vram_bytes: _Optional[int] = ..., idle_s: _Optional[float] = ..., age_s: _Optional[float] = ..., load_ms: _Optional[float] = ...) -> None: ...
+
+class LoadableModel(_message.Message):
+    __slots__ = ("model", "est_bytes", "parallel")
+    MODEL_FIELD_NUMBER: _ClassVar[int]
+    EST_BYTES_FIELD_NUMBER: _ClassVar[int]
+    PARALLEL_FIELD_NUMBER: _ClassVar[int]
+    model: str
+    est_bytes: int
+    parallel: int
+    def __init__(self, model: _Optional[str] = ..., est_bytes: _Optional[int] = ..., parallel: _Optional[int] = ...) -> None: ...
 
 class StatusRequest(_message.Message):
     __slots__ = ("interval_ms",)
@@ -107,20 +123,44 @@ class StatusRequest(_message.Message):
     def __init__(self, interval_ms: _Optional[int] = ...) -> None: ...
 
 class NodeStatus(_message.Message):
-    __slots__ = ("node_id", "accelerator", "vram_total_bytes", "vram_used_bytes", "models", "timestamp_ms")
+    __slots__ = ("node_id", "accelerator", "vram_total_bytes", "vram_used_bytes", "models", "timestamp_ms", "loadable")
     NODE_ID_FIELD_NUMBER: _ClassVar[int]
     ACCELERATOR_FIELD_NUMBER: _ClassVar[int]
     VRAM_TOTAL_BYTES_FIELD_NUMBER: _ClassVar[int]
     VRAM_USED_BYTES_FIELD_NUMBER: _ClassVar[int]
     MODELS_FIELD_NUMBER: _ClassVar[int]
     TIMESTAMP_MS_FIELD_NUMBER: _ClassVar[int]
+    LOADABLE_FIELD_NUMBER: _ClassVar[int]
     node_id: str
     accelerator: str
     vram_total_bytes: int
     vram_used_bytes: int
     models: _containers.RepeatedCompositeFieldContainer[ModelSlot]
     timestamp_ms: int
-    def __init__(self, node_id: _Optional[str] = ..., accelerator: _Optional[str] = ..., vram_total_bytes: _Optional[int] = ..., vram_used_bytes: _Optional[int] = ..., models: _Optional[_Iterable[_Union[ModelSlot, _Mapping]]] = ..., timestamp_ms: _Optional[int] = ...) -> None: ...
+    loadable: _containers.RepeatedCompositeFieldContainer[LoadableModel]
+    def __init__(self, node_id: _Optional[str] = ..., accelerator: _Optional[str] = ..., vram_total_bytes: _Optional[int] = ..., vram_used_bytes: _Optional[int] = ..., models: _Optional[_Iterable[_Union[ModelSlot, _Mapping]]] = ..., timestamp_ms: _Optional[int] = ..., loadable: _Optional[_Iterable[_Union[LoadableModel, _Mapping]]] = ...) -> None: ...
+
+class LoadRequest(_message.Message):
+    __slots__ = ("model", "parallel")
+    MODEL_FIELD_NUMBER: _ClassVar[int]
+    PARALLEL_FIELD_NUMBER: _ClassVar[int]
+    model: str
+    parallel: int
+    def __init__(self, model: _Optional[str] = ..., parallel: _Optional[int] = ...) -> None: ...
+
+class UnloadRequest(_message.Message):
+    __slots__ = ("model",)
+    MODEL_FIELD_NUMBER: _ClassVar[int]
+    model: str
+    def __init__(self, model: _Optional[str] = ...) -> None: ...
+
+class LoadResponse(_message.Message):
+    __slots__ = ("model", "took_ms")
+    MODEL_FIELD_NUMBER: _ClassVar[int]
+    TOOK_MS_FIELD_NUMBER: _ClassVar[int]
+    model: str
+    took_ms: float
+    def __init__(self, model: _Optional[str] = ..., took_ms: _Optional[float] = ...) -> None: ...
 
 class ListModelsRequest(_message.Message):
     __slots__ = ()

@@ -85,6 +85,8 @@ uv run python bench/compare_policies.py $(uv run python scripts/cluster.py worke
   llama.cpp and models inside `~/infer-router`; see its `.env.sh`). No sudo, no settings changes.
 
 ## Gotchas
+**Read `knowledge.md` first**: hard-won facts (llama.cpp KV/cache behaviour, measurement
+traps, tooling, cluster quirks). Add to it whenever something surprises you.
 - The HTTP API (`--http-port`) can load/unload models and has no auth. It binds to 127.0.0.1
   by default; only ever expose it on the Tailscale interface, never publicly.
 - Dashboard numbers come from the router's own request log (`RouterService.recent`), not from

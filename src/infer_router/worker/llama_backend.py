@@ -94,7 +94,10 @@ RUNTIME_OVERHEAD_MIB = 300   # CUDA context + compute buffers, roughly
 # Bytes per KV element relative to f16. q8_0 stores 32 values in 34 bytes
 # (vs 64 at f16); q4_0 in 18. Halving the KV cache is what makes 32k+ pools
 # fit next to the weights on an 8 GB card.
-KV_FACTOR = {"f16": 1.0, "bf16": 1.0, "f32": 2.0, "q8_0": 34 / 64, "q5_1": 24 / 64,
+# q8_0 is measured, not 34/64: qwen3-1.7b pools of 24k and 32k took 2776 and 3292
+# MiB (NVML), i.e. 0.063 MiB/token vs 0.109 at f16 -> 0.576 (knowledge.md).
+# The others are the byte ratios, unmeasured.
+KV_FACTOR = {"f16": 1.0, "bf16": 1.0, "f32": 2.0, "q8_0": 0.576, "q5_1": 24 / 64,
              "q5_0": 22 / 64, "q4_1": 20 / 64, "q4_0": 18 / 64, "iq4_nl": 18 / 64}
 # Image tokens aren't known before llama-server encodes the image; reserve
 # this many per image for admission (see knowledge.md for the measurement).

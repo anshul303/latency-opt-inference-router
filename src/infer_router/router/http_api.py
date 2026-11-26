@@ -274,6 +274,13 @@ class HttpApi:
             "routing_p99": pct([r["routing_ms"] for r in ok], 99),
             "by_node": _count(ok, "node"), "by_model": _count(ok, "model"),
         }
+        pt = sum(r["prompt_tokens"] or 0 for r in chat)
+        traffic["cache_hit"] = round(sum(r["cached_tokens"] or 0 for r in chat) / pt, 3) if pt else None
+        # How good is the router's guess of what each replica has cached?
+        # Mean |predicted - actual| as a share of prompt tokens.
+        pred = [r for r in chat if r.get("predicted_cached") is not None and r["prompt_tokens"]]
+        traffic["cache_pred_err"] = round(sum(abs(r["predicted_cached"] - r["cached_tokens"])
+                                              for r in pred) / sum(r["prompt_tokens"] for r in pred), 3) if pred else None
         # TTFT p95 per 10 s bucket over 5 min, from the router's own request
         # log (so a freshly opened page shows history, not a blank chart).
         series = []

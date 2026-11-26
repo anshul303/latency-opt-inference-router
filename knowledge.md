@@ -21,6 +21,12 @@ surprises you. Wrong entries get corrected, not deleted silently.
   = per-slot ctx), so the compute buffer grows with it. qwen3-embedding-0.6b (2 slots): ~1.3 GiB at 2048, 1892 MiB at 4096,
   3092 MiB at 8192. Chat pools are cheap by comparison: qwen3-1.7b with a 32k q8_0 pool = 3292 MiB
   (the estimate from the f16 profile rescaled to q8_0 said ~3250).
+- **q8_0 KV costs 0.576x of f16, not its 34/64 = 0.531 byte ratio**: qwen3-1.7b pools of
+  24k / 32k tokens took 2776 / 3292 MiB. Before calibrating, the estimate was 3–4% low,
+  the dangerous direction for admission checks.
+- **A starting layout over the headroom also breaks cache resets**: unload+reload of a model is
+  refused if the layout only fit by ignoring the 512 MiB headroom (two 32k workers: 7706 of 8188
+  MiB). Size rehearsals so a reload fits.
 - KV cost for qwen3-1.7b: ~112 KiB/token at f16 (448 MiB per 4k), about half at q8_0.
   A quantized V cache needs flash attention (`-fa on`).
 - `--reasoning-format deepseek` puts thinking into `reasoning_content` for most templates;

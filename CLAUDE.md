@@ -25,7 +25,9 @@ src/infer_router/router/     server.py (ListModels, Generate/Embed proxy + retry
                              policy.py (round_robin|least_loaded|smart), telemetry.py (WatchStatus streams),
                              placement.py (add/replace replicas), http_api.py (OpenAI-compatible /v1 +
                              dashboard /api), dashboard/ (static page on omega-design-system tokens)
-bench/                       loadgen.py (closed/open loop), workload.py (seeded request mixes),
+bench/                       loadgen.py (closed/open loop, multi-turn sessions), workload.py,
+                             make_workloads.py (longdoc/docqa/sessions over workloads/corpus.txt),
+                             probes/ (one-off llama.cpp behaviour checks),
                              profile_node.py (batch-size sweet spots), compare_policies.py (M3),
                              thinking.py (TTFT vs TTFA, sampling)
 config/models.json           model catalog: pinned GGUF files (HF repo + filename)
@@ -62,7 +64,15 @@ uv run python bench/compare_policies.py $(uv run python scripts/cluster.py worke
 
 ## Key design decisions (and why)
 - **Routing decision never does network I/O.** Telemetry arrives over server-streaming
-  `WatchStatus` and is cached. Measured decision time is p99 ≈ 0.08 ms.
+  `WatchStatus` and is cached. Measured decision time: p99 ≈ 0.08 ms for short prompts,
+  ~0.5–0.6 ms for 16k-token prompts (the prefix hashing scales with prompt length).
+- **Long context: one shared KV pool per chat model** (`--kv-unified`, q8_0, 32k by default in
+  `config/settings.json` "context"). The worker counts exact prompt tokens and admits by
+  slot AND pool room (FIFO), because overflowing the pool fails every request in the batch.
+- **Cache-aware routing:** the router hashes each conversation in 256-char blocks and
+  remembers which replica saw which prefix (`router/prefix.py`); `smart` charges only the
+  uncached part of the prompt at that replica's measured prefill speed.
+  `smart_noaffinity` is the same without the cache term, to measure affinity alone.
 - **Load is tracked per model, not per node.** Each model has its own batch slots.
   `load = max(telemetry active+queued, router's own in-flight count)` covers telemetry lag.
 - **The worker owns the queue** (a semaphore sized to the batch slots), so queue depth is

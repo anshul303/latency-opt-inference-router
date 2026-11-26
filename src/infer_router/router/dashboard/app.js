@@ -51,6 +51,8 @@ function render(s) {
   $("s-p95").textContent = ms(t.ttft_p95);
   $("s-route").textContent = ms(t.routing_p99);
   $("s-err").textContent = `${t.errors}`;
+  $("s-cache").textContent = t.cache_hit == null ? "–" : `${Math.round(t.cache_hit * 100)}%`;
+  $("s-cache").title = t.cache_pred_err == null ? "" : `router's prediction off by ${Math.round(t.cache_pred_err * 100)}% of prompt tokens on average`;
   renderSpark(t.series);
 
   renderNodes(s.nodes);
@@ -139,12 +141,14 @@ function renderModels(models) {
 
 function renderRecent(rows) {
   $("recent").innerHTML = `<tr><th>When</th><th>Model</th><th>Machine</th><th class="r">TTFT</th>
-    <th class="r">Queue</th><th class="r">Total</th><th class="r">Tokens</th><th></th></tr>` +
+    <th class="r">Queue</th><th class="r">Total</th><th class="r" title="prompt tokens: cached / total (router's prediction)">Prompt cached</th><th class="r">Tokens</th><th></th></tr>` +
     (rows.length ? rows.map((r) => `<tr><td class="muted">${ago(r.t)}</td><td>${esc(r.model)}</td>
       <td>${esc(r.node || "–")}</td><td class="r">${ms(r.ttft_ms)}</td><td class="r">${ms(r.queue_ms)}</td>
-      <td class="r">${ms(r.total_ms)}</td><td class="r">${r.tokens ?? (r.inputs != null ? r.inputs + " in" : "–")}</td>
+      <td class="r">${ms(r.total_ms)}</td>
+      <td class="r" title="router predicted ${r.predicted_cached ?? "–"} cached">${r.prompt_tokens ? `${kt(r.cached_tokens)} / ${kt(r.prompt_tokens)}` : "–"}${r.predicted_cached != null && r.prompt_tokens ? ` <span class="muted">(${kt(r.predicted_cached)})</span>` : ""}</td>
+      <td class="r">${r.tokens ?? (r.inputs != null ? r.inputs + " in" : "–")}</td>
       <td>${r.ok ? (r.retried ? `<span class="badge warn">retried</span>` : "") : `<span class="badge bad">${esc(r.error)}</span>`}</td></tr>`).join("")
-      : `<tr><td colspan="8" class="muted">No requests yet</td></tr>`);
+      : `<tr><td colspan="9" class="muted">No requests yet</td></tr>`);
 }
 
 function renderEvents(p) {

@@ -1,12 +1,12 @@
 {
  "models": {
   "qwen3-1.7b": {
-   "parallel": 2,
+   "parallel": 4,
    "ctx_per_slot": 4096,
    "base_mib": 1260,
    "kv_per_slot_mib": 448,
-   "footprint_mib": 2156,
-   "rule": "max aggregate tok/s s.t. per-request >= 70% of B=1, fits VRAM minus 512 MiB",
+   "footprint_mib": 3052,
+   "rule": "max aggregate tok/s s.t. per-request >= 60% of B=1, fits VRAM minus 512 MiB",
    "sweep": [
     {
      "B": 1,
@@ -39,9 +39,7 @@
      "e2e_p50_ms": 1326.4,
      "footprint_mib": 3052,
      "per_req_frac": 0.699,
-     "rejected": [
-      "per-request speed 69.9% < 70%"
-     ]
+     "rejected": []
     },
     {
      "B": 8,
@@ -53,18 +51,18 @@
      "footprint_mib": 4844,
      "per_req_frac": 0.552,
      "rejected": [
-      "per-request speed 55.2% < 70%"
+      "per-request speed 55.2% < 60%"
      ]
     }
    ]
   },
   "gemma3-4b": {
-   "parallel": 4,
+   "parallel": 8,
    "ctx_per_slot": 4096,
    "base_mib": 2604,
    "kv_per_slot_mib": 256,
-   "footprint_mib": 3628,
-   "rule": "max aggregate tok/s s.t. per-request >= 70% of B=1, fits VRAM minus 512 MiB",
+   "footprint_mib": 4652,
+   "rule": "max aggregate tok/s s.t. per-request >= 60% of B=1, fits VRAM minus 512 MiB",
    "sweep": [
     {
      "B": 1,
@@ -108,9 +106,7 @@
      "e2e_p50_ms": 2955.1,
      "footprint_mib": 4652,
      "per_req_frac": 0.672,
-     "rejected": [
-      "per-request speed 67.2% < 70%"
-     ]
+     "rejected": []
     }
    ]
   },
@@ -120,7 +116,7 @@
    "base_mib": 2042,
    "kv_per_slot_mib": 448,
    "footprint_mib": 3834,
-   "rule": "max aggregate tok/s s.t. per-request >= 70% of B=1, fits VRAM minus 512 MiB",
+   "rule": "max aggregate tok/s s.t. per-request >= 60% of B=1, fits VRAM minus 512 MiB",
    "sweep": [
     {
      "B": 1,
@@ -165,7 +161,7 @@
      "footprint_mib": 5626,
      "per_req_frac": 0.572,
      "rejected": [
-      "per-request speed 57.2% < 70%"
+      "per-request speed 57.2% < 60%"
      ]
     }
    ]
@@ -176,5 +172,5 @@
  "vram_total_mib": 8188,
  "host": "rakshit",
  "profiled_at": "2026-11-26 19:06",
- "rescored_at": "2026-11-26 19:12"
+ "rescored_at": "2026-11-26 19:14"
 }

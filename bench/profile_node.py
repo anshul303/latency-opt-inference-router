@@ -158,9 +158,12 @@ def main() -> None:
     p.add_argument("--tokens", type=int, default=128)
     p.add_argument("--reps", type=int, default=3)
     p.add_argument("--ctx-per-slot", type=int, default=4096)
-    p.add_argument("--min-per-req-frac", type=float, default=0.7)
-    p.add_argument("--max-ttft-ms", type=float)
-    p.add_argument("--headroom-mib", type=int, default=512)
+    # Defaults come from config/settings.json (shared with the dashboard); flags override.
+    ss = json.loads((REPO_ROOT / "config/settings.json").read_text())["sweet_spot"]
+    p.add_argument("--min-per-req-frac", type=float, default=ss["min_per_req_frac"],
+                   help="per-request speed floor as a fraction of B=1 (default from settings)")
+    p.add_argument("--max-ttft-ms", type=float, default=ss["max_ttft_ms"])
+    p.add_argument("--headroom-mib", type=int, default=ss["headroom_mib"])
     p.add_argument("--out")
     p.add_argument("--rescore", action="store_true",
                    help="re-pick sweet spots from the saved sweep (no GPU runs)")

@@ -1,0 +1,8 @@
+{
+  "_comment": "Cluster-wide tunables. Edited by hand or by the dashboard; CLI flags override.",
+  "sweet_spot": {
+    "min_per_req_frac": 0.6,
+    "max_ttft_ms": null,
+    "headroom_mib": 512
+  }
+}

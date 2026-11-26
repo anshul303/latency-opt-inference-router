@@ -53,7 +53,7 @@ uv run python bench/loadgen.py --service router --target localhost:50050 --users
   `load = max(telemetry active+queued, router's own in-flight count)` covers telemetry lag.
 - **The worker owns the queue** (a semaphore sized to the batch slots), so queue depth is
   visible and exact, not hidden inside the engine.
-- **Batch-size sweet spot** = highest aggregate tok/s where each request still gets ≥70%
+- **Batch-size sweet spot** = highest aggregate tok/s where each request still gets ≥60% (configurable in `config/settings.json`)
   of single-request speed and the model fits in VRAM (`profile_node.py`).
 - **llama.cpp instead of Ollama:** fixed memory per model, no silent eviction or CPU
   offload (we measured 150 ms → 9.4 s TTFT under Ollama), and per-process VRAM via NVML.

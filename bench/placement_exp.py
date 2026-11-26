@@ -69,6 +69,7 @@ def wait_for(path: str, text: str, timeout: float) -> None:
 
 
 def run_one(a, rate: float, arm: str, out: Path) -> dict:
+    """arm: "static" or "dynamic[:key=val,...]" (placement setting overrides)."""
     sh_kill()
     workers = start_workers(a)
     # Let startup models age past min_residency: otherwise the controller
@@ -79,8 +80,10 @@ def run_one(a, rate: float, arm: str, out: Path) -> dict:
     rlog = open("/tmp/pl-router.log", "w")
     cmd = [sys.executable, "-m", "infer_router.router.server", "--port", str(ROUTER_PORT),
            "--policy", "smart"] + [x for p, _ in WORKERS.values() for x in ("--worker", f"localhost:{p}")]
-    if arm == "dynamic":
+    if arm.startswith("dynamic"):
         cmd += ["--placement", "--placement-log", str(events)]
+        for kv in filter(None, arm.partition(":")[2].split(",")):
+            cmd += ["--placement-set", kv]
     router = subprocess.Popen(cmd, stdout=rlog, stderr=subprocess.STDOUT)
     try:
         t0 = time.time()
@@ -124,6 +127,8 @@ def main() -> None:
     p.add_argument("--ctx", type=int, default=512)
     p.add_argument("--settle", type=float, default=35)
     p.add_argument("--seed", type=int, default=7)
+    p.add_argument("--arms", nargs="+", default=["static", "dynamic"],
+                   help='e.g. static dynamic:idle_s=5 dynamic:idle_s=20')
     p.add_argument("--tag", required=True)
     a = p.parse_args()
 
@@ -132,22 +137,23 @@ def main() -> None:
     runs = []
     for rate in a.rates:
         for rep in range(a.reps):
-            arms = ["static", "dynamic"] if rep % 2 == 0 else ["dynamic", "static"]
-            for arm in arms:
-                s = run_one(a, rate, arm, outdir / "raw" / f"r{rate}_rep{rep}_{arm}.json")
+            k = rep % len(a.arms)
+            for arm in a.arms[k:] + a.arms[:k]:   # rotate order across reps
+                fname = arm.replace(":", "_").replace("=", "").replace(",", "_")
+                s = run_one(a, rate, arm, outdir / "raw" / f"r{rate}_rep{rep}_{fname}.json")
                 runs.append({"rate": rate, "rep": rep, "arm": arm, **s})
                 ev = "; ".join(f"{e['t_rel']}s {e['phase']} {e.get('action', '')} "
                                f"{e['model']}@{e['node']}" for e in s["placement_events"])
-                print(f"rate={rate} rep={rep} {arm:7} TTFT p95 ph0 {s.get('ttft_p95_phase0')} "
+                print(f"rate={rate} rep={rep} {arm:18} TTFT p95 ph0 {s.get('ttft_p95_phase0')} "
                       f"ph1 {s.get('ttft_p95_phase1')} err={s['errors']} | {ev}", flush=True)
     sh_kill()
 
     keys = ["ttft_p50_phase0", "ttft_p95_phase0", "ttft_p99_phase0",
             "ttft_p50_phase1", "ttft_p95_phase1", "ttft_p99_phase1",
-            "ttft_p95", "throughput_rps", "errors"]
+            "ttft_p50", "ttft_p95", "ttft_p99", "throughput_rps", "errors"]
     table = []
     for rate in a.rates:
-        for arm in ["static", "dynamic"]:
+        for arm in a.arms:
             rs = [r for r in runs if r["rate"] == rate and r["arm"] == arm]
             row = {"rate": rate, "arm": arm, "n": len(rs)}
             for k in keys:
@@ -163,10 +169,11 @@ def main() -> None:
     (outdir / "summary.json").write_text(json.dumps({"meta": meta, "table": table, "runs": runs},
                                                     indent=1))
     lines = [f"# Placement: {a.tag}", "", f"phases `{a.phases}` | reps {a.reps} | git {git}", "",
-             "| rate | arm | phase0 TTFT p50 / p95 / p99 | phase1 TTFT p50 / p95 / p99 | req/s | errors |",
-             "|---:|---|---|---|---:|---:|"]
+             "| rate | arm | overall TTFT p50 / p95 / p99 | phase0 p50 / p95 / p99 | phase1 p50 / p95 / p99 | req/s | errors |",
+             "|---:|---|---|---|---|---:|---:|"]
     for r in table:
-        lines.append(f"| {r['rate']} | {r['arm']} | {r['ttft_p50_phase0']} / {r['ttft_p95_phase0']} "
+        lines.append(f"| {r['rate']} | {r['arm']} | {r['ttft_p50']} / {r['ttft_p95']} ±{r['ttft_p95_sd']} / "
+                     f"{r['ttft_p99']} | {r['ttft_p50_phase0']} / {r['ttft_p95_phase0']} "
                      f"±{r['ttft_p95_phase0_sd']} / {r['ttft_p99_phase0']} | {r['ttft_p50_phase1']} / "
                      f"{r['ttft_p95_phase1']} ±{r['ttft_p95_phase1_sd']} / {r['ttft_p99_phase1']} | "
                      f"{r['throughput_rps']} | {r['errors']} |")

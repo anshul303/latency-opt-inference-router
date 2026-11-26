@@ -28,7 +28,7 @@ import base64
 import json
 import logging
 import os
-import signal
+import shutil
 import socket
 import sys
 import time
@@ -53,13 +53,20 @@ def load_catalog() -> dict:
     return {k: v for k, v in data.items() if not k.startswith("_")}
 
 
-def _die_with_parent() -> None:
-    """Runs in the child before exec (Linux only): the kernel sends SIGTERM to
-    llama-server if the worker dies for any reason -- even SIGKILL or a crash --
-    so a dead worker can never leave orphan servers holding GPU memory."""
-    import ctypes
-    PR_SET_PDEATHSIG = 1
-    ctypes.CDLL("libc.so.6", use_errno=True).prctl(PR_SET_PDEATHSIG, signal.SIGTERM)
+def _die_with_parent_prefix() -> list[str]:
+    """Command prefix so the kernel sends SIGTERM to llama-server if the worker
+    dies for any reason (even SIGKILL or a crash): a dead worker can never leave
+    orphan servers holding GPU memory.
+
+    Why `setpriv --pdeathsig` and not Python's preexec_fn + prctl: preexec_fn
+    runs Python in the forked child, which is unsafe in a multi-threaded
+    process (gRPC runs threads). We measured it: ~1 in 8 runtime model loads
+    segfaulted (exit -11) before llama-server printed anything. setpriv is a
+    plain binary that sets PR_SET_PDEATHSIG and execs; the flag survives exec.
+    """
+    if sys.platform.startswith("linux") and shutil.which("setpriv"):
+        return ["setpriv", "--pdeathsig", "TERM", "--"]
+    return []  # macOS has no PDEATHSIG; graceful SIGTERM handling still applies
 
 
 def free_port() -> int:
@@ -235,11 +242,12 @@ class LlamaRunner:
         log_path = Path(f"/tmp/llama-{self.spec.name}-{self.port}.log")
         self._log_file = open(log_path, "wb")
         self.proc = await asyncio.create_subprocess_exec(
-            *self.command(), stdout=self._log_file, stderr=asyncio.subprocess.STDOUT,
-            preexec_fn=_die_with_parent if sys.platform.startswith("linux") else None)
+            *_die_with_parent_prefix(), *self.command(),
+            stdout=self._log_file, stderr=asyncio.subprocess.STDOUT)
         while time.perf_counter() - t0 < timeout_s:
             if self.proc.returncode is not None:
-                raise RuntimeError(f"llama-server for {self.spec.name} exited; see {log_path}")
+                raise RuntimeError(f"llama-server for {self.spec.name} exited with code "
+                                   f"{self.proc.returncode}; see {log_path}")
             try:
                 if (await self._http.get("/health")).status_code == 200:
                     break

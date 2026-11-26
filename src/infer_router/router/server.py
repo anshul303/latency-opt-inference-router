@@ -191,7 +191,9 @@ async def serve(args: argparse.Namespace) -> None:
     controller = None
     if args.placement:
         settings = json.loads((Path(__file__).resolve().parents[3] / "config/settings.json").read_text())
-        controller = PlacementController(tracker, PlacementConfig.from_settings(settings["placement"]),
+        overrides = {k: float(v) for k, v in (kv.split("=", 1) for kv in args.placement_set)}
+        controller = PlacementController(tracker, PlacementConfig.from_settings(
+                                             {**settings["placement"], **overrides}),
                                          event_log=args.placement_log)
         controller.start()
     log.info("router on %s | policy=%s | placement=%s | workers=%s", addr, policy.name,
@@ -215,6 +217,8 @@ def main() -> None:
     p.add_argument("--placement", action="store_true",
                    help="dynamic placement: add/replace replicas as demand shifts")
     p.add_argument("--placement-log", help="append placement events as JSON lines")
+    p.add_argument("--placement-set", action="append", default=[], metavar="KEY=VALUE",
+                   help="override a config/settings.json placement value (repeatable)")
     args = p.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
     asyncio.run(serve(args))

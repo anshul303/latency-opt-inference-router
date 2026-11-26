@@ -1,0 +1,8 @@
+{"phase": "start", "action": "replace", "node": "local-B", "model": "qwen3-1.7b", "evict": ["qwen3-vl-2b"], "reason": "queue 8 on 4 slots, drain ~3.2s > load ~2.9s", "t": 1795706135.9840415}
+{"phase": "unloaded", "node": "local-B", "model": "qwen3-vl-2b", "took_ms": 120.84711200077436, "t": 1795706136.1067135}
+{"phase": "failed", "node": "local-B", "model": "qwen3-1.7b", "error": "INTERNAL: failed to load 'qwen3-1.7b': llama-server for qwen3-1.7b exited; see /tmp/llama-qwen3-1.7b-41061.log", "t": 1795706136.742711}
+{"phase": "start", "action": "add", "node": "local-B", "model": "qwen3-1.7b", "evict": [], "reason": "queue 12 on 4 slots, drain ~5.0s > load ~2.9s", "t": 1795706147.003349}
+{"phase": "loaded", "node": "local-B", "model": "qwen3-1.7b", "took_ms": 1054.1366610013938, "t": 1795706148.075231}
+{"phase": "start", "action": "replace", "node": "local-B", "model": "qwen3-vl-2b", "evict": ["qwen3-1.7b"], "reason": "queue 65 on 4 slots, drain ~33.9s > load ~1.6s", "t": 1795706252.1492767}
+{"phase": "unloaded", "node": "local-B", "model": "qwen3-1.7b", "took_ms": 226.74946499864745, "t": 1795706252.377948}
+{"phase": "loaded", "node": "local-B", "model": "qwen3-vl-2b", "took_ms": 1467.1420889990259, "t": 1795706253.8614216}

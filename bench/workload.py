@@ -6,9 +6,8 @@ budget, because "hard" prompts also produce longer answers.
 
   uv run python bench/workload.py --n 400 --out bench/workloads/mixed.jsonl
 
-The file also records each prompt's *intended* class so we can report how
-often the complexity classifier agrees (a router that sends hard prompts to
-the small model would "win" on latency by cheating on quality).
+The file records each prompt's class, so a client can pick a model per class
+(loadgen --model-map easy=...,hard=...) and results can be split by class.
 """
 
 from __future__ import annotations

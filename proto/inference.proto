@@ -2,99 +2,114 @@ syntax = "proto3";
 
 package inference.v1;
 
-// Model size classes. The router maps a prompt to a tier; each worker
-// advertises which tiers (models) it can serve.
-enum Tier {
-  TIER_UNSPECIFIED = 0;  // let the router decide
-  TIER_SMALL = 1;
-  TIER_MEDIUM = 2;
-  TIER_LARGE = 3;
-}
-
-// What kind of work a request is. Task is a HARD constraint (an OCR request
-// can only go to a vision model); tier is a soft choice within chat.
-enum Task {
-  TASK_UNSPECIFIED = 0;  // treated as CHAT
-  TASK_CHAT = 1;
-  TASK_VISION = 2;       // image understanding / OCR; needs images
-}
-
-// One model a worker can serve, keyed by (task, tier), with its own live load.
-// With llama.cpp each model is a separate server with its own batch slots,
-// so load must be tracked per model, not per node.
-message ModelSlot {
-  Task task = 1;
-  Tier tier = 2;  // TIER_UNSPECIFIED for non-chat tasks
-  string model = 3;
-  int32 parallel = 4;         // batch slots (continuous batching width)
-  int32 active = 5;           // requests currently in the batch
-  int32 queued = 6;           // waiting for a slot
-  double tokens_per_sec = 7;  // EWMA per-request decode speed
-  string state = 8;           // loading | ready | draining | stopped
-  uint64 vram_bytes = 9;      // measured footprint (NVML per-process), 0 if unknown
-}
+// ---------------------------------------------------------------------------
+// The client picks the MODEL (discover them with Router.ListModels).
+// The router's only job is to pick WHICH REPLICA of that model serves it.
+// ---------------------------------------------------------------------------
 
 message GenerateRequest {
   string request_id = 1;
-  string prompt = 2;
-  int32 max_tokens = 3;
-  // Client -> router: optional override. Router -> worker: always set.
-  Tier tier = 4;
-  Task task = 5;
-  repeated bytes images = 6;  // raw image bytes (PNG/JPEG) for TASK_VISION
+  string model = 2;           // catalog id, e.g. "qwen3-1.7b"
+  string prompt = 3;
+  int32 max_tokens = 4;
+  repeated bytes images = 5;  // PNG/JPEG; model must have the "vision" capability
+  bool think = 6;             // "thinking-hybrid" models: reason before answering.
+                              // Ignored by "thinking-always" models (they always do)
+                              // and by models without thinking.
 }
 
-// Streamed back token-by-token. Streaming is what makes time-to-first-token
-// (TTFT) measurable at all: with a unary RPC you only see total latency.
+// Streamed token-by-token. Streaming is what makes time-to-first-token
+// measurable at all: a unary RPC only shows total latency.
 message GenerateChunk {
-  string text = 1;
-  bool done = 2;
-  // Only populated on the final chunk (done = true).
-  RequestMetrics metrics = 3;
+  string text = 1;       // answer text
+  string reasoning = 2;  // thinking text (thinking models only)
+  bool done = 3;
+  RequestMetrics metrics = 4;  // only on the final chunk (done = true)
 }
 
 message RequestMetrics {
   string node_id = 1;
   string model = 2;
-  Tier tier = 3;
-  double queue_wait_ms = 4;   // time waiting for a worker slot
-  double worker_ttft_ms = 5;  // worker-side: arrival -> first token
-  double worker_total_ms = 6; // worker-side: arrival -> last token
-  int32 output_tokens = 7;
-  double routing_ms = 8;      // router-side decision time (set by router)
-  Task task = 9;
+  double queue_wait_ms = 3;    // waiting for a batch slot on the worker
+  double worker_ttft_ms = 4;   // arrival -> first token of ANY kind (reasoning or answer)
+  double worker_ttfa_ms = 5;   // arrival -> first ANSWER token (what a user actually waits for)
+  double worker_total_ms = 6;  // arrival -> done
+  int32 output_tokens = 7;     // all generated tokens, reasoning included
+  double routing_ms = 8;       // router decision time (set by the router)
+}
+
+message EmbedRequest {
+  string request_id = 1;
+  string model = 2;            // an "embedding" model
+  repeated string inputs = 3;  // embedded as one batch
+}
+
+message Embedding {
+  repeated float values = 1;
+}
+
+message EmbedResponse {
+  repeated Embedding embeddings = 1;  // same order as inputs
+  RequestMetrics metrics = 2;         // ttft/ttfa unused; total = latency
+}
+
+// One model running on a worker, with its own batch slots and live load.
+message ModelSlot {
+  string model = 1;
+  string kind = 2;                  // "chat" | "embedding"
+  repeated string capabilities = 3; // chat, vision, embedding, thinking-hybrid, thinking-always
+  int32 parallel = 4;               // batch slots (continuous batching width)
+  int32 active = 5;                 // requests currently in the batch
+  int32 queued = 6;                 // waiting for a slot
+  double tokens_per_sec = 7;        // EWMA: decode tok/s (chat) or input tok/s (embedding)
+  string state = 8;                 // loading | ready | draining | stopped
+  uint64 vram_bytes = 9;            // measured footprint (NVML per-process), 0 if unknown
 }
 
 message StatusRequest {
-  // For WatchStatus: how often the worker pushes a snapshot.
-  int32 interval_ms = 1;
+  int32 interval_ms = 1;  // WatchStatus push interval
 }
 
-// A worker's live health/load snapshot. The router keeps the latest one per
-// node in memory so the routing decision never does network I/O.
+// A worker's live snapshot. The router caches the latest one per node, so a
+// routing decision never does network I/O.
 message NodeStatus {
   string node_id = 1;
-  string accelerator = 2;          // e.g. "NVIDIA GeForce RTX 4070 Laptop GPU"
+  string accelerator = 2;
   uint64 vram_total_bytes = 3;
   uint64 vram_used_bytes = 4;
-  int32 active_requests = 5;       // currently generating
-  int32 queued_requests = 6;       // waiting for a slot
-  int32 max_concurrency = 7;
-  repeated ModelSlot models = 8;   // (task, tier) -> model this node serves
-  repeated string models_loaded = 9; // models currently resident in VRAM (warm)
-  double ewma_tokens_per_sec = 10; // smoothed decode throughput
-  int64 timestamp_ms = 11;
+  repeated ModelSlot models = 5;
+  int64 timestamp_ms = 6;
 }
 
-// Runs on every machine in front of the local Ollama.
+message ListModelsRequest {}
+
+// Cluster-wide view of one model, aggregated from live telemetry.
+message ModelInfo {
+  string id = 1;
+  string kind = 2;
+  repeated string capabilities = 3;
+  int32 replicas = 4;         // ready replicas
+  repeated string nodes = 5;  // nodes with a ready replica
+  int32 total_slots = 6;      // sum of batch slots across ready replicas
+  int32 active = 7;
+  int32 queued = 8;
+}
+
+message ModelList {
+  repeated ModelInfo models = 1;
+}
+
+// Runs on every machine.
 service Worker {
   rpc Generate(GenerateRequest) returns (stream GenerateChunk);
+  rpc Embed(EmbedRequest) returns (EmbedResponse);
   rpc GetStatus(StatusRequest) returns (NodeStatus);
-  // Server-streaming telemetry: worker pushes snapshots every interval_ms.
-  rpc WatchStatus(StatusRequest) returns (stream NodeStatus);
+  rpc WatchStatus(StatusRequest) returns (stream NodeStatus);  // server push
 }
 
-// The single entry point clients talk to.
+// The single entry point for clients.
 service Router {
+  rpc ListModels(ListModelsRequest) returns (ModelList);  // like OpenAI GET /v1/models
   rpc Generate(GenerateRequest) returns (stream GenerateChunk);
+  rpc Embed(EmbedRequest) returns (EmbedResponse);
 }

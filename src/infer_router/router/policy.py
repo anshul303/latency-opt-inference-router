@@ -1,29 +1,31 @@
-"""Node-selection policies. Pure functions over telemetry snapshots -> easy to unit test.
+"""Replica-selection policies. Pure functions over telemetry snapshots -> easy to unit test.
 
-Pipeline for every request:
-  1. Filter: nodes that serve (task, tier). Task is a hard constraint.
-     If none, fall back to a neighbouring chat tier (degrade gracefully).
-  2. Pick one node with a policy:
+The client names the model. The router's job:
+  1. Filter: nodes running a READY replica of that model (loading/draining
+     replicas are never candidates).
+  2. Pick one replica with a policy:
 
   round_robin  -- baseline. Ignores load entirely.
-  least_loaded -- fewest active+queued requests. Knows about queues, but
-                  treats a 3050 and an M5 as equal and ignores memory.
-  smart        -- estimates TTFT per candidate and picks the minimum:
+  least_loaded -- fewest active+queued requests on that model's replica.
+                  Knows about queues, but treats a 1-slot replica on a 3050
+                  the same as an 8-slot replica on an M5.
+  smart        -- estimates time-to-first-token per replica, picks the minimum:
 
       est_ttft = queue_wait + contention + memory_pressure
 
-      queue_wait      requests ahead of us / batch slots * per-request service
-                      time (service time = max_tokens / that model's measured
-                      tok/s on that node, so a slow GPU looks "longer" for the
-                      same queue depth)
+      queue_wait      requests ahead of us / batch slots * service time
+                      (service time = request's work tokens / that replica's
+                      measured tok/s -- so a slow GPU or a narrow batch looks
+                      "longer" for the same queue depth)
       contention      a free slot still shares the GPU with the other requests
-                      in the batch (prefill competes with their decode steps)
-      memory_pressure node almost out of VRAM -> risk of allocation failures
+                      in the batch (our prefill competes with their decode)
+      memory_pressure node almost out of VRAM -> allocation failures likely
 
-All load numbers are *per model*: with llama.cpp each model is its own server
-with its own batch slots, so "node is busy" is the wrong granularity -- the
-4070's small model can be saturated while its vision model sits idle.
-Models that are loading/draining are never candidates.
+"Work tokens" = max_tokens for chat (output length), or estimated input
+tokens for embeddings (embedding cost scales with input size).
+
+Load is per replica, not per node: the 4070's chat model can be saturated
+while its embedding model sits idle.
 """
 
 from __future__ import annotations
@@ -33,17 +35,11 @@ from dataclasses import dataclass, field
 
 from infer_router.gen import inference_pb2 as pb
 
-# --- tunables (constants we can justify from measurements) -------------------
-DEFAULT_TPS = 30.0          # tok/s assumed before a node reports its own
+# --- tunables -----------------------------------------------------------------
+DEFAULT_TPS = 30.0          # tok/s assumed before a replica reports its own
 CONTENTION_MS = 40.0        # extra prefill delay per co-running request
 PRESSURE_MS = 2_000.0       # node nearly out of VRAM
 LOW_FREE_FRACTION = 0.03    # <3% free -> allocation failures become likely
-
-CHAT_FALLBACK = {
-    pb.TIER_SMALL: (pb.TIER_SMALL, pb.TIER_MEDIUM, pb.TIER_LARGE),
-    pb.TIER_MEDIUM: (pb.TIER_MEDIUM, pb.TIER_LARGE, pb.TIER_SMALL),
-    pb.TIER_LARGE: (pb.TIER_LARGE, pb.TIER_MEDIUM, pb.TIER_SMALL),
-}
 
 
 @dataclass
@@ -59,32 +55,25 @@ class NodeView:
         return max(slot.active + slot.queued, self.inflight.get(slot.model, 0))
 
 
-def slot_for(status: pb.NodeStatus, task: int, tier: int) -> pb.ModelSlot | None:
+Candidate = tuple[NodeView, pb.ModelSlot]
+
+
+def replica(status: pb.NodeStatus, model: str) -> pb.ModelSlot | None:
     for slot in status.models:
-        if (slot.task == task and (task != pb.TASK_CHAT or slot.tier == tier)
-                and slot.state in ("ready", "")):
+        if slot.model == model and slot.state == "ready":
             return slot
     return None
 
 
-Candidate = tuple[NodeView, pb.ModelSlot]
+def candidates(nodes: list[NodeView], model: str) -> list[Candidate]:
+    return [(n, s) for n in nodes if (s := replica(n.status, model))]
 
 
-def candidates(nodes: list[NodeView], task: int, tier: int) -> tuple[int, list[Candidate]]:
-    """Return (tier actually used, [(node, slot)]). Empty list if nothing serves the task."""
-    tiers = CHAT_FALLBACK.get(tier, (tier,)) if task == pb.TASK_CHAT else (pb.TIER_UNSPECIFIED,)
-    for t in tiers:
-        c = [(n, sl) for n in nodes if (sl := slot_for(n.status, task, t))]
-        if c:
-            return t, c
-    return tier, []
-
-
-def estimate_ttft_ms(n: NodeView, slot: pb.ModelSlot, max_tokens: int) -> float:
+def estimate_ttft_ms(n: NodeView, slot: pb.ModelSlot, work_tokens: int) -> float:
     conc = max(slot.parallel, 1)
     load = n.load(slot)
     tps = slot.tokens_per_sec or DEFAULT_TPS
-    service_ms = max_tokens / tps * 1000
+    service_ms = work_tokens / tps * 1000
 
     ahead = max(0, load - conc + 1)            # requests that must finish before we get a slot
     queue_ms = ahead / conc * service_ms
@@ -102,7 +91,7 @@ def estimate_ttft_ms(n: NodeView, slot: pb.ModelSlot, max_tokens: int) -> float:
 class Policy:
     name = "base"
 
-    def choose(self, cands: list[Candidate], max_tokens: int) -> Candidate:
+    def choose(self, cands: list[Candidate], work_tokens: int) -> Candidate:
         raise NotImplementedError
 
 
@@ -112,7 +101,7 @@ class RoundRobin(Policy):
     def __init__(self) -> None:
         self._counter = itertools.count()
 
-    def choose(self, cands, max_tokens):
+    def choose(self, cands, work_tokens):
         cands = sorted(cands, key=lambda c: c[0].key)  # stable order
         return cands[next(self._counter) % len(cands)]
 
@@ -123,8 +112,8 @@ class LeastLoaded(Policy):
     def __init__(self) -> None:
         self._rr = itertools.count()
 
-    def choose(self, cands, max_tokens):
-        tick = next(self._rr)  # rotate ties so equal nodes share load
+    def choose(self, cands, work_tokens):
+        tick = next(self._rr)  # rotate ties so equal replicas share load
         return min(enumerate(cands),
                    key=lambda ic: (ic[1][0].load(ic[1][1]), (ic[0] - tick) % len(cands)))[1]
 
@@ -134,15 +123,13 @@ class Smart(Policy):
 
     def __init__(self) -> None:
         self._rr = itertools.count()
-        self.last_estimates: dict[str, float] = {}
 
-    def choose(self, cands, max_tokens):
+    def choose(self, cands, work_tokens):
         tick = next(self._rr)
-        est = [(estimate_ttft_ms(n, m, max_tokens), (i - tick) % len(cands), n, m)
-               for i, (n, m) in enumerate(cands)]
-        self.last_estimates = {n.key: e for e, _, n, _ in est}
-        _, _, n, m = min(est, key=lambda x: (x[0], x[1]))
-        return n, m
+        est = [(estimate_ttft_ms(n, s, work_tokens), (i - tick) % len(cands), n, s)
+               for i, (n, s) in enumerate(cands)]
+        _, _, n, s = min(est, key=lambda x: (x[0], x[1]))
+        return n, s
 
 
 POLICIES = {p.name: p for p in (RoundRobin, LeastLoaded, Smart)}

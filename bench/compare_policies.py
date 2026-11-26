@@ -45,7 +45,9 @@ def run_load(a, users: int, port: int, out: Path) -> dict:
     cmd = [sys.executable, "bench/loadgen.py", "--service", "router",
            "--target", f"localhost:{port}", "--users", str(users),
            "--requests", str(max(a.min_requests, users * a.per_user)),
-           "--tier", a.tier, "--workload", a.workload, "--warmup", "2", "--out", str(out)]
+           *(["--model", a.model] if a.model else []),
+           *(["--model-map", a.model_map] if a.model_map else []),
+           "--workload", a.workload, "--warmup", "2", "--out", str(out)]
     res = subprocess.run(cmd, capture_output=True, text=True, check=True)
     return json.loads(res.stdout.strip().splitlines()[-1])
 
@@ -61,8 +63,8 @@ def main() -> None:
     p.add_argument("--policies", nargs="+", default=POLICIES)
     p.add_argument("--port", type=int, default=50070)
     p.add_argument("--tag", required=True, help="results/m3/<tag>/")
-    p.add_argument("--tier", default="auto",
-                   help="auto = router classifies; small/medium/large = pin every request")
+    p.add_argument("--model", help="model id for every request")
+    p.add_argument("--model-map", help="class=model,... (client picks per request class)")
     a = p.parse_args()
 
     outdir = Path("results/m3") / a.tag
@@ -96,7 +98,8 @@ def main() -> None:
                 row[m] = round(statistics.fmean(xs), 2)
                 row[m + "_sd"] = round(statistics.stdev(xs), 2) if len(xs) > 1 else 0.0
             table.append(row)
-    meta = {"workers": a.worker, "workload": a.workload, "reps": a.reps, "tier": a.tier,
+    meta = {"workers": a.worker, "workload": a.workload, "reps": a.reps, "model": a.model,
+            "model_map": a.model_map,
             "per_user": a.per_user, "time": time.strftime("%Y-%m-%d %H:%M"),
             "git": subprocess.run(["git", "rev-parse", "--short", "HEAD"],
                                   capture_output=True, text=True).stdout.strip()}

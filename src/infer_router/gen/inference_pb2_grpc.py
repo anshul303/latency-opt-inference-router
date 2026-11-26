@@ -26,7 +26,7 @@ if _version_not_supported:
 
 
 class WorkerStub:
-    """Runs on every machine in front of the local Ollama.
+    """Runs on every machine.
     """
 
     def __init__(self, channel):
@@ -39,6 +39,11 @@ class WorkerStub:
                 '/inference.v1.Worker/Generate',
                 request_serializer=infer__router_dot_gen_dot_inference__pb2.GenerateRequest.SerializeToString,
                 response_deserializer=infer__router_dot_gen_dot_inference__pb2.GenerateChunk.FromString,
+                _registered_method=True)
+        self.Embed = channel.unary_unary(
+                '/inference.v1.Worker/Embed',
+                request_serializer=infer__router_dot_gen_dot_inference__pb2.EmbedRequest.SerializeToString,
+                response_deserializer=infer__router_dot_gen_dot_inference__pb2.EmbedResponse.FromString,
                 _registered_method=True)
         self.GetStatus = channel.unary_unary(
                 '/inference.v1.Worker/GetStatus',
@@ -53,10 +58,16 @@ class WorkerStub:
 
 
 class WorkerServicer:
-    """Runs on every machine in front of the local Ollama.
+    """Runs on every machine.
     """
 
     def Generate(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def Embed(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -69,7 +80,7 @@ class WorkerServicer:
         raise NotImplementedError('Method not implemented!')
 
     def WatchStatus(self, request, context):
-        """Server-streaming telemetry: worker pushes snapshots every interval_ms.
+        """server push
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -82,6 +93,11 @@ def add_WorkerServicer_to_server(servicer, server):
                     servicer.Generate,
                     request_deserializer=infer__router_dot_gen_dot_inference__pb2.GenerateRequest.FromString,
                     response_serializer=infer__router_dot_gen_dot_inference__pb2.GenerateChunk.SerializeToString,
+            ),
+            'Embed': grpc.unary_unary_rpc_method_handler(
+                    servicer.Embed,
+                    request_deserializer=infer__router_dot_gen_dot_inference__pb2.EmbedRequest.FromString,
+                    response_serializer=infer__router_dot_gen_dot_inference__pb2.EmbedResponse.SerializeToString,
             ),
             'GetStatus': grpc.unary_unary_rpc_method_handler(
                     servicer.GetStatus,
@@ -102,7 +118,7 @@ def add_WorkerServicer_to_server(servicer, server):
 
  # This class is part of an EXPERIMENTAL API.
 class Worker:
-    """Runs on every machine in front of the local Ollama.
+    """Runs on every machine.
     """
 
     @staticmethod
@@ -122,6 +138,33 @@ class Worker:
             '/inference.v1.Worker/Generate',
             infer__router_dot_gen_dot_inference__pb2.GenerateRequest.SerializeToString,
             infer__router_dot_gen_dot_inference__pb2.GenerateChunk.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def Embed(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/inference.v1.Worker/Embed',
+            infer__router_dot_gen_dot_inference__pb2.EmbedRequest.SerializeToString,
+            infer__router_dot_gen_dot_inference__pb2.EmbedResponse.FromString,
             options,
             channel_credentials,
             insecure,
@@ -188,7 +231,7 @@ class Worker:
 
 
 class RouterStub:
-    """The single entry point clients talk to.
+    """The single entry point for clients.
     """
 
     def __init__(self, channel):
@@ -197,18 +240,41 @@ class RouterStub:
         Args:
             channel: A grpc.Channel.
         """
+        self.ListModels = channel.unary_unary(
+                '/inference.v1.Router/ListModels',
+                request_serializer=infer__router_dot_gen_dot_inference__pb2.ListModelsRequest.SerializeToString,
+                response_deserializer=infer__router_dot_gen_dot_inference__pb2.ModelList.FromString,
+                _registered_method=True)
         self.Generate = channel.unary_stream(
                 '/inference.v1.Router/Generate',
                 request_serializer=infer__router_dot_gen_dot_inference__pb2.GenerateRequest.SerializeToString,
                 response_deserializer=infer__router_dot_gen_dot_inference__pb2.GenerateChunk.FromString,
                 _registered_method=True)
+        self.Embed = channel.unary_unary(
+                '/inference.v1.Router/Embed',
+                request_serializer=infer__router_dot_gen_dot_inference__pb2.EmbedRequest.SerializeToString,
+                response_deserializer=infer__router_dot_gen_dot_inference__pb2.EmbedResponse.FromString,
+                _registered_method=True)
 
 
 class RouterServicer:
-    """The single entry point clients talk to.
+    """The single entry point for clients.
     """
 
+    def ListModels(self, request, context):
+        """like OpenAI GET /v1/models
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def Generate(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def Embed(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -217,10 +283,20 @@ class RouterServicer:
 
 def add_RouterServicer_to_server(servicer, server):
     rpc_method_handlers = {
+            'ListModels': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListModels,
+                    request_deserializer=infer__router_dot_gen_dot_inference__pb2.ListModelsRequest.FromString,
+                    response_serializer=infer__router_dot_gen_dot_inference__pb2.ModelList.SerializeToString,
+            ),
             'Generate': grpc.unary_stream_rpc_method_handler(
                     servicer.Generate,
                     request_deserializer=infer__router_dot_gen_dot_inference__pb2.GenerateRequest.FromString,
                     response_serializer=infer__router_dot_gen_dot_inference__pb2.GenerateChunk.SerializeToString,
+            ),
+            'Embed': grpc.unary_unary_rpc_method_handler(
+                    servicer.Embed,
+                    request_deserializer=infer__router_dot_gen_dot_inference__pb2.EmbedRequest.FromString,
+                    response_serializer=infer__router_dot_gen_dot_inference__pb2.EmbedResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -231,8 +307,35 @@ def add_RouterServicer_to_server(servicer, server):
 
  # This class is part of an EXPERIMENTAL API.
 class Router:
-    """The single entry point clients talk to.
+    """The single entry point for clients.
     """
+
+    @staticmethod
+    def ListModels(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/inference.v1.Router/ListModels',
+            infer__router_dot_gen_dot_inference__pb2.ListModelsRequest.SerializeToString,
+            infer__router_dot_gen_dot_inference__pb2.ModelList.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
 
     @staticmethod
     def Generate(request,
@@ -251,6 +354,33 @@ class Router:
             '/inference.v1.Router/Generate',
             infer__router_dot_gen_dot_inference__pb2.GenerateRequest.SerializeToString,
             infer__router_dot_gen_dot_inference__pb2.GenerateChunk.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def Embed(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/inference.v1.Router/Embed',
+            infer__router_dot_gen_dot_inference__pb2.EmbedRequest.SerializeToString,
+            infer__router_dot_gen_dot_inference__pb2.EmbedResponse.FromString,
             options,
             channel_credentials,
             insecure,

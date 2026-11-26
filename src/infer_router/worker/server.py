@@ -4,15 +4,15 @@ Responsibilities
   1. Start/stop a llama-server process per configured model, each with its
      tuned number of batch slots (from this machine's profile -- see
      bench/profile_node.py).
-  2. Serve Generate: route to that model's runner, wait for a batch slot,
-     stream tokens back as they are produced.
+  2. Serve Generate (chat, streamed) and Embed (vectors): find that model's
+     runner, wait for a batch slot, run it.
   3. Publish live telemetry per model (slots, active, queued, tok/s, state,
      exact VRAM footprint) and per node (total/used VRAM).
 
 Run:
-  uv run infer-worker --node-id gpu-4070 \
-      --model chat.small=qwen3-1.7b --model vision=qwen3-vl-2b \
-      --profile config/profiles/gpu-4070.json
+  uv run infer-worker --node-id gpu-4070 --profile config/profiles/gpu-4070.json \
+      --model qwen3-1.7b --model qwen3-vl-2b@2 --model qwen3-embedding-0.6b
+  (name@N sets N batch slots for that model)
 """
 
 from __future__ import annotations
@@ -34,23 +34,11 @@ from infer_router.worker.llama_backend import DEFAULT_LLAMA_SERVER, LlamaRunner,
 
 log = logging.getLogger("worker")
 
-TIER_BY_NAME = {"small": pb.TIER_SMALL, "medium": pb.TIER_MEDIUM, "large": pb.TIER_LARGE}
-TASK_BY_NAME = {"chat": pb.TASK_CHAT, "vision": pb.TASK_VISION}
-
-# (task, tier). Non-chat tasks use TIER_UNSPECIFIED.
-ModelKey = tuple[int, int]
-
-
-def normalize(task: int, tier: int) -> ModelKey:
-    task = task or pb.TASK_CHAT
-    return (task, tier if task == pb.TASK_CHAT else pb.TIER_UNSPECIFIED)
-
 
 class WorkerService(pb_grpc.WorkerServicer):
-    def __init__(self, node_id: str, runners: dict[ModelKey, LlamaRunner],
-                 probe: GpuProbe) -> None:
+    def __init__(self, node_id: str, runners: dict[str, LlamaRunner], probe: GpuProbe) -> None:
         self.node_id = node_id
-        self.runners = runners
+        self.runners = runners  # model id -> runner
         self.probe = probe
         self._mem = probe.sample([])
         self._proc_vram: dict[int, int] = {}
@@ -65,23 +53,17 @@ class WorkerService(pb_grpc.WorkerServicer):
             await asyncio.sleep(interval_s)
 
     def snapshot(self) -> pb.NodeStatus:
-        slots = []
-        for (task, tier), r in sorted(self.runners.items()):
-            slots.append(pb.ModelSlot(
-                task=task, tier=tier, model=r.spec.name, parallel=r.spec.parallel,
-                active=r.active, queued=r.queued, tokens_per_sec=r.ewma_tps,
-                state=r.state, vram_bytes=self._proc_vram.get(r.pid or -1, 0)))
         return pb.NodeStatus(
             node_id=self.node_id,
             accelerator=self._mem.accelerator,
             vram_total_bytes=self._mem.total_bytes,
             vram_used_bytes=self._mem.used_bytes,
-            active_requests=sum(s.active for s in slots),
-            queued_requests=sum(s.queued for s in slots),
-            max_concurrency=sum(s.parallel for s in slots),
-            models=slots,
-            models_loaded=[s.model for s in slots if s.state == "ready"],
-            ewma_tokens_per_sec=max((s.tokens_per_sec for s in slots), default=0.0),
+            models=[pb.ModelSlot(
+                model=name, kind=r.spec.kind, capabilities=r.spec.capabilities,
+                parallel=r.spec.parallel, active=r.active, queued=r.queued,
+                tokens_per_sec=r.ewma_tps, state=r.state,
+                vram_bytes=self._proc_vram.get(r.pid or -1, 0))
+                for name, r in sorted(self.runners.items())],
             timestamp_ms=int(time.time() * 1000),
         )
 
@@ -94,58 +76,85 @@ class WorkerService(pb_grpc.WorkerServicer):
             yield self.snapshot()
             await asyncio.sleep(interval)
 
+    # -------------------------------------------------------------------- helpers
+    async def _runner(self, model: str, kind: str, context) -> LlamaRunner:
+        r = self.runners.get(model)
+        if r is None:
+            await context.abort(grpc.StatusCode.NOT_FOUND, f"{self.node_id} does not run {model!r}")
+        if r.spec.kind != kind:
+            await context.abort(grpc.StatusCode.INVALID_ARGUMENT,
+                                f"{model!r} is a {r.spec.kind} model, not {kind}")
+        if r.state != "ready":
+            await context.abort(grpc.StatusCode.UNAVAILABLE, f"{model!r} is {r.state}")
+        return r
+
     # --------------------------------------------------------------- generation
     async def Generate(self, request, context):
         t_arrival = time.perf_counter()
-        key = normalize(request.task, request.tier)
-        runner = self.runners.get(key)
-        if runner is None or runner.state != "ready":
-            await context.abort(
-                grpc.StatusCode.FAILED_PRECONDITION,
-                f"{self.node_id} does not serve {pb.Task.Name(key[0])}/{pb.Tier.Name(key[1])}"
-                + (f" (state={runner.state})" if runner else ""))
+        runner = await self._runner(request.model, "chat", context)
+        if request.images and "vision" not in runner.spec.capabilities:
+            await context.abort(grpc.StatusCode.INVALID_ARGUMENT,
+                                f"{request.model!r} has no vision capability")
 
         # Wait for a batch slot. Cancellation while queued is safe: acquire()
         # decrements the queue counter in its own finally.
         await runner.acquire()
         t_slot = time.perf_counter()
-        ttft_ms = None
+        ttft_ms = ttfa_ms = None
         tokens = 0
         try:
             async for part in runner.generate(request.prompt, request.max_tokens or 256,
-                                              images=list(request.images)):
+                                              images=list(request.images), think=request.think):
+                if "done" in part:
+                    tokens = part["tokens"]
+                    continue
+                now_ms = (time.perf_counter() - t_arrival) * 1000
+                if ttft_ms is None:
+                    ttft_ms = now_ms
                 if "text" in part:
-                    if ttft_ms is None:
-                        ttft_ms = (time.perf_counter() - t_arrival) * 1000
+                    if ttfa_ms is None:
+                        ttfa_ms = now_ms
                     yield pb.GenerateChunk(text=part["text"])
                 else:
-                    tokens = part["tokens"]
+                    yield pb.GenerateChunk(reasoning=part["reasoning"])
         finally:
             runner.release()
 
         yield pb.GenerateChunk(done=True, metrics=pb.RequestMetrics(
-            node_id=self.node_id, model=runner.spec.name, tier=key[1], task=key[0],
+            node_id=self.node_id, model=request.model,
             queue_wait_ms=(t_slot - t_arrival) * 1000,
-            worker_ttft_ms=ttft_ms or 0.0,
+            worker_ttft_ms=ttft_ms or 0.0, worker_ttfa_ms=ttfa_ms or 0.0,
             worker_total_ms=(time.perf_counter() - t_arrival) * 1000,
             output_tokens=tokens))
 
+    async def Embed(self, request, context):
+        t_arrival = time.perf_counter()
+        runner = await self._runner(request.model, "embedding", context)
+        if not request.inputs:
+            await context.abort(grpc.StatusCode.INVALID_ARGUMENT, "no inputs")
+        await runner.acquire()
+        t_slot = time.perf_counter()
+        try:
+            vecs, _ = await runner.embed(list(request.inputs))
+        finally:
+            runner.release()
+        return pb.EmbedResponse(
+            embeddings=[pb.Embedding(values=v) for v in vecs],
+            metrics=pb.RequestMetrics(
+                node_id=self.node_id, model=request.model,
+                queue_wait_ms=(t_slot - t_arrival) * 1000,
+                worker_total_ms=(time.perf_counter() - t_arrival) * 1000))
 
-def parse_models(specs: list[str]) -> dict[ModelKey, tuple[str, int | None]]:
-    """Parse 'chat.small=qwen3-1.7b', 'chat.small=qwen3-1.7b@4' (4 batch slots) or
-    'vision=qwen3-vl-2b' -> {key: (catalog name, parallel or None)}."""
-    models = {}
+
+def parse_models(specs: list[str]) -> dict[str, int | None]:
+    """'qwen3-1.7b' or 'qwen3-1.7b@4' (4 batch slots) -> {model id: parallel or None}."""
+    out = {}
     for spec in specs:
-        key, _, name = spec.partition("=")
-        name, _, par = name.partition("@")
-        task_name, _, tier_name = key.partition(".")
-        task = TASK_BY_NAME.get(task_name)
-        tier = TIER_BY_NAME.get(tier_name, pb.TIER_UNSPECIFIED)
-        if not name or task is None or (task == pb.TASK_CHAT and tier_name not in TIER_BY_NAME):
-            raise SystemExit(f"bad --model {spec!r}; expected chat.small|chat.medium|"
-                             "chat.large=<catalog model> or vision=<catalog model>")
-        models[normalize(task, tier)] = (name, int(par) if par else None)
-    return models
+        name, _, par = spec.partition("@")
+        if not name or (par and not par.isdigit()):
+            raise SystemExit(f"bad --model {spec!r}; expected <catalog id> or <catalog id>@<slots>")
+        out[name] = int(par) if par else None
+    return out
 
 
 def load_profile(path: str | None) -> dict:
@@ -156,10 +165,9 @@ def load_profile(path: str | None) -> dict:
 
 
 async def serve(args: argparse.Namespace) -> None:
-    models = parse_models(args.model)
     profile = load_profile(args.profile)
-    runners: dict[ModelKey, LlamaRunner] = {}
-    for key, (name, par) in models.items():
+    runners: dict[str, LlamaRunner] = {}
+    for name, par in parse_models(args.model).items():
         prof = profile.get(name, {})
         # precedence: name@N  >  --parallel  >  profile sweet spot  >  2
         parallel = par or args.parallel or prof.get("parallel") or 2
@@ -167,8 +175,8 @@ async def serve(args: argparse.Namespace) -> None:
         src = ("@" if par else "flag" if args.parallel else
                "profile" if "parallel" in prof else "default")
         log.info("%s: parallel=%d (%s), ctx/slot=%d", name, parallel, src, ctx)
-        runners[key] = LlamaRunner(ModelSpec.from_catalog(name, parallel, ctx),
-                                   Path(args.llama_server))
+        runners[name] = LlamaRunner(ModelSpec.from_catalog(name, parallel, ctx),
+                                    Path(args.llama_server))
 
     probe = detect_probe()
     svc = WorkerService(args.node_id, runners, probe)
@@ -183,8 +191,8 @@ async def serve(args: argparse.Namespace) -> None:
         server.add_insecure_port(addr)
         await server.start()
         sampler = asyncio.create_task(svc.sampler_loop())
-        log.info("worker %s on %s | probe=%s | models=%s", args.node_id, addr, probe.name,
-                 {f"{pb.Task.Name(t)}/{pb.Tier.Name(r)}": n for (t, r), (n, _) in models.items()})
+        log.info("worker %s on %s | probe=%s | models=%s",
+                 args.node_id, addr, probe.name, list(runners))
         # SIGTERM/SIGINT -> graceful stop, so the finally below shuts down the
         # llama-server children instead of Python dying mid-flight.
         stop = asyncio.Event()
@@ -206,7 +214,7 @@ def main() -> None:
     p.add_argument("--host", default="0.0.0.0")
     p.add_argument("--port", type=int, default=50051)
     p.add_argument("--model", action="append", required=True,
-                   help="chat.<small|medium|large>=<catalog model> or vision=<model> (repeatable)")
+                   help="catalog id, optionally @<batch slots> (repeatable)")
     p.add_argument("--profile", help="config/profiles/<node>.json with per-model sweet spots")
     p.add_argument("--parallel", type=int, help="override batch slots for every model")
     p.add_argument("--ctx-per-slot", type=int, help="override context tokens per slot")

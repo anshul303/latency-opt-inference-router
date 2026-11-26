@@ -1,0 +1,278 @@
+{
+ "args": {
+  "model": "phi4-mini-reasoning",
+  "n": 12,
+  "budget": 3000,
+  "parallel": 2,
+  "arms": [
+   "default",
+   "card"
+  ]
+ },
+ "time": "2026-11-26 20:04",
+ "results": {
+  "default": {
+   "sampling": "llama-server defaults",
+   "answered": "12/12",
+   "ttfa_p50_ms": 12761.9,
+   "ttfa_max_ms": 24246.7,
+   "tokens_p50": 1102.0,
+   "ttft_p50_ms": 122.4,
+   "rows": [
+    {
+     "prompt": "A train leaves at 3:40 pm and the trip takes 2 h 35 min. When does it arrive?",
+     "answered": true,
+     "tokens": 2105,
+     "reasoning_chars": 5397,
+     "answer": "The train leaves at 3:40 pm and the trip takes 2 hours and 35 minutes. To determine the arrival time, we add the trip duration to the departure time step by step.\n\n1. **Add 2 hours to 3:40 pm:**\n   \\[",
+     "ttft_ms": 93.6,
+     "ttfa_ms": 24246.7,
+     "total_ms": 29840.9
+    },
+    {
+     "prompt": "What is 17 * 24?",
+     "answered": true,
+     "tokens": 958,
+     "reasoning_chars": 2312,
+     "answer": "To calculate 17 multiplied by 24, we can use the distributive property for easier computation:\n\n1. **Break down 24 into 20 + 4**:\n   \\[\n   17 \\times 24 = 17 \\times (20 + 4)\n   \\]\n   \n2. **Apply the di",
+     "ttft_ms": 93.1,
+     "ttfa_ms": 10137.1,
+     "total_ms": 12920.8
+    },
+    {
+     "prompt": "If 3 pencils cost 45 cents, how much do 7 pencils cost?",
+     "answered": true,
+     "tokens": 914,
+     "reasoning_chars": 2669,
+     "answer": "If 3 pencils cost 45 cents, the cost per pencil is calculated by dividing 45 cents by 3:  \n\\[\n\\frac{45 \\text{ cents}}{3} = 15 \\text{ cents per pencil}\n\\]  \nTo find the cost of 7 pencils, multiply the ",
+     "ttft_ms": 124.3,
+     "ttfa_ms": 11687.1,
+     "total_ms": 13348.4
+    },
+    {
+     "prompt": "Is 221 a prime number?",
+     "answered": true,
+     "tokens": 1029,
+     "reasoning_chars": 2707,
+     "answer": "To determine if 221 is a prime number, we check its divisibility by primes less than or equal to its square root (\u224814.86):\n\n1. **Not divisible by 2** (odd).\n2. **Not divisible by 3** (2 + 2 + 1 = 5, n",
+     "ttft_ms": 132.0,
+     "ttfa_ms": 11549.3,
+     "total_ms": 14562.7
+    },
+    {
+     "prompt": "A rectangle is 7 cm by 12 cm. What is its perimeter?",
+     "answered": true,
+     "tokens": 723,
+     "reasoning_chars": 2308,
+     "answer": "The perimeter of a rectangle is calculated using the formula \\( P = 2*(length + width) \\). Given the dimensions 7 cm and 12 cm:\n\n\\[\nP = 2*(7 \\, \\text{cm} + 12 \\, \\text{cm}) = 2*19 \\, \\text{cm} = 38 \\,",
+     "ttft_ms": 166.2,
+     "ttfa_ms": 8560.4,
+     "total_ms": 9917.5
+    },
+    {
+     "prompt": "Tom is twice as old as Ana. In 5 years their ages sum to 40. How old is Ana now?",
+     "answered": true,
+     "tokens": 654,
+     "reasoning_chars": 1223,
+     "answer": "Let \\( A \\) be Ana's current age. Since Tom is twice as old as Ana, Tom's current age is \\( 2A \\).\n\nIn 5 years, Ana's age will be \\( A + 5 \\) and Tom's age will be \\( 2A + 5 \\). The problem states tha",
+     "ttft_ms": 112.8,
+     "ttfa_ms": 5313.1,
+     "total_ms": 8838.3
+    },
+    {
+     "prompt": "How many minutes are there between 9:50 am and 1:15 pm?",
+     "answered": true,
+     "tokens": 1629,
+     "reasoning_chars": 3907,
+     "answer": "To determine the number of minutes between 9:50 am and 1:15 pm, we can break the problem into steps:\n\n1. **Convert the times to a 24-hour format**:\n   - 9:50 am remains 09:50.\n   - 1:15 pm converts to",
+     "ttft_ms": 117.8,
+     "ttfa_ms": 17463.0,
+     "total_ms": 22712.8
+    },
+    {
+     "prompt": "What is 15% of 260?",
+     "answered": true,
+     "tokens": 1175,
+     "reasoning_chars": 3215,
+     "answer": "To find 15% of 260, follow these steps:\n\n1. **Convert 15% to a decimal**:  \n   \\( 15\\% = \\frac{15}{100} = 0.15 \\).\n\n2. **Multiply the decimal by 260**:  \n   \\[\n   0.15 \\times 260 = 39\n   \\]\n\n**Verific",
+     "ttft_ms": 112.0,
+     "ttfa_ms": 13836.7,
+     "total_ms": 16818.5
+    },
+    {
+     "prompt": "Sort these numbers ascending: 42, 7, 19, 3, 88, 21.",
+     "answered": true,
+     "tokens": 1312,
+     "reasoning_chars": 3697,
+     "answer": "The numbers sorted in ascending order are: 3, 7, 19, 21, 42, 88.\n\n**Step-by-Step Explanation:**\n1. **Identify the smallest number:** 3.\n2. **Next smallest:** 7.\n3. **Next:** 19 (after 7).\n4. **Followe",
+     "ttft_ms": 147.6,
+     "ttfa_ms": 16382.9,
+     "total_ms": 18227.7
+    },
+    {
+     "prompt": "A shop sells a $80 jacket at 25% off. What is the sale price?",
+     "answered": true,
+     "tokens": 907,
+     "reasoning_chars": 2426,
+     "answer": "To find the sale price of an $80 jacket that is 25% off, we need to calculate the discount amount and subtract it from the original price.\n\n1. **Calculate 25% of $80**:\n   \\[\n   25\\% \\text{ of } 80 = ",
+     "ttft_ms": 128.3,
+     "ttfa_ms": 9665.2,
+     "total_ms": 12370.2
+    },
+    {
+     "prompt": "How many days are there in February 2028?",
+     "answered": true,
+     "tokens": 1277,
+     "reasoning_chars": 3922,
+     "answer": "To determine the number of days in February 2028, we first check if 2028 is a leap year. The rules for leap years are as follows:\n1. If a year is divisible by 4, it is a leap year.\n2. However, if the ",
+     "ttft_ms": 120.5,
+     "ttfa_ms": 14394.7,
+     "total_ms": 17669.8
+    },
+    {
+     "prompt": "What is the next number: 2, 6, 12, 20, 30, ?",
+     "answered": true,
+     "tokens": 1554,
+     "reasoning_chars": 3565,
+     "answer": "The given sequence is 2, 6, 12, 20, 30, ?. To determine the next number:\n\n1. **Differences between terms**:  \n   - First differences: \\(6 - 2 = 4\\), \\(12 - 6 = 6\\), \\(20 - 12 = 8\\), \\(30 - 20 = 10\\). ",
+     "ttft_ms": 131.5,
+     "ttfa_ms": 16099.8,
+     "total_ms": 20804.7
+    }
+   ]
+  },
+  "card": {
+   "sampling": {
+    "temperature": 0.8,
+    "top_p": 0.95
+   },
+   "answered": "11/12",
+   "ttfa_p50_ms": 10753.1,
+   "ttfa_max_ms": 18522.2,
+   "tokens_p50": 1015.0,
+   "ttft_p50_ms": 129.3,
+   "rows": [
+    {
+     "prompt": "A train leaves at 3:40 pm and the trip takes 2 h 35 min. When does it arrive?",
+     "answered": false,
+     "tokens": 3000,
+     "reasoning_chars": 9700,
+     "answer": "",
+     "ttft_ms": 187.3,
+     "ttfa_ms": null,
+     "total_ms": 44125.9
+    },
+    {
+     "prompt": "What is 17 * 24?",
+     "answered": true,
+     "tokens": 1032,
+     "reasoning_chars": 2490,
+     "answer": "To calculate \\(17 \\times 24\\), we can break it down into simpler parts:\n\n1. **Split 24 into 20 + 4**:\n   - \\(17 \\times 20 = 340\\)\n   - \\(17 \\times 4 = 68\\)\n\n2. **Add the results**:\n   - \\(340 + 68 = 4",
+     "ttft_ms": 186.6,
+     "ttfa_ms": 10753.1,
+     "total_ms": 14079.7
+    },
+    {
+     "prompt": "If 3 pencils cost 45 cents, how much do 7 pencils cost?",
+     "answered": true,
+     "tokens": 1351,
+     "reasoning_chars": 4415,
+     "answer": "If 3 pencils cost 45 cents, the cost per pencil is calculated by dividing the total cost by the number of pencils:  \n\\[\n\\frac{45 \\text{ cents}}{3} = 15 \\text{ cents per pencil}\n\\]  \nTo find the cost o",
+     "ttft_ms": 130.1,
+     "ttfa_ms": 18522.2,
+     "total_ms": 20154.5
+    },
+    {
+     "prompt": "Is 221 a prime number?",
+     "answered": true,
+     "tokens": 852,
+     "reasoning_chars": 2095,
+     "answer": "To determine if 221 is a prime number, we check divisibility by primes \u2264 \u221a221 \u2248 14.86. The primes to test are 2, 3, 5, 7, 11, and 13.\n\n- **2**: 221 is odd, so not divisible by 2.\n- **3**: Sum of digit",
+     "ttft_ms": 149.7,
+     "ttfa_ms": 10418.3,
+     "total_ms": 13295.5
+    },
+    {
+     "prompt": "A rectangle is 7 cm by 12 cm. What is its perimeter?",
+     "answered": true,
+     "tokens": 717,
+     "reasoning_chars": 2261,
+     "answer": "The perimeter of a rectangle is calculated using the formula \\( P = 2 \\times (\\text{length} + \\text{width}) \\). Given the dimensions of 7 cm and 12 cm:\n\n\\[\nP = 2 \\times (12 \\, \\text{cm} + 7 \\, \\text{c",
+     "ttft_ms": 204.2,
+     "ttfa_ms": 8418.3,
+     "total_ms": 9923.9
+    },
+    {
+     "prompt": "Tom is twice as old as Ana. In 5 years their ages sum to 40. How old is Ana now?",
+     "answered": true,
+     "tokens": 1115,
+     "reasoning_chars": 2994,
+     "answer": "Let \\( A \\) be Ana's current age. Since Tom is twice as old as Ana, Tom's current age is \\( 2A \\).\n\nIn 5 years, Ana's age will be \\( A + 5 \\) and Tom's age will be \\( 2A + 5 \\). The sum of their ages ",
+     "ttft_ms": 117.5,
+     "ttfa_ms": 12490.2,
+     "total_ms": 15306.3
+    },
+    {
+     "prompt": "How many minutes are there between 9:50 am and 1:15 pm?",
+     "answered": true,
+     "tokens": 998,
+     "reasoning_chars": 2546,
+     "answer": "To determine the number of minutes between 9:50 am and 1:15 pm:\n\n1. **Convert the times to a 24-hour format**:\n   - 9:50 am = 09:50\n   - 1:15 pm = 13:15\n\n2. **Calculate the total time difference**:\n  ",
+     "ttft_ms": 113.4,
+     "ttfa_ms": 11205.1,
+     "total_ms": 13882.4
+    },
+    {
+     "prompt": "What is 15% of 260?",
+     "answered": true,
+     "tokens": 819,
+     "reasoning_chars": 1860,
+     "answer": "To find 15% of 260, convert the percentage to a decimal by dividing by 100:  \n15% = 0.15.  \n\nMultiply this decimal by 260:  \n\\[\n0.15 \\times 260 = 39.\n\\]  \n\n**Verification Methods:**  \n1. **Split the n",
+     "ttft_ms": 128.5,
+     "ttfa_ms": 8962.6,
+     "total_ms": 11345.5
+    },
+    {
+     "prompt": "Sort these numbers ascending: 42, 7, 19, 3, 88, 21.",
+     "answered": true,
+     "tokens": 876,
+     "reasoning_chars": 2190,
+     "answer": "The numbers sorted in ascending order are: 3, 7, 19, 21, 42, 88.\n\n**Step-by-Step Explanation:**\n1. **Identify the smallest number:** 3.\n2. **Next smallest from remaining (42, 7, 19, 88, 21):** 7.\n3. *",
+     "ttft_ms": 118.4,
+     "ttfa_ms": 9541.2,
+     "total_ms": 12079.8
+    },
+    {
+     "prompt": "A shop sells a $80 jacket at 25% off. What is the sale price?",
+     "answered": true,
+     "tokens": 1215,
+     "reasoning_chars": 3825,
+     "answer": "The jacket is originally priced at $80 with a 25% discount. To find the sale price:\n\n1. **Calculate the discount amount**:  \n   \\( 25\\% \\times 80 = 0.25 \\times 80 = 20 \\).  \n   The discount is $20.\n\n2",
+     "ttft_ms": 117.8,
+     "ttfa_ms": 14928.9,
+     "total_ms": 16916.0
+    },
+    {
+     "prompt": "How many days are there in February 2028?",
+     "answered": true,
+     "tokens": 885,
+     "reasoning_chars": 2588,
+     "answer": "To determine the number of days in February 2028, we first check if 2028 is a leap year. The rules for leap years are:  \n1. A year is divisible by 4.  \n2. If the year is divisible by 100, it must also",
+     "ttft_ms": 117.8,
+     "ttfa_ms": 9992.8,
+     "total_ms": 12418.3
+    },
+    {
+     "prompt": "What is the next number: 2, 6, 12, 20, 30, ?",
+     "answered": true,
+     "tokens": 1418,
+     "reasoning_chars": 3428,
+     "answer": "The given sequence is 2, 6, 12, 20, 30, and we need to determine the next number. \n\n**Analysis:**\n1. **Differences between consecutive terms:**  \n   - \\(6 - 2 = 4\\)  \n   - \\(12 - 6 = 6\\)  \n   - \\(20 -",
+     "ttft_ms": 133.8,
+     "ttfa_ms": 13661.0,
+     "total_ms": 18015.0
+    }
+   ]
+  }
+ }
+}

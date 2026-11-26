@@ -1,8 +1,10 @@
 # CLAUDE.md
 
 Latency-optimized inference router for a small, mixed-hardware local LLM cluster.
-A gRPC **router** sends each request to a **worker** node. Each worker runs one
-`llama-server` (llama.cpp) process per model, with continuous batching.
+The **client picks the model** (by catalog id; `Router.ListModels` is the `/v1/models`
+equivalent). The gRPC **router** picks which **replica** of that model serves it. Each worker
+runs one `llama-server` (llama.cpp) process per model, with continuous batching.
+Model kinds: chat (optionally vision, thinking-hybrid, thinking-always) and embedding.
 
 ## Ground rules
 - **Every number must come from a script in this repo**, with its raw output kept
@@ -19,10 +21,11 @@ proto/inference.proto        gRPC contract (Worker + Router services). Regenerat
 src/infer_router/gen/        generated stubs; do not edit
 src/infer_router/worker/     server.py (gRPC + telemetry), llama_backend.py (llama-server per model),
                              gpu_probe.py (NVML / Apple unified memory / RAM)
-src/infer_router/router/     server.py (proxy + retry), policy.py (round_robin|least_loaded|smart),
-                             classifier.py (prompt -> tier heuristic), telemetry.py (WatchStatus streams)
+src/infer_router/router/     server.py (ListModels, Generate/Embed proxy + retry),
+                             policy.py (round_robin|least_loaded|smart), telemetry.py (WatchStatus streams)
 bench/                       loadgen.py (closed/open loop), workload.py (seeded request mixes),
-                             profile_node.py (batch-size sweet spots), compare_policies.py (M3)
+                             profile_node.py (batch-size sweet spots), compare_policies.py (M3),
+                             thinking.py (TTFT vs TTFA, sampling)
 config/models.json           model catalog: pinned GGUF files (HF repo + filename)
 config/profiles/<node>.json  per-machine sweet spots produced by profile_node.py
 scripts/                     install_llamacpp.sh (pinned b12774), fetch_models.py, local_cluster.sh
@@ -33,16 +36,18 @@ omega-design-system/         design system for the dashboard (tokens, guidelines
 ```bash
 uv sync                                   # deps (Python 3.12)
 ./scripts/install_llamacpp.sh             # pinned llama.cpp build -> ~/.local/share/infer-router
-uv run python scripts/fetch_models.py qwen3-1.7b gemma3-4b qwen3-vl-2b
-uv run pytest -q tests                    # policy + classifier unit tests (no GPU needed)
+uv run python scripts/fetch_models.py qwen3-1.7b qwen3-vl-2b qwen3-embedding-0.6b
+uv run pytest -q tests                    # policy + think-splitter unit tests (no GPU needed)
 
 uv run infer-worker --node-id gpu-4070 --profile config/profiles/gpu-4070.json \
-    --model chat.small=qwen3-1.7b --model vision=qwen3-vl-2b     # name@N overrides batch slots
+    --model qwen3-1.7b --model qwen3-vl-2b@1 --model qwen3-embedding-0.6b   # @N = batch slots
+uv run python scripts/smoke_tasks.py      # via router: ListModels + every capability + error paths
 uv run infer-router --policy smart --worker localhost:50051 --worker <tailscale-ip>:50051
 
 uv run python bench/profile_node.py --node-id <id> --models <names...>   # add --rescore to re-pick
 uv run python bench/loadgen.py --service router --target localhost:50050 --users 16 \
-    --tier auto --workload bench/workloads/mixed.jsonl
+    --model qwen3-1.7b --workload bench/workloads/mixed.jsonl   # or --model-map easy=...,hard=...
+                                          # --think (hybrid models), --embed N (embedding models)
 ./scripts/local_cluster.sh [stop]         # 2 unequal workers on one GPU (rehearsal only)
 ```
 
@@ -61,14 +66,21 @@ uv run python bench/loadgen.py --service router --target localhost:50050 --users
   so a dead worker never leaves `llama-server` processes holding the GPU.
 
 ## Known limitations
-- `classifier.py` is a keyword heuristic: **43% accuracy** on the naturally worded holdout
-  (`bench/workloads/holdout.jsonl`); it under-routes hard prompts. The synthetic workload
-  scores 100% only because it was built with the same keywords. Don't tune on the holdout.
+- Thinking models: first *answer* token takes ~10 s (vs ~0.1 s TTFT) and ~1 in 12 requests
+  never answers within 3000 tokens (reasoning loops). Model-card sampling did not measurably
+  change that (`results/thinking/NOTES.md`). Report TTFA, not just TTFT, for these.
+- No model is ever silently substituted: unknown model -> NOT_FOUND, no ready replica ->
+  UNAVAILABLE, wrong kind/capability -> INVALID_ARGUMENT.
 - Local multi-worker runs share one GPU. They are rehearsals, not cluster results.
 
 ## Gotchas
 - `pkill -f infer-worker` also matches the shell running it; use `pkill -f "[b]in/infer-worker"`.
-- Qwen3 is a thinking model; we pass `chat_template_kwargs.enable_thinking=false`.
+- Qwen3 is hybrid: `enable_thinking` follows the request's `think` flag (default off).
+  llama.cpp splits reasoning into `reasoning_content` for most templates; for others (phi4-mini-
+  reasoning) `<think>` arrives in `content` and `ThinkSplitter` separates it. Never run the
+  splitter over content that llama.cpp already parsed: it will label the answer as reasoning.
+- Several models on one 8 GB GPU OOM quickly (qwen3-1.7b + qwen3-vl-2b + phi4 + an embedder
+  did not fit at 2048 ctx). Check VRAM before adding models.
 - The KV cache costs ~448 MiB per slot at 4096 ctx for qwen3-1.7b. Watch the VRAM sum
   when putting several models on one node.
 

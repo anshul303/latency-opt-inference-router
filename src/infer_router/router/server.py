@@ -1,17 +1,22 @@
 """Router: the single gRPC entry point for clients.
 
-Per request:
-  1. classify   prompt -> tier (unless the client pinned one)        [microseconds]
-  2. filter     nodes that serve (task, tier), with tier fallback    [microseconds]
-  3. choose     node via policy, reading cached telemetry only       [microseconds]
-  4. proxy      stream the worker's tokens straight back to the client
+The client picks the model (ListModels shows what exists, like GET /v1/models).
+Per request the router:
+  1. finds ready replicas of that model, from cached telemetry      [microseconds]
+  2. picks one with the policy                                       [microseconds]
+  3. proxies: streams tokens (Generate) or returns vectors (Embed)
 
-Steps 1-3 are timed as `routing_ms` and returned in the final chunk's
-metrics, so every request carries proof of the routing overhead.
+Steps 1-2 are timed as `routing_ms` and returned in the response metrics, so
+every request carries proof of the routing overhead.
 
-If a worker fails *before* sending any token, we retry once on another node.
+Errors are explicit, never silent substitutions:
+  NOT_FOUND         no node has ever reported this model
+  UNAVAILABLE       the model exists but no replica is ready right now
+  INVALID_ARGUMENT  wrong kind (embedding model for chat, images to a non-vision model)
+
+If a replica fails *before* sending anything, we retry once on another one.
 After the first token we can't retry transparently (the client already has
-partial output), so we surface the error.
+partial output), so the error is surfaced.
 
 Run:  uv run infer-router --port 50050 --policy smart \
           --worker localhost:50051 --worker 100.x.y.z:50051 ...
@@ -28,13 +33,16 @@ import grpc
 
 from infer_router.gen import inference_pb2 as pb
 from infer_router.gen import inference_pb2_grpc as pb_grpc
-from infer_router.router.classifier import classify
 from infer_router.router.policy import POLICIES, NodeView, Policy, candidates
-from infer_router.router.telemetry import NodeTracker
+from infer_router.router.telemetry import NodeState, NodeTracker
 
 log = logging.getLogger("router")
 
-RETRYABLE = {grpc.StatusCode.UNAVAILABLE, grpc.StatusCode.FAILED_PRECONDITION}
+RETRYABLE = {grpc.StatusCode.UNAVAILABLE, grpc.StatusCode.NOT_FOUND}
+
+
+def approx_tokens(texts) -> int:
+    return max(1, sum(len(t) for t in texts) // 4)  # ~4 chars/token for English
 
 
 class RouterService(pb_grpc.RouterServicer):
@@ -43,52 +51,85 @@ class RouterService(pb_grpc.RouterServicer):
         self.policy = policy
         self.log_decisions = log_decisions
 
-    def decide(self, request: pb.GenerateRequest, exclude: set[str]):
-        """Pure in-memory decision. Returns (node_state, model, task, tier, reasons)."""
-        task = request.task or pb.TASK_CHAT
-        reasons: tuple[str, ...] = ()
-        if task == pb.TASK_CHAT:
-            if request.tier:
-                tier = request.tier
-                reasons = ("client-pinned",)
-            else:
-                c = classify(request.prompt, request.max_tokens or 256)
-                tier, reasons = c.tier, (f"score={c.score}", *c.reasons)
-        else:
-            tier = pb.TIER_UNSPECIFIED
+    # ------------------------------------------------------------------ catalog
+    def model_index(self) -> dict[str, dict]:
+        """Aggregate per-model info across healthy nodes (any state)."""
+        out: dict[str, dict] = {}
+        for n in self.tracker.healthy():
+            for s in n.status.models:
+                m = out.setdefault(s.model, {"kind": s.kind, "caps": list(s.capabilities),
+                                             "replicas": 0, "nodes": [], "slots": 0,
+                                             "active": 0, "queued": 0})
+                if s.state == "ready":
+                    m["replicas"] += 1
+                    m["nodes"].append(n.node_id)
+                    m["slots"] += s.parallel
+                    m["active"] += s.active
+                    m["queued"] += s.queued
+        return out
 
+    async def ListModels(self, request, context):
+        return pb.ModelList(models=[
+            pb.ModelInfo(id=k, kind=v["kind"], capabilities=v["caps"], replicas=v["replicas"],
+                         nodes=sorted(v["nodes"]), total_slots=v["slots"],
+                         active=v["active"], queued=v["queued"])
+            for k, v in sorted(self.model_index().items())])
+
+    # ----------------------------------------------------------------- decision
+    def decide(self, model: str, work_tokens: int, exclude: set[str]):
+        """Pure in-memory decision -> (node or None, slot or None)."""
         healthy = [n for n in self.tracker.healthy() if n.addr not in exclude]
         views = [NodeView(n.addr, n.status, n.inflight) for n in healthy]
-        used_tier, cands = candidates(views, task, tier)
+        cands = candidates(views, model)
         if not cands:
-            return None, None, task, tier, reasons
-        view, slot = self.policy.choose(cands, request.max_tokens or 256)
-        return self.tracker.nodes[view.key], slot.model, task, used_tier, reasons
+            return None, None
+        view, slot = self.policy.choose(cands, work_tokens)
+        return self.tracker.nodes[view.key], slot
 
+    async def _no_replica(self, model: str, kind: str, context) -> None:
+        info = self.model_index().get(model)
+        if info is None:
+            await context.abort(grpc.StatusCode.NOT_FOUND,
+                                f"unknown model {model!r}; see ListModels")
+        if info["kind"] != kind:
+            await context.abort(grpc.StatusCode.INVALID_ARGUMENT,
+                                f"{model!r} is a {info['kind']} model, not {kind}")
+        await context.abort(grpc.StatusCode.UNAVAILABLE, f"no ready replica of {model!r}")
+
+    def _check_kind(self, model: str, kind: str) -> str | None:
+        info = self.model_index().get(model)
+        if info and info["kind"] != kind:
+            return f"{model!r} is a {info['kind']} model, not {kind}"
+        return None
+
+    def _log(self, rid: str, node: NodeState, model: str, routing_ms: float) -> None:
+        if self.log_decisions:
+            log.info("%s -> %s [%s] %.3fms", rid or "-", node.node_id, model, routing_ms)
+
+    # --------------------------------------------------------------- generation
     async def Generate(self, request, context):
+        if not request.model:
+            await context.abort(grpc.StatusCode.INVALID_ARGUMENT, "model is required")
+        if err := self._check_kind(request.model, "chat"):
+            await context.abort(grpc.StatusCode.INVALID_ARGUMENT, err)
+        info = self.model_index().get(request.model)
+        if request.images and info and "vision" not in info["caps"]:
+            await context.abort(grpc.StatusCode.INVALID_ARGUMENT,
+                                f"{request.model!r} has no vision capability")
+
         exclude: set[str] = set()
         for attempt in range(2):
             t0 = time.perf_counter()
-            node, model, task, tier, reasons = self.decide(request, exclude)
+            node, slot = self.decide(request.model, request.max_tokens or 256, exclude)
             routing_ms = (time.perf_counter() - t0) * 1000
-
             if node is None:
-                await context.abort(
-                    grpc.StatusCode.UNAVAILABLE,
-                    f"no healthy node serves {pb.Task.Name(task)}/{pb.Tier.Name(tier)}",
-                )
-            if self.log_decisions:
-                log.info("%s -> %s [%s %s] %.3fms %s", request.request_id or "-", node.node_id,
-                         model, pb.Tier.Name(tier), routing_ms, " ".join(reasons))
+                await self._no_replica(request.model, "chat", context)
+            self._log(request.request_id, node, request.model, routing_ms)
 
-            fwd = pb.GenerateRequest()
-            fwd.CopyFrom(request)
-            fwd.task, fwd.tier = task, tier
-
-            node.inflight[model] = node.inflight.get(model, 0) + 1
+            node.inflight[request.model] = node.inflight.get(request.model, 0) + 1
             sent_any = False
             try:
-                async for chunk in node.stub.Generate(fwd):
+                async for chunk in node.stub.Generate(request):
                     if chunk.done:
                         chunk.metrics.routing_ms = routing_ms
                     sent_any = True
@@ -102,7 +143,35 @@ class RouterService(pb_grpc.RouterServicer):
                 self.tracker.mark_failed(node)
                 exclude.add(node.addr)
             finally:
-                node.inflight[model] -= 1
+                node.inflight[request.model] -= 1
+
+    async def Embed(self, request, context):
+        if not request.model:
+            await context.abort(grpc.StatusCode.INVALID_ARGUMENT, "model is required")
+        if err := self._check_kind(request.model, "embedding"):
+            await context.abort(grpc.StatusCode.INVALID_ARGUMENT, err)
+        work = approx_tokens(request.inputs)
+        exclude: set[str] = set()
+        for attempt in range(2):
+            t0 = time.perf_counter()
+            node, slot = self.decide(request.model, work, exclude)
+            routing_ms = (time.perf_counter() - t0) * 1000
+            if node is None:
+                await self._no_replica(request.model, "embedding", context)
+            self._log(request.request_id, node, request.model, routing_ms)
+
+            node.inflight[request.model] = node.inflight.get(request.model, 0) + 1
+            try:
+                resp = await node.stub.Embed(request)
+                resp.metrics.routing_ms = routing_ms
+                return resp
+            except grpc.aio.AioRpcError as e:
+                if e.code() not in RETRYABLE or attempt == 1:
+                    await context.abort(e.code(), f"{node.node_id}: {e.details()}")
+                self.tracker.mark_failed(node)
+                exclude.add(node.addr)
+            finally:
+                node.inflight[request.model] -= 1
 
 
 async def serve(args: argparse.Namespace) -> None:

@@ -11,6 +11,12 @@ Why one process per model (vs Ollama's single daemon juggling models):
   * Every model process has its own PID, so NVML reports its exact VRAM.
   * Swapping models (dynamic placement) = stop one process, start another.
 
+Two kinds of model:
+  chat       /v1/chat/completions, streamed. Thinking models put their
+             reasoning in `reasoning_content` (--reasoning-format deepseek),
+             separate from the answer in `content`.
+  embedding  /v1/embeddings (--embeddings). Not streamed: texts in, vectors out.
+
 Each runner owns a semaphore sized to its slot count, so requests beyond N
 wait in *our* queue (visible to the router) rather than inside llama-server.
 """
@@ -62,25 +68,89 @@ def free_port() -> int:
         return s.getsockname()[1]
 
 
+class ThinkSplitter:
+    """Streaming splitter for answers of the form  [<think>] reasoning </think> answer.
+
+    Text before </think> is reasoning, text after is the answer. The opening
+    tag is optional (several templates put it in the prompt, so the model only
+    emits the closing one). Tags can be split across stream chunks, so we hold
+    back any tail that could be the start of a tag.
+    """
+    OPEN, CLOSE = "<think>", "</think>"
+
+    def __init__(self) -> None:
+        self.in_answer = False
+        self.buf = ""
+
+    def feed(self, s: str) -> list[dict]:
+        if self.in_answer:
+            return [{"text": s}]
+        self.buf += s
+        out = []
+        if self.buf.lstrip().startswith(self.OPEN):
+            self.buf = self.buf.lstrip()[len(self.OPEN):]
+        i = self.buf.find(self.CLOSE)
+        if i >= 0:
+            reasoning, answer = self.buf[:i], self.buf[i + len(self.CLOSE):].lstrip("\n")
+            self.in_answer, self.buf = True, ""
+            if reasoning:
+                out.append({"reasoning": reasoning})
+            if answer:
+                out.append({"text": answer})
+            return out
+        # keep a possible partial tag ("</thi") for the next chunk
+        keep = max((k for k in range(1, len(self.CLOSE)) if self.buf.endswith(self.CLOSE[:k])),
+                   default=0)
+        if len(self.buf) - keep > 0 and not self.OPEN.startswith(self.buf.lstrip()):
+            out.append({"reasoning": self.buf[:len(self.buf) - keep]})
+            self.buf = self.buf[len(self.buf) - keep:]
+        return out
+
+    def flush(self) -> list[dict]:
+        # Stream ended without </think>: everything was reasoning (budget ran out).
+        out = [{"reasoning": self.buf}] if self.buf and not self.in_answer else []
+        self.buf = ""
+        return out
+
+
 @dataclass
 class ModelSpec:
-    name: str              # catalog name, e.g. "qwen3-1.7b"
+    name: str              # catalog id, e.g. "qwen3-1.7b"
     path: Path
     mmproj: Path | None
-    thinking: bool
+    kind: str              # "chat" | "embedding"
+    thinking: str | None   # None | "hybrid" | "always"
+    sampling: dict         # model card's recommended sampling params
+    sampling_think: dict   # hybrid models with think=True (empty -> use sampling)
     parallel: int          # batch slots
     ctx_per_slot: int      # context tokens available to each request
+
+    @property
+    def capabilities(self) -> list[str]:
+        if self.kind == "embedding":
+            return ["embedding"]
+        caps = ["chat"]
+        if self.mmproj:
+            caps.append("vision")
+        if self.thinking:
+            caps.append(f"thinking-{self.thinking}")
+        return caps
 
     @classmethod
     def from_catalog(cls, name: str, parallel: int, ctx_per_slot: int,
                      models_dir: Path = DEFAULT_MODELS_DIR) -> ModelSpec:
-        spec = load_catalog()[name]
+        catalog = load_catalog()
+        if name not in catalog:
+            raise SystemExit(f"unknown model {name!r}; catalog has {sorted(catalog)}")
+        spec = catalog[name]
         d = models_dir / spec["repo"].replace("/", "__")
         path = d / spec["file"]
         if not path.exists():
             raise SystemExit(f"missing {path}; run: uv run python scripts/fetch_models.py {name}")
         mm = d / spec["mmproj"] if "mmproj" in spec else None
-        return cls(name, path, mm, bool(spec.get("thinking")), parallel, ctx_per_slot)
+        return cls(name, path, mm, spec.get("kind", "chat"), spec.get("thinking"),
+                   spec.get("sampling", {}), spec.get("sampling_think", {}),
+                   parallel, ctx_per_slot)
 
 
 class LlamaRunner:
@@ -112,8 +182,15 @@ class LlamaRunner:
                "--n-gpu-layers", "999",            # everything on GPU
                "--parallel", str(s.parallel),      # batch slots
                "--ctx-size", str(s.ctx_per_slot * s.parallel),  # total KV, split per slot
-               "--jinja",                          # model's own chat template
                "--metrics", "--slots", "--no-webui"]
+        if s.kind == "embedding":
+            # Embedding inputs are processed in one non-causal pass, so a whole
+            # input must fit in a micro-batch.
+            cmd += ["--embeddings", "--batch-size", str(s.ctx_per_slot),
+                    "--ubatch-size", str(s.ctx_per_slot)]
+        else:
+            cmd += ["--jinja",                            # model's own chat template
+                    "--reasoning-format", "deepseek"]     # thinking -> reasoning_content
         if s.mmproj:
             cmd += ["--mmproj", str(s.mmproj)]
         return cmd
@@ -137,14 +214,17 @@ class LlamaRunner:
             await asyncio.sleep(0.2)
         else:
             raise TimeoutError(f"{self.spec.name} not healthy after {timeout_s}s; see {log_path}")
-        # One real token: absorbs first-pass GPU setup (cold start we measured).
-        async for _ in self.generate("hi", 1):
-            pass
+        # One real request: absorbs first-pass GPU setup (the cold start we measured).
+        if self.spec.kind == "embedding":
+            await self.embed(["warm up"])
+        else:
+            async for _ in self.generate("hi", 1):
+                pass
         self.load_ms = (time.perf_counter() - t0) * 1000
         self.state = "ready"
-        log.info("%s ready on :%d (pid %d, parallel=%d, ctx/slot=%d) in %.1fs",
-                 self.spec.name, self.port, self.pid, self.spec.parallel,
-                 self.spec.ctx_per_slot, self.load_ms / 1000)
+        log.info("%s ready on :%d (pid %d, %s, parallel=%d, ctx/slot=%d) in %.1fs",
+                 self.spec.name, self.port, self.pid, ",".join(self.spec.capabilities),
+                 self.spec.parallel, self.spec.ctx_per_slot, self.load_ms / 1000)
 
     async def stop(self) -> None:
         self.state = "stopped"
@@ -158,9 +238,14 @@ class LlamaRunner:
             self._log_file.close()
         await self._http.aclose()
 
-    async def generate(self, prompt: str, max_tokens: int,
-                       images: list[bytes] | None = None) -> AsyncIterator[dict]:
-        """Yields {"text": str} chunks, then {"done": True, "tokens": int, "tps": float}."""
+    def _update_tps(self, tps: float) -> None:
+        if tps > 0:
+            self.ewma_tps = tps if self.ewma_tps == 0 else (
+                EWMA_ALPHA * tps + (1 - EWMA_ALPHA) * self.ewma_tps)
+
+    async def generate(self, prompt: str, max_tokens: int, images: list[bytes] | None = None,
+                       think: bool = False) -> AsyncIterator[dict]:
+        """Yields {"text": s} / {"reasoning": s} chunks, then {"done": True, "tokens", "tps"}."""
         content: str | list = prompt
         if images:
             content = [{"type": "text", "text": prompt}] + [
@@ -169,9 +254,21 @@ class LlamaRunner:
                 for b in images]
         body = {"messages": [{"role": "user", "content": content}],
                 "max_tokens": max_tokens, "stream": True}
-        if self.spec.thinking:
-            # Qwen3's template honours enable_thinking=False -> no hidden <think> phase.
-            body["chat_template_kwargs"] = {"enable_thinking": False}
+        # Model-card sampling. Thinking models are sensitive to this: with
+        # llama-server's generic defaults qwen3-1.7b re-checked the same sum
+        # until it hit the token limit (see results/thinking/).
+        think = think and self.spec.thinking == "hybrid"
+        body.update((think and self.spec.sampling_think) or self.spec.sampling)
+        if self.spec.thinking == "hybrid":
+            # Qwen3's template switches its <think> phase on/off per request.
+            body["chat_template_kwargs"] = {"enable_thinking": think}
+        # Some templates aren't recognised by llama.cpp's reasoning parser, so
+        # the <think> block arrives inside `content`. Split it ourselves so
+        # reasoning vs answer (and therefore TTFA) is right for every model.
+        # Only when this request can think at all, and only until llama.cpp
+        # shows it parsed the reasoning itself (then `content` is pure answer --
+        # running the splitter over it would mislabel the answer as reasoning).
+        split = ThinkSplitter() if (think or self.spec.thinking == "always") else None
 
         tokens, tps = 0, 0.0
         async with self._http.stream("POST", "/v1/chat/completions", json=body) as r:
@@ -185,17 +282,37 @@ class LlamaRunner:
                     break
                 d = json.loads(data)
                 for ch in d.get("choices", []):
-                    text = (ch.get("delta") or {}).get("content")
-                    if text:
-                        yield {"text": text}
+                    delta = ch.get("delta") or {}
+                    if delta.get("reasoning_content"):
+                        split = None  # llama.cpp is separating them for us
+                        yield {"reasoning": delta["reasoning_content"]}
+                    if delta.get("content"):
+                        if split is None:
+                            yield {"text": delta["content"]}
+                        else:
+                            for part in split.feed(delta["content"]):
+                                yield part
                 t = d.get("timings")
                 if t:  # final chunk carries server-side timings
                     tokens = int(t.get("predicted_n", 0))
                     tps = float(t.get("predicted_per_second", 0.0))
-        if tokens and tps:
-            self.ewma_tps = tps if self.ewma_tps == 0 else (
-                EWMA_ALPHA * tps + (1 - EWMA_ALPHA) * self.ewma_tps)
+        if split is not None:
+            for part in split.flush():
+                yield part
+        self._update_tps(tps)
         yield {"done": True, "tokens": tokens, "tps": tps}
+
+    async def embed(self, inputs: list[str]) -> tuple[list[list[float]], int]:
+        """Returns (vectors, prompt tokens processed)."""
+        t0 = time.perf_counter()
+        r = await self._http.post("/v1/embeddings", json={"input": inputs, "model": self.spec.name})
+        if r.status_code != 200:
+            raise RuntimeError(f"llama-server {r.status_code}: {r.text[:300]!r}")
+        d = r.json()
+        vecs = [x["embedding"] for x in sorted(d["data"], key=lambda x: x["index"])]
+        n_tok = int((d.get("usage") or {}).get("prompt_tokens", 0))
+        self._update_tps(n_tok / max(time.perf_counter() - t0, 1e-6))
+        return vecs, n_tok
 
     async def acquire(self) -> None:
         self.queued += 1

@@ -24,31 +24,39 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n infer_router/gen/inference.proto\x12\x0cinference.v1\"\xcb\x01\n\tModelSlot\x12 \n\x04task\x18\x01 \x01(\x0e\x32\x12.inference.v1.Task\x12 \n\x04tier\x18\x02 \x01(\x0e\x32\x12.inference.v1.Tier\x12\r\n\x05model\x18\x03 \x01(\t\x12\x10\n\x08parallel\x18\x04 \x01(\x05\x12\x0e\n\x06\x61\x63tive\x18\x05 \x01(\x05\x12\x0e\n\x06queued\x18\x06 \x01(\x05\x12\x16\n\x0etokens_per_sec\x18\x07 \x01(\x01\x12\r\n\x05state\x18\x08 \x01(\t\x12\x12\n\nvram_bytes\x18\t \x01(\x04\"\x9d\x01\n\x0fGenerateRequest\x12\x12\n\nrequest_id\x18\x01 \x01(\t\x12\x0e\n\x06prompt\x18\x02 \x01(\t\x12\x12\n\nmax_tokens\x18\x03 \x01(\x05\x12 \n\x04tier\x18\x04 \x01(\x0e\x32\x12.inference.v1.Tier\x12 \n\x04task\x18\x05 \x01(\x0e\x32\x12.inference.v1.Task\x12\x0e\n\x06images\x18\x06 \x03(\x0c\"Z\n\rGenerateChunk\x12\x0c\n\x04text\x18\x01 \x01(\t\x12\x0c\n\x04\x64one\x18\x02 \x01(\x08\x12-\n\x07metrics\x18\x03 \x01(\x0b\x32\x1c.inference.v1.RequestMetrics\"\xe7\x01\n\x0eRequestMetrics\x12\x0f\n\x07node_id\x18\x01 \x01(\t\x12\r\n\x05model\x18\x02 \x01(\t\x12 \n\x04tier\x18\x03 \x01(\x0e\x32\x12.inference.v1.Tier\x12\x15\n\rqueue_wait_ms\x18\x04 \x01(\x01\x12\x16\n\x0eworker_ttft_ms\x18\x05 \x01(\x01\x12\x17\n\x0fworker_total_ms\x18\x06 \x01(\x01\x12\x15\n\routput_tokens\x18\x07 \x01(\x05\x12\x12\n\nrouting_ms\x18\x08 \x01(\x01\x12 \n\x04task\x18\t \x01(\x0e\x32\x12.inference.v1.Task\"$\n\rStatusRequest\x12\x13\n\x0binterval_ms\x18\x01 \x01(\x05\"\xa3\x02\n\nNodeStatus\x12\x0f\n\x07node_id\x18\x01 \x01(\t\x12\x13\n\x0b\x61\x63\x63\x65lerator\x18\x02 \x01(\t\x12\x18\n\x10vram_total_bytes\x18\x03 \x01(\x04\x12\x17\n\x0fvram_used_bytes\x18\x04 \x01(\x04\x12\x17\n\x0f\x61\x63tive_requests\x18\x05 \x01(\x05\x12\x17\n\x0fqueued_requests\x18\x06 \x01(\x05\x12\x17\n\x0fmax_concurrency\x18\x07 \x01(\x05\x12\'\n\x06models\x18\x08 \x03(\x0b\x32\x17.inference.v1.ModelSlot\x12\x15\n\rmodels_loaded\x18\t \x03(\t\x12\x1b\n\x13\x65wma_tokens_per_sec\x18\n \x01(\x01\x12\x14\n\x0ctimestamp_ms\x18\x0b \x01(\x03*M\n\x04Tier\x12\x14\n\x10TIER_UNSPECIFIED\x10\x00\x12\x0e\n\nTIER_SMALL\x10\x01\x12\x0f\n\x0bTIER_MEDIUM\x10\x02\x12\x0e\n\nTIER_LARGE\x10\x03*<\n\x04Task\x12\x14\n\x10TASK_UNSPECIFIED\x10\x00\x12\r\n\tTASK_CHAT\x10\x01\x12\x0f\n\x0bTASK_VISION\x10\x02\x32\xde\x01\n\x06Worker\x12H\n\x08Generate\x12\x1d.inference.v1.GenerateRequest\x1a\x1b.inference.v1.GenerateChunk0\x01\x12\x42\n\tGetStatus\x12\x1b.inference.v1.StatusRequest\x1a\x18.inference.v1.NodeStatus\x12\x46\n\x0bWatchStatus\x12\x1b.inference.v1.StatusRequest\x1a\x18.inference.v1.NodeStatus0\x01\x32R\n\x06Router\x12H\n\x08Generate\x12\x1d.inference.v1.GenerateRequest\x1a\x1b.inference.v1.GenerateChunk0\x01\x62\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n infer_router/gen/inference.proto\x12\x0cinference.v1\"w\n\x0fGenerateRequest\x12\x12\n\nrequest_id\x18\x01 \x01(\t\x12\r\n\x05model\x18\x02 \x01(\t\x12\x0e\n\x06prompt\x18\x03 \x01(\t\x12\x12\n\nmax_tokens\x18\x04 \x01(\x05\x12\x0e\n\x06images\x18\x05 \x03(\x0c\x12\r\n\x05think\x18\x06 \x01(\x08\"m\n\rGenerateChunk\x12\x0c\n\x04text\x18\x01 \x01(\t\x12\x11\n\treasoning\x18\x02 \x01(\t\x12\x0c\n\x04\x64one\x18\x03 \x01(\x08\x12-\n\x07metrics\x18\x04 \x01(\x0b\x32\x1c.inference.v1.RequestMetrics\"\xbb\x01\n\x0eRequestMetrics\x12\x0f\n\x07node_id\x18\x01 \x01(\t\x12\r\n\x05model\x18\x02 \x01(\t\x12\x15\n\rqueue_wait_ms\x18\x03 \x01(\x01\x12\x16\n\x0eworker_ttft_ms\x18\x04 \x01(\x01\x12\x16\n\x0eworker_ttfa_ms\x18\x05 \x01(\x01\x12\x17\n\x0fworker_total_ms\x18\x06 \x01(\x01\x12\x15\n\routput_tokens\x18\x07 \x01(\x05\x12\x12\n\nrouting_ms\x18\x08 \x01(\x01\"A\n\x0c\x45mbedRequest\x12\x12\n\nrequest_id\x18\x01 \x01(\t\x12\r\n\x05model\x18\x02 \x01(\t\x12\x0e\n\x06inputs\x18\x03 \x03(\t\"\x1b\n\tEmbedding\x12\x0e\n\x06values\x18\x01 \x03(\x02\"k\n\rEmbedResponse\x12+\n\nembeddings\x18\x01 \x03(\x0b\x32\x17.inference.v1.Embedding\x12-\n\x07metrics\x18\x02 \x01(\x0b\x32\x1c.inference.v1.RequestMetrics\"\xab\x01\n\tModelSlot\x12\r\n\x05model\x18\x01 \x01(\t\x12\x0c\n\x04kind\x18\x02 \x01(\t\x12\x14\n\x0c\x63\x61pabilities\x18\x03 \x03(\t\x12\x10\n\x08parallel\x18\x04 \x01(\x05\x12\x0e\n\x06\x61\x63tive\x18\x05 \x01(\x05\x12\x0e\n\x06queued\x18\x06 \x01(\x05\x12\x16\n\x0etokens_per_sec\x18\x07 \x01(\x01\x12\r\n\x05state\x18\x08 \x01(\t\x12\x12\n\nvram_bytes\x18\t \x01(\x04\"$\n\rStatusRequest\x12\x13\n\x0binterval_ms\x18\x01 \x01(\x05\"\xa4\x01\n\nNodeStatus\x12\x0f\n\x07node_id\x18\x01 \x01(\t\x12\x13\n\x0b\x61\x63\x63\x65lerator\x18\x02 \x01(\t\x12\x18\n\x10vram_total_bytes\x18\x03 \x01(\x04\x12\x17\n\x0fvram_used_bytes\x18\x04 \x01(\x04\x12\'\n\x06models\x18\x05 \x03(\x0b\x32\x17.inference.v1.ModelSlot\x12\x14\n\x0ctimestamp_ms\x18\x06 \x01(\x03\"\x13\n\x11ListModelsRequest\"\x91\x01\n\tModelInfo\x12\n\n\x02id\x18\x01 \x01(\t\x12\x0c\n\x04kind\x18\x02 \x01(\t\x12\x14\n\x0c\x63\x61pabilities\x18\x03 \x03(\t\x12\x10\n\x08replicas\x18\x04 \x01(\x05\x12\r\n\x05nodes\x18\x05 \x03(\t\x12\x13\n\x0btotal_slots\x18\x06 \x01(\x05\x12\x0e\n\x06\x61\x63tive\x18\x07 \x01(\x05\x12\x0e\n\x06queued\x18\x08 \x01(\x05\"4\n\tModelList\x12\'\n\x06models\x18\x01 \x03(\x0b\x32\x17.inference.v1.ModelInfo2\xa0\x02\n\x06Worker\x12H\n\x08Generate\x12\x1d.inference.v1.GenerateRequest\x1a\x1b.inference.v1.GenerateChunk0\x01\x12@\n\x05\x45mbed\x12\x1a.inference.v1.EmbedRequest\x1a\x1b.inference.v1.EmbedResponse\x12\x42\n\tGetStatus\x12\x1b.inference.v1.StatusRequest\x1a\x18.inference.v1.NodeStatus\x12\x46\n\x0bWatchStatus\x12\x1b.inference.v1.StatusRequest\x1a\x18.inference.v1.NodeStatus0\x01\x32\xdc\x01\n\x06Router\x12\x46\n\nListModels\x12\x1f.inference.v1.ListModelsRequest\x1a\x17.inference.v1.ModelList\x12H\n\x08Generate\x12\x1d.inference.v1.GenerateRequest\x1a\x1b.inference.v1.GenerateChunk0\x01\x12@\n\x05\x45mbed\x12\x1a.inference.v1.EmbedRequest\x1a\x1b.inference.v1.EmbedResponseb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'infer_router.gen.inference_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
-  _globals['_TIER']._serialized_start=1074
-  _globals['_TIER']._serialized_end=1151
-  _globals['_TASK']._serialized_start=1153
-  _globals['_TASK']._serialized_end=1213
-  _globals['_MODELSLOT']._serialized_start=51
-  _globals['_MODELSLOT']._serialized_end=254
-  _globals['_GENERATEREQUEST']._serialized_start=257
-  _globals['_GENERATEREQUEST']._serialized_end=414
-  _globals['_GENERATECHUNK']._serialized_start=416
-  _globals['_GENERATECHUNK']._serialized_end=506
-  _globals['_REQUESTMETRICS']._serialized_start=509
-  _globals['_REQUESTMETRICS']._serialized_end=740
-  _globals['_STATUSREQUEST']._serialized_start=742
-  _globals['_STATUSREQUEST']._serialized_end=778
-  _globals['_NODESTATUS']._serialized_start=781
-  _globals['_NODESTATUS']._serialized_end=1072
-  _globals['_WORKER']._serialized_start=1216
-  _globals['_WORKER']._serialized_end=1438
-  _globals['_ROUTER']._serialized_start=1440
-  _globals['_ROUTER']._serialized_end=1522
+  _globals['_GENERATEREQUEST']._serialized_start=50
+  _globals['_GENERATEREQUEST']._serialized_end=169
+  _globals['_GENERATECHUNK']._serialized_start=171
+  _globals['_GENERATECHUNK']._serialized_end=280
+  _globals['_REQUESTMETRICS']._serialized_start=283
+  _globals['_REQUESTMETRICS']._serialized_end=470
+  _globals['_EMBEDREQUEST']._serialized_start=472
+  _globals['_EMBEDREQUEST']._serialized_end=537
+  _globals['_EMBEDDING']._serialized_start=539
+  _globals['_EMBEDDING']._serialized_end=566
+  _globals['_EMBEDRESPONSE']._serialized_start=568
+  _globals['_EMBEDRESPONSE']._serialized_end=675
+  _globals['_MODELSLOT']._serialized_start=678
+  _globals['_MODELSLOT']._serialized_end=849
+  _globals['_STATUSREQUEST']._serialized_start=851
+  _globals['_STATUSREQUEST']._serialized_end=887
+  _globals['_NODESTATUS']._serialized_start=890
+  _globals['_NODESTATUS']._serialized_end=1054
+  _globals['_LISTMODELSREQUEST']._serialized_start=1056
+  _globals['_LISTMODELSREQUEST']._serialized_end=1075
+  _globals['_MODELINFO']._serialized_start=1078
+  _globals['_MODELINFO']._serialized_end=1223
+  _globals['_MODELLIST']._serialized_start=1225
+  _globals['_MODELLIST']._serialized_end=1277
+  _globals['_WORKER']._serialized_start=1280
+  _globals['_WORKER']._serialized_end=1568
+  _globals['_ROUTER']._serialized_start=1571
+  _globals['_ROUTER']._serialized_end=1791
 # @@protoc_insertion_point(module_scope)

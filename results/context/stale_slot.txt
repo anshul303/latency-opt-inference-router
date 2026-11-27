@@ -1,0 +1,11 @@
+## without a finished 5k-token request first; long prompt on slot 0 (pool 8192)
+{"req": "B", "status": 200, "s": 0.91, "prompt_n": 390, "cache_n": 0}
+{"req": "C", "status": 200, "s": 1.07, "prompt_n": 6003, "cache_n": 0}
+## with a finished 5k-token request first; long prompt on slot 0 (pool 8192)
+{"req": "A", "status": 200, "s": 0.74, "prompt_n": 5018, "cache_n": 0}
+{"req": "B", "status": 500, "s": 0.42, "error": "Context size has been exceeded."}
+{"req": "C", "status": 500, "s": 0.42, "error": "Context size has been exceeded."}
+## with a finished 5k-token request first; long prompt on slot 1 (pool 8192)
+{"req": "A", "status": 200, "s": 0.84, "prompt_n": 5018, "cache_n": 0}
+{"req": "B", "status": 200, "s": 0.93, "prompt_n": 387, "cache_n": 3}
+{"req": "C", "status": 200, "s": 1.14, "prompt_n": 6003, "cache_n": 0}

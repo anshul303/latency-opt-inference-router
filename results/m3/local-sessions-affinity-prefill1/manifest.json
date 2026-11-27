@@ -1,0 +1,24 @@
+{
+ "workers": [
+  "localhost:50051",
+  "localhost:50052"
+ ],
+ "model": "qwen3-1.7b",
+ "model_map": null,
+ "workload": "bench/workloads/sessions.jsonl",
+ "users": [
+  8,
+  16
+ ],
+ "reps": 3,
+ "policies": [
+  "round_robin",
+  "least_loaded",
+  "smart_noaffinity",
+  "smart"
+ ],
+ "per_user": 3,
+ "min_requests": 24,
+ "reset_cache": true,
+ "think_time": 3.0
+}

@@ -88,4 +88,25 @@ succeed. Without A: both succeed.
 
 Fix: the worker lets one request at a time be in prompt processing per model
 (released at its first token), so a new prompt is always first in the next batch.
-Measured effect: see `results/m3/local-sessions-affinity-prefill1`.
+Raw probe output: `stale_slot.txt` (run twice, same result both times).
+
+Effect, same matrix rerun after the fix (`results/m3/local-sessions-affinity-prefill1`,
+3 reps each, mean ± sd across reps):
+
+| users | policy | errors before → after | TTFT p50 before → after | TTFT p95 before → after |
+|---:|---|---|---|---|
+| 8 | round_robin | 0 → 0 | 283 → 255 | 3373 ±1057 → 3360 ±722 |
+| 8 | least_loaded | 0 → 0 | 286 → 257 | 2134 → 2132 |
+| 8 | smart_noaffinity | 0 → 0 | 293 → 279 | 2130 → 1994 |
+| 8 | smart | 0 → 0 | 208 → 197 | 1804 → 1568 |
+| 16 | round_robin | 3 → 0 | 7340 → 7360 | 43500 ±7035 → 52714 ±1378 |
+| 16 | least_loaded | 5 → 0 | 8136 → 8828 | 39473 → 37327 |
+| 16 | smart_noaffinity | 1 → 0 | 7792 → 8727 | 38439 → 35214 |
+| 16 | smart | 0 → 0 | 8399 → 7688 | 36461 → 36176 |
+
+Errors: 9 in 5 of 12 runs → 0 in 12. No consistent latency cost from serializing
+prefills: changes go both ways and mostly sit within the rep-to-rep spread. The one
+large move (round_robin p95 at 16 users, +21%) is from a run whose "before" sd was
+7 s; and before, failed turns ended sessions early, which removed load, so "before"
+at 16 users is slightly flattered. smart's 0 errors before the fix is not evidence
+of anything (n = 3 runs, errors were rare for every policy).
